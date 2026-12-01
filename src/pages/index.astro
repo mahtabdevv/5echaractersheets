@@ -1,109 +1,196 @@
 ---
+// LAYOUT for the homepage. All copy comes from HOME in src/content/home.ts.
+// Section order follows the customer journey: get a sheet → choose → use → understand → upgrade → learn → trust → FAQ.
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import SheetGrid from '../components/SheetGrid.astro';
-import { SITE, ETSY, etsyLink } from '../site.config';
+import SheetMock from '../components/home/SheetMock.astro';
+import DieSteps from '../components/home/DieSteps.astro';
+import PaperPages from '../components/home/PaperPages.astro';
+import PremiumBand from '../components/home/PremiumBand.astro';
+import { SITE } from '../site.config';
+import { HOME } from '../content/home';
 import { sheetsIn } from '../data/sheets';
-import { CLASSES } from '../data/classes';
 import { faqSchema } from '../data/schema';
 import { sheetListSchema } from '../data/sheetSchema';
 
-// Target: "dnd 5e character sheet" (18K), "5e character sheet" (13K), "5e character sheet pdf", "printable", "blank"
-const title = 'Free D&D 5e Character Sheet PDF (Printable & Fillable)';
-const description = 'Download a free D&D 5e character sheet PDF. Printable, blank and form-fillable sheets for 5e and 2024 rules. No sign-up, no email, just download and play.';
 const sheets = sheetsIn('printable');
-const faq = [
-  { q: 'Where can I get a free 5e character sheet?', a: 'Right here. Every D&D 5e character sheet on this page is a free PDF you can download and print. No account or email is needed.' },
-  { q: 'Is there a fillable 5e character sheet PDF?', a: 'Yes. Sheets marked Form-fillable can be typed into in Adobe Acrobat Reader, a browser or most PDF apps, then saved or printed. See all of them on our fillable character sheet page.' },
-  { q: 'What size paper should I print a 5e character sheet on?', a: 'Our sheets are sized for US Letter and print fine on A4. Choose "Actual size" or 100% in the print settings so nothing gets cut off.' },
-  { q: 'Do 5e character sheets work for the 2024 rules?', a: 'Mostly, yes. The 2024 rules add things like Weapon Mastery and Heroic Inspiration, so a 2024 character sheet has spaces for them. You can find one on our 2024 character sheet page.' },
-  { q: 'How many pages is a 5e character sheet?', a: 'The standard layout has three pages: main stats, character details and backstory, and spellcasting. Non-casters only need the first two.' },
-  { q: 'Can I use these sheets for my group or stream?', a: 'Yes. They are free for personal use at your table, online games and streams. Please link to this site instead of re-uploading the files.' },
-];
-const pagesGuide = [
-  { t: 'Page 1: Core stats', d: 'Ability scores and modifiers, saving throws, skills, Armor Class, Initiative, speed, hit points, attacks and equipment.' },
-  { t: 'Page 2: Character details', d: 'Age, height, appearance, backstory, allies and organizations, features and traits, and treasure.' },
-  { t: 'Page 3: Spellcasting', d: 'Spellcasting ability, spell save DC, spell attack bonus, cantrips and spell slots for levels 1 to 9.' },
-];
+const { hero, sheetsSection, chooser, howItWorks, whatsOnSheet, comparison, premium, guides, about, faq } = HOME;
+
+const updatedDate = new Date(`${HOME.updated}T00:00:00Z`);
+const updatedLabel = updatedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+const aboutParas = about.body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: HOME.seo.title,
+  description: HOME.seo.description,
+  url: new URL('/', SITE.url).href,
+  dateModified: HOME.updated,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+};
 ---
-<Base title={title} description={description} schema={[faqSchema(faq), sheetListSchema(sheets)]}>
-  <section class="hero">
-    <div class="container">
-      <div class="eyebrow">100% free · No sign-up</div>
-      <h1>Free D&D 5e Character Sheet</h1>
-      <p class="lead">Download a printable or form-fillable 5e character sheet PDF and get your character to the table in minutes. Works with 5e and the 2024 rules.</p>
-      <div class="btn-row">
-        <a class="btn" href="#sheets">Download a sheet</a>
-        <a class="btn ghost" href="/fillable-character-sheet/">Fillable PDF</a>
-        <a class="btn ghost" href="/2024-character-sheet/">2024 sheet</a>
-        <a class="btn etsy" href={etsyLink('hero')} target="_blank" rel="noopener">Premium sheets on Etsy ↗</a>
+<Base
+  title={HOME.seo.title}
+  description={HOME.seo.description}
+  schema={[webPageSchema, faqSchema(faq.items), sheetListSchema(sheets)]}
+>
+  {/* 1. Hero: answer first, free download first */}
+  <section class="home-hero" aria-labelledby="hero-h">
+    <div class="container home-hero-inner">
+      <div class="home-hero-copy">
+        {hero.eyebrow && <p class="kicker">{hero.eyebrow}</p>}
+        <h1 id="hero-h">{hero.h1}</h1>
+        <p class="hero-answer">{hero.answer}</p>
+        <div class="btn-row">
+          <a class="btn btn-lg" href={hero.primaryCta.href}>
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            {hero.primaryCta.label}
+          </a>
+          <a class="btn ghost btn-lg" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+        </div>
+        {hero.trustPoints.length > 0 && (
+          <ul class="trust-list">
+            {hero.trustPoints.map((t) => <li>{t}</li>)}
+          </ul>
+        )}
+        <p class="updated">Updated <time datetime={HOME.updated}>{updatedLabel}</time></p>
+      </div>
+      <div class="home-hero-art">
+        <SheetMock />
       </div>
     </div>
   </section>
 
-  <section class="block" id="sheets">
+  {/* 2. Free sheets */}
+  <section class="home-section" id="sheets" aria-labelledby="sheets-h">
     <div class="container">
-      <h2>Download a 5e character sheet PDF</h2>
-      <p class="muted">Pick a sheet, download the PDF and print it, or type into the fillable versions on your computer.</p>
+      <div class="section-head">
+        <h2 id="sheets-h">{sheetsSection.h2}</h2>
+        {sheetsSection.intro && <p>{sheetsSection.intro}</p>}
+      </div>
       <SheetGrid sheets={sheets} />
     </div>
   </section>
 
-  <section class="block">
+  {/* 3. Chooser */}
+  <section class="home-section" id="choose" aria-labelledby="choose-h">
     <div class="container">
-      <div class="etsy-band">
-        <div>
-          <div class="eyebrow">Premium collection</div>
-          <h2>Want a sheet that looks as epic as your character?</h2>
-          <p class="muted" style="margin:0">Our premium themed character sheets, with gothic, dark-fantasy and class designs, are available in the {ETSY.shop} shop on Etsy. Instant digital download, print-ready and form-fillable.</p>
-        </div>
-        <a class="btn etsy" href={etsyLink('home-band')} target="_blank" rel="noopener">Shop on Etsy ↗</a>
+      <div class="section-head">
+        <h2 id="choose-h">{chooser.h2}</h2>
+        {chooser.intro && <p>{chooser.intro}</p>}
       </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="container">
-      <h2>Find the right sheet</h2>
-      <div class="grid">
-        <a class="card" href="/fillable-character-sheet/"><div class="icon-badge">✎</div><h3>Fillable 5e Sheet</h3><p>Type straight into the PDF and save your character.</p></a>
-        <a class="card" href="/2024-character-sheet/"><div class="icon-badge">24</div><h3>2024 Character Sheet</h3><p>Updated for the 2024 Player's Handbook rules.</p></a>
-        <a class="card" href="/class-character-sheets/"><div class="icon-badge">⚔</div><h3>Class Sheets</h3><p>Sheets built for Wizard, Rogue, Monk and more.</p></a>
-        <a class="card" href="/how-to-fill-out-a-character-sheet/"><div class="icon-badge">?</div><h3>How to Fill Out</h3><p>A step-by-step guide for your first character.</p></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="container prose">
-      <h2>What's on a 5e character sheet?</h2>
-      <p>A D&D 5e character sheet is the record of everything your character can do. The standard version is split into three pages:</p>
-      <div class="grid wide">
-        {pagesGuide.map((p) => <div class="card"><h3>{p.t}</h3><p>{p.d}</p></div>)}
-      </div>
-      <p style="margin-top:1rem">New to D&D? Follow our <a href="/how-to-fill-out-a-character-sheet/">guide to filling out a 5e character sheet</a>, then roll your stats with the free <a href="/dice-roller/">dice roller</a>.</p>
-
-      <h2>Printable vs fillable: which should you use?</h2>
-      <p><strong>Printable sheets</strong> are best for in-person games. Write in pencil so you can update hit points, gold and spell slots as you play. <strong>Fillable sheets</strong> are best for online games and for keeping a tidy copy of your character that you can reprint any time. Many players fill in the PDF, then print it for the table.</p>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="container">
-      <h2>Choose your class</h2>
-      <p class="muted">Not sure what to play? Read a quick guide to each of the 12 classes.</p>
-      <div class="grid">
-        {CLASSES.map((c) => (
-          <a class="card" href={`/dnd-classes/${c.slug}/`}>
-            <h3>{c.name}</h3><p>{c.short}</p>
-            <div class="tags"><span class="tag">{c.hitDie}</span><span class="tag">{c.primary}</span></div>
-          </a>
+      <ul class="chooser">
+        {chooser.items.map((item) => (
+          <li>
+            <a class="chooser-card" href={item.href}>
+              <h3>{item.title}</h3>
+              {item.desc && <p>{item.desc}</p>}
+              <p class="best-for"><span>Best for</span> {item.bestFor}</p>
+            </a>
+          </li>
         ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* 4. How it works */}
+  <section class="home-section" id="how-it-works" aria-labelledby="how-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="how-h">{howItWorks.h2}</h2>
+      </div>
+      <DieSteps steps={howItWorks.steps} />
+    </div>
+  </section>
+
+  {/* 5. What's on a sheet */}
+  <section class="home-section" id="whats-on-a-sheet" aria-labelledby="whats-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="whats-h">{whatsOnSheet.h2}</h2>
+        {whatsOnSheet.answer && <p class="answer">{whatsOnSheet.answer}</p>}
+      </div>
+      <PaperPages pages={whatsOnSheet.pages} />
+    </div>
+  </section>
+
+  {/* 6. Printable vs fillable */}
+  <section class="home-section" id="printable-vs-fillable" aria-labelledby="compare-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="compare-h">{comparison.h2}</h2>
+        {comparison.answer && <p class="answer">{comparison.answer}</p>}
+      </div>
+      <div class="table-wrap compare">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Feature</span></th>
+              <th scope="col">Printable</th>
+              <th scope="col">Fillable</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                <td>{r.printable}</td>
+                <td>{r.fillable}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section class="block">
-    <div class="container prose"><Faq items={faq} title="5e character sheet FAQ" /></div>
+  {/* 7. Premium (after value is delivered) */}
+  <PremiumBand eyebrow={premium.eyebrow} h2={premium.h2} body={premium.body} bullets={premium.bullets} cta={premium.cta} />
+
+  {/* 8. Guides */}
+  <section class="home-section" id="guides" aria-labelledby="guides-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="guides-h">{guides.h2}</h2>
+        {guides.intro && <p>{guides.intro}</p>}
+      </div>
+      <ul class="guide-list">
+        {guides.links.map((g) => (
+          <li>
+            <a href={g.href} {...(isExternal(g.href) ? { target: '_blank', rel: 'noopener' } : {})}>{g.title}</a>
+            {g.desc && <p>{g.desc}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
+
+  {/* 9. About / trust */}
+  <section class="home-section" id="about" aria-labelledby="about-h">
+    <div class="container about-block">
+      <h2 id="about-h">{about.h2}</h2>
+      <div class="about-body">
+        {aboutParas.map((para) => <p>{para}</p>)}
+        <p class="about-meta">
+          <a href="/about/">About us</a>
+          <a href="/legal/">Legal &amp; SRD notice</a>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <span>Updated <time datetime={HOME.updated}>{updatedLabel}</time></span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* 10. FAQ */}
+  <div class="home-section home-faq">
+    <div class="container">
+      <div class="prose">
+        <Faq items={faq.items} title={faq.h2} />
+      </div>
+    </div>
+  </div>
 </Base>

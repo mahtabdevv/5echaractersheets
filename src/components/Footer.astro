@@ -1,44 +1,82 @@
 ---
 import { SITE, ETSY, etsyLink } from '../site.config';
-import { CLASSES } from '../data/classes';
-import { SPECIES } from '../data/species';
 const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: 'Character Sheets',
+    links: [
+      { label: 'Printable 5e character sheet', href: '/' },
+      { label: 'Fillable character sheet', href: '/fillable-character-sheet/' },
+      { label: '2024 character sheet', href: '/2024-character-sheet/' },
+      { label: 'Class character sheets', href: '/class-character-sheets/' },
+    ],
+  },
+  {
+    title: 'Guides',
+    links: [
+      { label: 'How to fill out a character sheet', href: '/how-to-fill-out-a-character-sheet/' },
+      { label: 'D&D dice guide', href: '/dnd-dice-guide/' },
+    ],
+  },
+  {
+    title: 'D&D Reference',
+    links: [
+      { label: 'Classes', href: '/dnd-classes/' },
+      { label: 'Species', href: '/dnd-species/' },
+      { label: 'Feats', href: '/dnd-feats/' },
+      { label: 'Wild Shape', href: '/wild-shape-5e/' },
+      { label: 'Dice roller', href: '/dice-roller/' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about/' },
+      { label: 'Legal & SRD notice', href: '/legal/' },
+      { label: 'Contact', href: `mailto:${SITE.email}` },
+    ],
+  },
+];
 ---
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />{SITE.name}</a>
-        <p class="muted" style="margin-top:.8rem">{SITE.tagline}. Clear class and species guides, free printable character sheets and a dice roller for every table.</p>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="/">
+          <img src="/favicon.svg" alt="" width="32" height="32" />
+          <span class="logo-word"><span class="logo-5e">5e</span> Character Sheets</span>
+        </a>
+        <p>
+          {SITE.name} publishes free printable and form-fillable D&amp;D 5e and 2024 character sheet PDFs, plus premium themed sheets on Etsy.
+        </p>
+        <a class="btn etsy" href={etsyLink('footer')} target="_blank" rel="noopener">
+          Visit {ETSY.shop} on Etsy <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+        </a>
       </div>
-      <div>
-        <h4>Classes</h4>
-        <ul>{CLASSES.slice(0, 6).map((c) => <li><a href={`/dnd-classes/${c.slug}/`}>{c.name}</a></li>)}</ul>
-      </div>
-      <div>
-        <h4>Species</h4>
-        <ul>{SPECIES.slice(0, 6).map((s) => <li><a href={`/dnd-species/${s.slug}/`}>{s.name}</a></li>)}</ul>
-      </div>
-      <div>
-        <h4>Sheets & Tools</h4>
-        <ul>
-          <li><a href="/">5e Character Sheet PDF</a></li>
-          <li><a href="/fillable-character-sheet/">Fillable Character Sheet</a></li>
-          <li><a href="/2024-character-sheet/">2024 Character Sheet</a></li>
-          <li><a href="/how-to-fill-out-a-character-sheet/">How to Fill Out a Sheet</a></li>
-          <li><a href="/dice-roller/">Dice Roller</a></li>
-          <li><a href="/dnd-feats/">Feats</a></li>
-          <li><a href={etsyLink('footer')} target="_blank" rel="noopener">Premium sheets on Etsy ↗</a></li>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/legal/">Legal & SRD Notice</a></li>
-        </ul>
+
+      <div class="footer-cols">
+        {columns.map((col) => (
+          <nav aria-label={col.title}>
+            <h2 class="footer-h">{col.title}</h2>
+            <ul>
+              {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            </ul>
+          </nav>
+        ))}
       </div>
     </div>
-    <p class="legal-note">
-      © {year} {SITE.name}. Unofficial fan content, not affiliated with or endorsed by Wizards of the Coast.
-      This work includes material from the System Reference Document 5.2 ("SRD 5.2") by Wizards of the Coast LLC,
-      available at <a href="https://www.dndbeyond.com/srd" rel="nofollow noopener">dndbeyond.com/srd</a>, licensed under
-      <a href="https://creativecommons.org/licenses/by/4.0/legalcode" rel="nofollow noopener">CC BY 4.0</a>.
-    </p>
+
+    <div class="legal-note">
+      <p>
+        © {year} {SITE.name}. Unofficial fan content. Not affiliated with, endorsed, sponsored or approved by Wizards of the Coast.
+        Dungeons &amp; Dragons and D&amp;D are trademarks of Wizards of the Coast LLC.
+      </p>
+      <p>
+        This work includes material from the System Reference Document 5.2 ("SRD 5.2") by Wizards of the Coast LLC,
+        available at <a href="https://www.dndbeyond.com/srd" rel="nofollow noopener">dndbeyond.com/srd</a>. The SRD 5.2 is licensed under the
+        <a href="https://creativecommons.org/licenses/by/4.0/legalcode" rel="nofollow noopener">Creative Commons Attribution 4.0 International License</a>.
+      </p>
+    </div>
   </div>
 </footer>

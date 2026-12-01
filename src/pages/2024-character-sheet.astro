@@ -4,38 +4,83 @@ import PageHead from '../components/PageHead.astro';
 import Faq from '../components/Faq.astro';
 import SheetGrid from '../components/SheetGrid.astro';
 import { sheetsIn } from '../data/sheets';
-import { breadcrumbSchema, faqSchema } from '../data/schema';
+import { breadcrumbSchema, faqSchema, abs } from '../data/schema';
 import { sheetListSchema } from '../data/sheetSchema';
+import { etsyLink } from '../site.config';
 
-// Target: dnd 5e 2024 character sheet, 5e 2024 character sheet, 2024 character sheet pdf
-const title = 'D&D 2024 Character Sheet PDF (Free 5e 2024 Sheet)';
-const description = 'Free D&D 2024 character sheet PDF, built for the 2024 Player\'s Handbook rules: Weapon Mastery, Heroic Inspiration, Origin feats and more. Printable and fillable.';
+// Target: dnd 5e 2024 character sheet, 5e 2024 character sheet, 2024 5e character sheet, dnd 5e character sheet 2024,
+// dnd 5e 2024 character sheet pdf, dnd 5e 2024 character sheet fillable, fillable character sheet 5e 2024
+const title = 'D&D 5e 2024 Character Sheet PDF (Free, Fillable)';
+const description = 'Free D&D 5e 2024 character sheet PDF for the 2024 Player\'s Handbook: space for Weapon Mastery, Heroic Inspiration and Origin feats. Printable and fillable.';
 const path = '/2024-character-sheet/';
+const updated = '2026-12-01';
 const sheets = sheetsIn('2024');
 const changes = [
-  { t: 'Background gives ability scores', d: 'Ability score increases now come from your background, together with an Origin feat and two skills.' },
-  { t: 'Species instead of race', d: 'The sheet says species. Species give traits like darkvision, but no ability increases.' },
-  { t: 'Weapon Mastery', d: 'Martial classes need space to record the mastery property of each weapon they use.' },
-  { t: 'Heroic Inspiration', d: 'Replaces the old Inspiration box. Humans regain it after every long rest.' },
-  { t: 'Subclass at level 3', d: 'Every class now picks its subclass at level 3.' },
+  { t: 'Background gives ability scores', d: 'Your background lists three abilities. Raise one by 2 and another by 1, or all three by 1. It also gives an Origin feat and two skill proficiencies.' },
+  { t: 'Species instead of race', d: 'The sheet says species. Species give traits like darkvision and your speed, but no ability score increases.' },
+  { t: 'Weapon Mastery', d: 'Barbarians, Fighters, Paladins, Rangers and Rogues need space to record the mastery property of each weapon they have mastered.' },
+  { t: 'Heroic Inspiration', d: 'Replaces the old Inspiration box. Humans gain it each time they finish a long rest.' },
+  { t: 'Subclass at level 3', d: 'Every class now picks its subclass at level 3, so there is one consistent spot for it.' },
   { t: 'Feat categories', d: 'Origin, General, Fighting Style and Epic Boon feats are tracked separately.' },
 ];
-const faq = [
-  { q: 'Is there an official 2024 character sheet?', a: 'The 2024 Player\'s Handbook includes its own sheet. Ours is a free alternative designed for the same rules.' },
-  { q: 'Can I use a 2014 5e character sheet for 2024 rules?', a: 'Yes, but you will need to write Weapon Mastery, Heroic Inspiration and your Origin feat in the margins. A 2024 sheet has dedicated spaces for them.' },
-  { q: 'Is 2024 D&D still 5e?', a: 'Yes. The 2024 rules are a revision of fifth edition and are compatible with most 5e adventures and monsters.' },
+const compare = [
+  ['Ability score increases', 'From your race', 'From your background'],
+  ['Heritage box', 'Race', 'Species'],
+  ['Starting feat', 'Only with variant options', 'Every character gets an Origin feat'],
+  ['Inspiration', 'Inspiration', 'Heroic Inspiration'],
+  ['Weapon Mastery', 'Not in the rules', 'Barbarian, Fighter, Paladin, Ranger, Rogue'],
+  ['Subclass level', 'Level 1, 2 or 3 depending on class', 'Level 3 for every class'],
+  ['Proficiency bonus', '+2 at levels 1 to 4', '+2 at levels 1 to 4 (unchanged)'],
 ];
+const faq = [
+  { q: 'Is there an official 2024 character sheet?', a: 'Yes. The 2024 Player\'s Handbook includes its own character sheet. Ours is a free alternative designed for the same rules, with a printable and a fillable version.' },
+  { q: 'Can I use a 2014 5e character sheet for the 2024 rules?', a: 'Yes, but you will have to write Weapon Mastery, Heroic Inspiration and your Origin feat in the margins. A 2024 character sheet has dedicated spaces for them.' },
+  { q: 'Is 2024 D&D still 5e?', a: 'Yes. The 2024 rules are a revision of fifth edition, often called 5.5e or 5e 2024. They work with most existing 5e adventures and monsters.' },
+  { q: 'Is the 2024 character sheet fillable?', a: 'Yes. Our 2024 sheet is a form-fillable PDF, so you can type into it on a computer or phone. You can also print it blank and fill it in by hand.' },
+  { q: 'Where do I write Weapon Mastery on my character sheet?', a: 'Write the mastery property next to the weapon in your attacks section, for example "Longsword: Sap". If your sheet has no space for it, use the features and traits box.' },
+];
+const pageSchema = {
+  '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: abs(path), dateModified: updated,
+};
 ---
-<Base title={title} description={description} schema={[breadcrumbSchema([{ name: '2024 Character Sheet', path }]), faqSchema(faq), sheetListSchema(sheets)]}>
-  <PageHead title="D&D 2024 Character Sheet" crumbs={[{ label: '2024 Character Sheet' }]} eyebrow="2024 Player's Handbook rules"
-    lead="A free 5e 2024 character sheet with spaces for everything the new rules added. Download, print or fill it in." />
+<Base title={title} description={description} schema={[breadcrumbSchema([{ name: '2024 Character Sheet', path }]), faqSchema(faq), sheetListSchema(sheets), pageSchema]}>
+  <PageHead title="D&D 5e 2024 Character Sheet" crumbs={[{ label: '2024 Character Sheet' }]} eyebrow="2024 Player's Handbook rules"
+    lead="The 5e 2024 character sheet from 5e Character Sheets is a free PDF built for the 2024 Player's Handbook rules. It has space for the things older sheets lack: background ability increases, your Origin feat, Weapon Mastery and Heroic Inspiration. Print it blank or type into the fillable version.">
+    <p class="muted" style="font-size:.9rem;margin-top:.5rem">Updated <time datetime={updated}>December 2026</time></p>
+  </PageHead>
   <div class="container">
     <SheetGrid sheets={sheets} empty="The 2024 sheet is coming soon." />
     <div class="prose">
       <h2>What's different on a 2024 character sheet?</h2>
+      <p>A 2024 character sheet moves ability score increases to your background and adds boxes for Origin feats, Weapon Mastery and Heroic Inspiration. The core stats, skills and spell page work the same way as before.</p>
       <div class="grid wide">{changes.map((c) => <div class="card"><h3>{c.t}</h3><p>{c.d}</p></div>)}</div>
-      <p style="margin-top:1rem">Read more about the new rules in our <a href="/dnd-classes/">2024 class guides</a>, the <a href="/dnd-species/">species list</a> and <a href="/dnd-feats/">feats explained</a>.</p>
-      <Faq items={faq} />
+
+      <h2 style="margin-top:2rem">2014 vs 2024 character sheet: what changed?</h2>
+      <p>Most boxes are the same. These are the ones that changed:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Sheet box</th><th>2014 5e</th><th>2024 5e</th></tr></thead>
+        <tbody>{compare.map(([box, old, nu]) => <tr><td>{box}</td><td>{old}</td><td>{nu}</td></tr>)}</tbody>
+      </table></div>
+
+      <h2>In what order do I fill out a 2024 character sheet?</h2>
+      <p>Follow the 2024 Player's Handbook order: class, origin, ability scores, then details.</p>
+      <ol>
+        <li><strong>Class.</strong> Sets your hit die, saving throws, armor and weapon training. See our <a href="/dnd-classes/">2024 class guides</a>.</li>
+        <li><strong>Background.</strong> Gives ability score increases, an Origin feat, two skills and a tool proficiency.</li>
+        <li><strong>Species.</strong> Gives your size, speed and traits. See the <a href="/dnd-species/">species list</a>.</li>
+        <li><strong>Ability scores.</strong> Use the standard array (15, 14, 13, 12, 10, 8), point buy or rolls, then add your background increases.</li>
+        <li><strong>Numbers.</strong> Work out modifiers, proficiency bonus (+2 at level 1), hit points, Armor Class and attacks.</li>
+      </ol>
+      <p>Need help with each box? Read <a href="/how-to-fill-out-a-character-sheet/">how to fill out a 5e character sheet</a>, or check <a href="/dnd-feats/">feats explained</a> for your Origin feat.</p>
+
+      <h2>Is the 2024 sheet still a 5e character sheet?</h2>
+      <p>Yes. The 2024 rules are an update to fifth edition, not a new edition, so a 2024 sheet is still a 5e character sheet. If your group still plays the 2014 rules, use our <a href="/">classic 5e character sheet</a> instead.</p>
+
+      <h2>Want a premium version?</h2>
+      <p>Our Etsy shop, QuillnBramble, sells themed character sheet designs as instant digital downloads, for players who want a sheet that matches their campaign.</p>
+      <p><a class="btn etsy" href={etsyLink('2024-cta')} target="_blank" rel="noopener">Browse premium sheets on Etsy</a></p>
+
+      <Faq items={faq} title="2024 character sheet FAQ" />
     </div>
   </div>
 </Base>

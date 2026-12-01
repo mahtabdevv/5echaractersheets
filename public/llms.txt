@@ -1,0 +1,30 @@
+# 5e Character Sheets
+
+> 5e Character Sheets publishes free printable and form-fillable D&D 5e and 2024 character sheet PDFs, plus premium themed sheets on Etsy.
+
+All sheets are free PDF downloads with no sign-up. Rules facts on the site (proficiency bonus, spell save DC, class features) follow the 2024 rules and the System Reference Document 5.2 (SRD 5.2). Premium themed sheets are sold as instant digital downloads in the QuillnBramble shop on Etsy.
+
+## Character sheets
+
+- [Free D&D 5e character sheet PDF](https://5echaractersheets.com/): Printable, blank and form-fillable 5e character sheets for the 2014 and 2024 rules.
+- [Fillable 5e character sheet](https://5echaractersheets.com/fillable-character-sheet/): Form-fillable, editable PDF you can type into on a computer or phone, with app and troubleshooting tips.
+- [D&D 5e 2024 character sheet](https://5echaractersheets.com/2024-character-sheet/): Sheet for the 2024 Player's Handbook, with a 2014 vs 2024 comparison of what changed on the sheet.
+- [5e class character sheets](https://5echaractersheets.com/class-character-sheets/): What each class (including the Artificer) needs to track, with hit die, main ability and saving throws per class.
+
+## Guides
+
+- [How to fill out a 5e character sheet](https://5echaractersheets.com/how-to-fill-out-a-character-sheet/): Ten-step guide with a filled-out level 1 Fighter example.
+- [D&D 5e classes](https://5echaractersheets.com/dnd-classes/): Guides to the 12 classes in the 2024 rules.
+- [D&D 5e species](https://5echaractersheets.com/dnd-species/): Traits, size and speed for each species.
+- [D&D 5e feats](https://5echaractersheets.com/dnd-feats/): Origin, General, Fighting Style and Epic Boon feats explained.
+- [Wild Shape 5e](https://5echaractersheets.com/wild-shape-5e/): How the Druid's Wild Shape works in the 2024 rules.
+- [D&D dice guide](https://5echaractersheets.com/dnd-dice-guide/): What each D&D die is for and when you roll it.
+
+## Tools
+
+- [Dice roller](https://5echaractersheets.com/dice-roller/): Free online dice roller for ability scores, attacks and damage.
+
+## Optional
+
+- [About 5e Character Sheets](https://5echaractersheets.com/about/): Who makes the sheets and how rules are checked.
+- [Premium sheets on Etsy (QuillnBramble)](https://quillnbramble.etsy.com): Premium themed character sheets, sold as instant digital downloads.

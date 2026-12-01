@@ -1,0 +1,25 @@
+---
+// Steps rendered as d6 faces: step 1 shows one pip, step 2 two pips, and so on (max 6).
+interface Step { title: string; desc: string }
+interface Props { steps: Step[] }
+const { steps } = Astro.props;
+// Pip cells in a 3x3 grid (0 = top-left, 8 = bottom-right).
+const PIPS: Record<number, number[]> = {
+  1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8],
+};
+---
+<ol class="die-steps">
+  {steps.slice(0, 6).map((step, i) => (
+    <li class="die-step">
+      <span class="d6" aria-hidden="true">
+        {Array.from({ length: 9 }, (_, cell) => (
+          <span class:list={['pip', { on: PIPS[i + 1].includes(cell) }]}></span>
+        ))}
+      </span>
+      <div>
+        <h3><span class="sr-only">Step {i + 1}: </span>{step.title}</h3>
+        <p>{step.desc}</p>
+      </div>
+    </li>
+  ))}
+</ol>

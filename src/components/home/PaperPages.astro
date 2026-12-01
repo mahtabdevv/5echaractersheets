@@ -1,0 +1,18 @@
+---
+// "What's on a sheet" pages, drawn as little sheets of paper with a layout sketch for each page.
+interface Page { title: string; desc: string }
+interface Props { pages: Page[] }
+const { pages } = Astro.props;
+const sketches = ['stats', 'details', 'spells'];
+---
+<ol class="paper-pages">
+  {pages.map((p, i) => (
+    <li class:list={['paper', `paper--${sketches[i % sketches.length]}`]}>
+      <span class="paper-sketch" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </span>
+      <h3>{p.title}</h3>
+      {p.desc && <p>{p.desc}</p>}
+    </li>
+  ))}
+</ol>

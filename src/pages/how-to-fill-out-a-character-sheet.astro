@@ -3,53 +3,102 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Faq from '../components/Faq.astro';
 import { breadcrumbSchema, faqSchema, abs } from '../data/schema';
+import { etsyLink } from '../site.config';
 
-// Target: how to fill out a 5e character sheet, 5e character sheet example, character sheet guide
-const title = 'How to Fill Out a D&D 5e Character Sheet (Step by Step)';
-const description = 'A beginner guide to filling out a D&D 5e character sheet: ability scores, modifiers, skills, hit points, Armor Class and spells, with a worked example.';
+// Target: how to fill out a 5e character sheet, how to fill out a dnd 5e character sheet, dnd 5e character sheet example,
+// 5e character sheet example, dnd 5e character sheet filled out, d&d 5e character sheet explained, how to make a character sheet dnd 5e
+const title = 'How to Fill Out a D&D 5e Character Sheet (With Example)';
+const description = 'How to fill out a 5e character sheet in 10 steps: ability scores, modifiers, proficiency, hit points, Armor Class and spells, plus a filled-out example.';
 const path = '/how-to-fill-out-a-character-sheet/';
+const updated = '2026-12-01';
 const steps = [
-  { t: 'Choose a class', d: 'Your class sets your hit die, saving throws, armor and weapons. Write it in the class and level box at the top. See our class guides if you are undecided.' },
-  { t: 'Choose a background and species', d: 'In the 2024 rules your background gives your ability score increases, two skill proficiencies and an Origin feat. Your species gives traits like darkvision and sets your speed.' },
-  { t: 'Set your ability scores', d: 'Assign the standard array 15, 14, 13, 12, 10, 8 to Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma, then add your background increases.' },
-  { t: 'Work out your modifiers', d: 'Subtract 10 from each score, divide by 2 and round down. A score of 15 gives +2, a score of 8 gives −1. Write each modifier in the small box under its score.' },
-  { t: 'Add your proficiency bonus', d: 'At levels 1 to 4 your proficiency bonus is +2. Add it to the saving throws and skills your class and background make you proficient in, and fill in their bubbles.' },
-  { t: 'Calculate hit points', d: 'At level 1, take the maximum of your hit die and add your Constitution modifier. A Fighter (d10) with Constitution +2 starts with 12 hit points.' },
-  { t: 'Armor Class, Initiative and speed', d: 'Armor Class depends on your armor plus Dexterity. Initiative is your Dexterity modifier. Speed comes from your species, usually 30 feet.' },
-  { t: 'Attacks and equipment', d: 'For each weapon, the attack bonus is your ability modifier plus proficiency. Damage is the weapon die plus the same ability modifier.' },
-  { t: 'Spells (if you cast)', d: 'Spell save DC is 8 + proficiency + spellcasting modifier. Spell attack bonus is proficiency + spellcasting modifier. List your cantrips and prepared spells on page 3.' },
-  { t: 'Personality and backstory', d: 'Finish with a name, appearance and a few lines of backstory. This is where your character comes to life.' },
+  { t: 'Choose a class', d: 'Your class sets your hit die, saving throw proficiencies, armor and weapon training. Write it in the class and level box at the top.' },
+  { t: 'Choose a background and species', d: 'In the 2024 rules your background gives ability score increases, two skill proficiencies, a tool proficiency and an Origin feat. Your species gives traits like darkvision and sets your size and speed.' },
+  { t: 'Set your ability scores', d: 'Assign the standard array (15, 14, 13, 12, 10, 8) to Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma. Then add your background increases: +2 and +1, or +1 to three scores.' },
+  { t: 'Work out your modifiers', d: 'Subtract 10 from each score, divide by 2 and round down. A score of 15 gives +2 and a score of 8 gives −1. Write each modifier in the small box by its score.' },
+  { t: 'Add your proficiency bonus', d: 'Your proficiency bonus is +2 at levels 1 to 4. Add it to the saving throws and skills you are proficient in, and fill in their bubbles.' },
+  { t: 'Calculate hit points', d: 'At level 1, take the highest number on your hit die and add your Constitution modifier. Write the same number as current hit points.' },
+  { t: 'Armor Class, Initiative and Speed', d: 'With no armor, your Armor Class is 10 + your Dexterity modifier. Armor replaces the 10 with its own base, and heavy armor ignores Dexterity. Initiative is your Dexterity modifier. Speed comes from your species.' },
+  { t: 'Attacks and equipment', d: 'Attack bonus = ability modifier + proficiency bonus (if you are proficient with the weapon). Damage = weapon die + the same ability modifier.' },
+  { t: 'Spells (if you cast them)', d: 'Spell save DC = 8 + proficiency bonus + spellcasting modifier. Spell attack bonus = proficiency bonus + spellcasting modifier. List your cantrips and prepared spells on the spell page.' },
+  { t: 'Personality and backstory', d: 'Finish with a name, appearance, alignment and a few lines of backstory on page 2.' },
 ];
-const example = [
-  ['Strength', '15', '+2'], ['Dexterity', '13', '+1'], ['Constitution', '14', '+2'],
-  ['Intelligence', '8', '−1'], ['Wisdom', '12', '+1'], ['Charisma', '10', '+0'],
+const scores = [
+  ['Strength', '15 + 2 = 17', '+3', '+5 (proficient)'],
+  ['Dexterity', '13', '+1', '+1'],
+  ['Constitution', '14 + 1 = 15', '+2', '+4 (proficient)'],
+  ['Intelligence', '8', '−1', '−1'],
+  ['Wisdom', '12', '+1', '+1'],
+  ['Charisma', '10', '+0', '+0'],
+];
+const boxes = [
+  ['Class and level', 'Fighter 1', 'Hit die d10'],
+  ['Background', 'Soldier', '+2 Strength, +1 Constitution; Savage Attacker feat; Athletics and Intimidation'],
+  ['Species', 'Human', 'Heroic Inspiration after each long rest; Tough as a bonus Origin feat'],
+  ['Proficiency bonus', '+2', 'Levels 1 to 4'],
+  ['Hit points', '14', '10 (d10 max) + 2 (Constitution) + 2 (Tough)'],
+  ['Armor Class', '17', 'Chain mail 16 + 1 from the Defense fighting style'],
+  ['Initiative', '+1', 'Dexterity modifier'],
+  ['Speed', '30 ft', 'Human speed'],
+  ['Longsword attack', '+5 to hit, 1d8 + 3 slashing', 'Strength +3 + proficiency +2; mastery property Sap'],
+  ['Skills', 'Athletics +5, Intimidation +2, Perception +3', 'Proficient skills add +2'],
+  ['Passive Perception', '13', '10 + Perception modifier (+3)'],
 ];
 const faq = [
-  { q: 'What do I need to fill out a character sheet?', a: 'A blank 5e character sheet, a pencil, a set of dice (or a dice roller) and the rules for your class, species and background.' },
-  { q: 'How long does it take to make a character?', a: 'About 30 to 60 minutes for a first character. With practice it takes 15 minutes.' },
-  { q: 'Should I write in pen or pencil?', a: 'Pencil. Hit points, gold, spell slots and equipment change constantly during play.' },
+  { q: 'What do I need to fill out a 5e character sheet?', a: 'A blank 5e character sheet, a pencil, a set of dice (or a dice roller) and the rules for your class, species and background. The free rules in SRD 5.2 cover all 12 core classes.' },
+  { q: 'How long does it take to fill out a character sheet?', a: 'Plan on 30 to 60 minutes for your first character. Once you know the steps, it takes about 15 minutes.' },
+  { q: 'How do I calculate ability modifiers?', a: 'Subtract 10 from the score, divide by 2 and round down. A 10 or 11 is +0, a 16 or 17 is +3, and an 8 or 9 is −1.' },
+  { q: 'What is my proficiency bonus at level 1?', a: 'Your proficiency bonus is +2 at level 1 and stays +2 until level 5, when it becomes +3. It goes up again at levels 9, 13 and 17.' },
+  { q: 'How do I calculate initiative on a 5e character sheet?', a: 'Initiative is your Dexterity modifier. Some features add to it, such as the Alert feat, which adds your proficiency bonus.' },
+  { q: 'Should I fill out my character sheet in pen or pencil?', a: 'Use pencil. Hit points, gold, spell slots and equipment change constantly during play. If you want a tidy record, use a fillable PDF instead.' },
 ];
 const howTo = {
-  '@context': 'https://schema.org', '@type': 'HowTo', name: title, description, url: abs(path),
+  '@context': 'https://schema.org', '@type': 'HowTo', name: title, description, url: abs(path), dateModified: updated,
   step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.t, text: s.d })),
 };
 ---
 <Base title={title} description={description} ogType="article" schema={[breadcrumbSchema([{ name: 'How to Fill Out a Character Sheet', path }]), faqSchema(faq), howTo]}>
   <PageHead title="How to Fill Out a 5e Character Sheet" crumbs={[{ label: 'How to Fill Out' }]} eyebrow="Beginner guide"
-    lead="Ten steps from blank sheet to ready-to-play character. Grab a sheet and follow along." />
+    lead="To fill out a 5e character sheet, choose your class, background and species, set your six ability scores, then work out modifiers, proficiency bonus (+2 at level 1), hit points, Armor Class and attacks. This 5e Character Sheets guide covers all ten steps, with a filled-out level 1 Fighter as an example.">
+    <p class="muted" style="font-size:.9rem;margin-top:.5rem">Updated <time datetime={updated}>December 2026</time> · Rules checked against SRD 5.2</p>
+  </PageHead>
   <div class="container prose">
-    <p><a class="btn" href="/">Download a free character sheet first</a></p>
+    <p><a class="btn" href="/">Download a free character sheet first</a> <a class="btn ghost" href="/fillable-character-sheet/">Or use the fillable PDF</a></p>
+
+    <h2>How do you fill out a D&amp;D 5e character sheet, step by step?</h2>
+    <p>Work from the top of the sheet down: choices first, then numbers, then story. Each step below fills in one part of the sheet.</p>
     <ol>
       {steps.map((s) => <li style="margin-bottom:1rem"><strong style="color:var(--parchment)">{s.t}.</strong> {s.d}</li>)}
     </ol>
 
-    <h2>Worked example: level 1 Human Fighter</h2>
+    <h2>What does a filled-out 5e character sheet look like?</h2>
+    <p>Here is a level 1 Human Fighter with the Soldier background, built with the standard array and the 2024 rules. Use it as a 5e character sheet example to check your own numbers.</p>
+    <h3>Ability scores, modifiers and saving throws</h3>
     <div class="table-wrap"><table>
-      <thead><tr><th>Ability</th><th>Score</th><th>Modifier</th></tr></thead>
-      <tbody>{example.map(([a, s, m]) => <tr><td>{a}</td><td>{s}</td><td>{m}</td></tr>)}</tbody>
+      <thead><tr><th>Ability</th><th>Score</th><th>Modifier</th><th>Saving throw</th></tr></thead>
+      <tbody>{scores.map(([a, s, m, st]) => <tr><td>{a}</td><td>{s}</td><td>{m}</td><td>{st}</td></tr>)}</tbody>
     </table></div>
-    <p>With a proficiency bonus of +2, this Fighter has a longsword attack of +4 (Strength +2, proficiency +2) dealing 1d8 + 2 slashing damage, 12 hit points (10 + Constitution 2), and Strength and Constitution saving throws of +4.</p>
+    <h3>The rest of page 1</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Box</th><th>Value</th><th>Where it comes from</th></tr></thead>
+      <tbody>{boxes.map(([b, v, w]) => <tr><td>{b}</td><td>{v}</td><td>{w}</td></tr>)}</tbody>
+    </table></div>
+    <p>Fighters are proficient in Strength and Constitution saving throws, so those two add +2. Perception and two other skills come from the Fighter's skill choices and the Human's Skillful trait.</p>
 
-    <Faq items={faq} />
+    <h2>What are the most common character sheet mistakes?</h2>
+    <p>Most errors come from mixing up scores and modifiers. Check these before your first session:</p>
+    <ul>
+      <li>Adding the ability <em>score</em> to a roll instead of its <em>modifier</em>.</li>
+      <li>Forgetting the proficiency bonus on proficient skills, saves and attacks.</li>
+      <li>Adding Dexterity to Armor Class while wearing heavy armor.</li>
+      <li>Using a 2014 sheet for 2024 rules and missing Weapon Mastery or your Origin feat. The <a href="/2024-character-sheet/">2024 character sheet</a> has boxes for both.</li>
+    </ul>
+    <p>For class-specific boxes, see <a href="/class-character-sheets/">class character sheets</a> or the <a href="/dnd-classes/">class guides</a>. Missing dice? Use our <a href="/dice-roller/">free dice roller</a>.</p>
+
+    <h2>Want a premium version?</h2>
+    <p>Once your character is ready, you might want a sheet worth keeping. Our Etsy shop, QuillnBramble, sells themed character sheets as instant digital downloads.</p>
+    <p><a class="btn etsy" href={etsyLink('howto-cta')} target="_blank" rel="noopener">Browse premium sheets on Etsy</a></p>
+
+    <Faq items={faq} title="Filling out a character sheet: FAQ" />
   </div>
 </Base>

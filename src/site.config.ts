@@ -16,12 +16,22 @@ export const ETSY = {
 export const etsyLink = (campaign: string, url: string = ETSY.url) =>
   `${url}${url.includes('?') ? '&' : '?'}${ETSY.utm}&utm_campaign=${campaign}`;
 
-export const NAV = [
-  { label: 'Character Sheets', href: '/' },
-  { label: 'Fillable', href: '/fillable-character-sheet/' },
-  { label: '2024 Sheet', href: '/2024-character-sheet/' },
-  { label: 'Class Sheets', href: '/class-character-sheets/' },
-  { label: 'How to Fill Out', href: '/how-to-fill-out-a-character-sheet/' },
+// Primary navigation. An item with `children` renders as a dropdown (desktop) / expandable group (mobile).
+export interface NavLink { label: string; href: string; desc?: string }
+export interface NavItem extends NavLink { children?: NavLink[] }
+
+export const NAV: NavItem[] = [
+  {
+    label: 'Character Sheets',
+    href: '/',
+    children: [
+      { label: 'Printable 5e sheet (PDF)', href: '/', desc: 'Blank sheets to print and fill in by hand' },
+      { label: 'Fillable sheet', href: '/fillable-character-sheet/', desc: 'Type into the PDF, save and reprint' },
+      { label: '2024 character sheet', href: '/2024-character-sheet/', desc: 'Built for the 2024 Player\'s Handbook' },
+      { label: 'Class sheets', href: '/class-character-sheets/', desc: 'Layouts made for each class' },
+    ],
+  },
+  { label: 'Guides', href: '/how-to-fill-out-a-character-sheet/' },
   { label: 'Classes', href: '/dnd-classes/' },
   { label: 'Species', href: '/dnd-species/' },
   { label: 'Dice Roller', href: '/dice-roller/' },

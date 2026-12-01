@@ -13,7 +13,9 @@ interface Props {
 }
 const { title, description, schema = [], noindex = false, ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
-const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+// Append the brand only when the result still fits in ~60 chars (Google truncation).
+const branded = `${title} | ${SITE.name}`;
+const fullTitle = title.includes(SITE.name) || branded.length > 60 ? title : branded;
 
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -21,6 +23,8 @@ const orgSchema = {
   name: SITE.name,
   url: SITE.url,
   logo: new URL('/favicon.svg', SITE.url).href,
+  description: '5e Character Sheets publishes free printable and form-fillable D&D 5e and 2024 character sheet PDFs, plus premium themed sheets on Etsy.',
+  sameAs: ['https://quillnbramble.etsy.com'],
 };
 const allSchema = [orgSchema, ...schema];
 ---

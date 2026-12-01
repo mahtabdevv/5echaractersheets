@@ -1,0 +1,39 @@
+---
+import { ETSY, etsyLink } from '../../site.config';
+interface Props {
+  eyebrow: string;
+  h2: string;
+  body: string;
+  bullets: string[];
+  cta: string;
+}
+const { eyebrow, h2, body, bullets, cta } = Astro.props;
+---
+<section class="premium" id="premium" aria-labelledby="premium-h">
+  <div class="container premium-inner">
+    <div class="premium-copy">
+      <p class="kicker">{eyebrow}</p>
+      <h2 id="premium-h">{h2}</h2>
+      {body && <p>{body}</p>}
+      {bullets.length > 0 && (
+        <ul class="rune-list">
+          {bullets.map((b) => <li>{b}</li>)}
+        </ul>
+      )}
+      <a class="btn etsy btn-lg" href={etsyLink('home-premium')} target="_blank" rel="noopener">
+        {cta} <span aria-hidden="true">↗</span><span class="sr-only"> (opens {ETSY.shop} on Etsy in a new tab)</span>
+      </a>
+    </div>
+    <div class="premium-art" aria-hidden="true">
+      <span class="cover cover--grove">
+        <svg viewBox="0 0 40 40"><path d="M20 4c8 8 10 18 0 32C10 22 12 12 20 4zm0 6v24" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+      </span>
+      <span class="cover cover--arcane">
+        <svg viewBox="0 0 40 40"><path d="M20 3l4.5 11.5L36 20l-11.5 4.5L20 37l-4.5-12.5L4 20l11.5-5.5z" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="20" cy="20" r="4" fill="currentColor" /></svg>
+      </span>
+      <span class="cover cover--gothic">
+        <svg viewBox="0 0 40 40"><path d="M27 6a14 14 0 1 0 7 22A12 12 0 1 1 27 6z" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+      </span>
+    </div>
+  </div>
+</section>

@@ -5,34 +5,77 @@ import Faq from '../components/Faq.astro';
 import SheetGrid from '../components/SheetGrid.astro';
 import { sheetsIn } from '../data/sheets';
 import { CLASSES } from '../data/classes';
-import { breadcrumbSchema, faqSchema } from '../data/schema';
+import { breadcrumbSchema, faqSchema, abs } from '../data/schema';
 import { sheetListSchema } from '../data/sheetSchema';
+import { etsyLink } from '../site.config';
 
-// Target: wizard/monk/rogue/fighter/artificer 5e character sheet (long tail)
+// Target: artificer 5e character sheet, dnd 5e rogue/fighter/wizard/monk character sheet, wizard character sheet 5e,
+// monk 5e character sheet, cleric/druid/paladin/warlock/bard character sheet 5e (long tail, ~350 combined)
 const title = '5e Class Character Sheets: Wizard, Rogue, Monk & More';
-const description = 'Free class-specific D&D 5e character sheets for Wizard, Rogue, Monk, Fighter, Cleric, Warlock and every other class. Printable PDF with class features built in.';
+const description = 'Free class character sheets for D&D 5e: what each class needs on its sheet, from Wizard spells to Rogue Sneak Attack, plus an Artificer sheet guide.';
 const path = '/class-character-sheets/';
+const updated = '2026-12-01';
 const all = sheetsIn('class');
+const artificerSheets = all.filter((s) => s.classSlug === 'artificer');
+const casterLabel: Record<string, string> = { None: 'No spell page', Half: 'Half caster', Full: 'Full caster', Pact: 'Pact magic' };
 const faq = [
-  { q: 'What is a class character sheet?', a: 'A sheet laid out for one class, with spaces for that class\'s features, such as Sneak Attack dice for a Rogue or Focus Points for a Monk.' },
-  { q: 'Do spellcasters need a different sheet?', a: 'Casters like Wizards, Clerics and Sorcerers need a spell page. Martial classes like Fighters and Barbarians usually do not.' },
+  { q: 'What is a class character sheet?', a: 'A class character sheet is laid out for one class, with spaces for that class\'s features. Examples are Sneak Attack dice for a Rogue, Focus Points for a Monk or a spellbook list for a Wizard.' },
+  { q: 'Do spellcasters need a different character sheet?', a: 'Spellcasters need a spell page, and martial classes usually do not. Bards, Clerics, Druids, Sorcerers, Warlocks and Wizards use it from level 1, while Paladins and Rangers fill in fewer, lower-level slots.' },
+  { q: 'Is there an Artificer 5e character sheet?', a: 'Yes, any full 5e character sheet works for an Artificer, as long as it has a spell page. Track your Intelligence-based spells, tool proficiencies and the magic items you have made in the features box.' },
+  { q: 'Which class has the simplest character sheet?', a: 'The Barbarian, Fighter and Rogue have the simplest sheets because they cast no spells. They are good picks for a first character.' },
+  { q: 'Can I use a standard 5e sheet for any class?', a: 'Yes. A standard three-page 5e character sheet covers every class. A class sheet just puts the features you use most in easier reach.' },
 ];
+const pageSchema = {
+  '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: abs(path), dateModified: updated,
+};
 ---
-<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Class Character Sheets', path }]), faqSchema(faq), sheetListSchema(all)]}>
+<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Class Character Sheets', path }]), faqSchema(faq), sheetListSchema(all), pageSchema]}>
   <PageHead title="5e Class Character Sheets" crumbs={[{ label: 'Class Character Sheets' }]} eyebrow="By class"
-    lead="Character sheets built around each class's features. Jump to your class below." />
+    lead="A class character sheet is a 5e sheet set up around one class's features, so a Wizard sees spell slots first and a Rogue sees Sneak Attack. 5e Character Sheets lists what every class needs to track below. Until a class sheet is ready, our standard printable sheet works for any class.">
+    <p class="muted" style="font-size:.9rem;margin-top:.5rem">Updated <time datetime={updated}>December 2026</time></p>
+  </PageHead>
   <div class="container">
-    <div class="tags" style="margin-bottom:2rem">{CLASSES.map((c) => <a class="tag" href={`#${c.slug}`} style="text-decoration:none">{c.name}</a>)}</div>
+    <div class="tags" style="margin-bottom:2rem">
+      {CLASSES.map((c) => <a class="tag" href={`#${c.slug}`} style="text-decoration:none">{c.name}</a>)}
+      <a class="tag" href="#artificer" style="text-decoration:none">Artificer</a>
+    </div>
+
+    <div class="prose" style="margin-bottom:2.5rem">
+      <h2>What does each class need on its character sheet?</h2>
+      <p>Every class uses the same core boxes. The differences are your hit die, your main ability and whether you need the spell page.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Class</th><th>Hit die</th><th>Main ability</th><th>Saving throws</th><th>Spells</th></tr></thead>
+        <tbody>
+          {CLASSES.map((c) => <tr><td><a href={`#${c.slug}`}>{c.name}</a></td><td>{c.hitDie}</td><td>{c.primary}</td><td>{c.saves}</td><td>{casterLabel[c.caster] ?? c.caster}</td></tr>)}
+          <tr><td><a href="#artificer">Artificer</a></td><td>d8</td><td>Intelligence</td><td>Constitution, Intelligence</td><td>Half caster</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted" style="font-size:.9rem">Rules for the 12 core classes follow the 2024 rules and SRD 5.2. The Artificer is not in SRD 5.2; it comes from separate Eberron and Tasha's Cauldron of Everything books.</p>
+    </div>
+
     {CLASSES.map((c) => {
       const list = all.filter((s) => s.classSlug === c.slug);
       return (
         <section id={c.slug} style="margin-bottom:2.5rem">
           <h2>{c.name} 5e character sheet</h2>
-          <p class="muted">{c.short} Key things to track: {c.features.slice(0, 3).map((f) => f.name).join(', ')}. <a href={`/dnd-classes/${c.slug}/`}>Read the {c.name} guide</a>.</p>
-          <SheetGrid sheets={list} empty={`A ${c.name} sheet is coming soon. Until then, use our standard printable sheet.`} />
+          <p class="muted">{c.short} Hit die {c.hitDie}, main ability {c.primary}. Key things to track: {c.features.slice(0, 3).map((f) => f.name).join(', ')}. <a href={`/dnd-classes/${c.slug}/`}>Read the {c.name} guide</a>.</p>
+          <SheetGrid sheets={list} empty={`A ${c.name} sheet is coming soon. Until then, use our standard printable 5e character sheet.`} />
         </section>
       );
     })}
-    <div class="prose"><Faq items={faq} /></div>
+
+    <section id="artificer" style="margin-bottom:2.5rem">
+      <h2>Artificer 5e character sheet</h2>
+      <p class="muted">An inventor who channels magic through tools and crafted items. Hit die d8, main ability Intelligence. Key things to track: Intelligence-based spell slots and spell save DC, tool proficiencies (including thieves' tools and tinker's tools), Magical Tinkering, and the magic items you have made.</p>
+      <SheetGrid sheets={artificerSheets} empty="An Artificer sheet is coming soon. Until then, use our standard printable 5e character sheet with its spell page." />
+    </section>
+
+    <div class="prose">
+      <h2>Want a premium version?</h2>
+      <p>Our Etsy shop, QuillnBramble, sells themed character sheet designs as instant digital downloads, for players who want a sheet that fits their class and campaign.</p>
+      <p><a class="btn etsy" href={etsyLink('class-cta')} target="_blank" rel="noopener">Browse premium sheets on Etsy</a></p>
+      <p>Still choosing a class? Compare all of them in our <a href="/dnd-classes/">D&amp;D 5e classes guide</a>, or grab the <a href="/">free printable 5e character sheet</a>.</p>
+      <Faq items={faq} title="Class character sheet FAQ" />
+    </div>
   </div>
 </Base>

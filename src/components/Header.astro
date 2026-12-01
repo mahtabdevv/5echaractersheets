@@ -1,24 +1,115 @@
 ---
-import { SITE, NAV, ETSY, etsyLink } from '../site.config';
+import { SITE, NAV, etsyLink } from '../site.config';
 const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="container bar">
-    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />{SITE.name}</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="logo" href="/" aria-label={`${SITE.name} home`}>
+      <img src="/favicon.svg" alt="" width="32" height="32" />
+      <span class="logo-word"><span class="logo-5e">5e</span> Character Sheets</span>
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="menu-label">Menu</span>
+    </button>
+
     <nav class="nav" id="site-nav" aria-label="Main">
-      {NAV.map((item) => (
-        <a href={item.href} aria-current={(item.href === '/' ? path === '/' : path.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a>
-      ))}
-      <a class="nav-etsy" href={etsyLink('header')} target="_blank" rel="noopener">Etsy Shop ↗</a>
+      <ul class="nav-list">
+        {NAV.map((item, i) =>
+          item.children ? (
+            <li class="nav-group">
+              <button
+                class:list={['nav-link', 'nav-toggle', { 'is-current': item.children.some((c) => isCurrent(c.href)) }]}
+                type="button"
+                aria-expanded="false"
+                aria-controls={`nav-sub-${i}`}
+              >
+                {item.label}
+                <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <ul class="nav-sub" id={`nav-sub-${i}`}>
+                {item.children.map((c) => (
+                  <li>
+                    <a href={c.href} aria-current={isCurrent(c.href) ? 'page' : undefined}>
+                      <span class="sub-label">{c.label}</span>
+                      {c.desc && <span class="sub-desc">{c.desc}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li>
+              <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          )
+        )}
+      </ul>
+      <a class="btn etsy nav-etsy" href={etsyLink('header')} target="_blank" rel="noopener">
+        Premium on Etsy <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+      </a>
     </nav>
   </div>
 </header>
+
 <script>
-  const btn = document.querySelector('.menu-btn');
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const menuBtn = header?.querySelector<HTMLButtonElement>('.menu-btn');
   const nav = document.getElementById('site-nav');
-  btn?.addEventListener('click', () => {
-    const open = nav?.classList.toggle('open');
-    btn.setAttribute('aria-expanded', String(!!open));
+  const toggles = Array.from(header?.querySelectorAll<HTMLButtonElement>('.nav-toggle') ?? []);
+
+  const setMenu = (open: boolean) => {
+    if (!menuBtn || !nav) return;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+    document.documentElement.classList.toggle('nav-locked', open);
+  };
+  const setGroup = (btn: HTMLButtonElement, open: boolean) => btn.setAttribute('aria-expanded', String(open));
+  const closeGroups = (except?: HTMLButtonElement) => toggles.forEach((t) => t !== except && setGroup(t, false));
+
+  menuBtn?.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+
+  toggles.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      closeGroups(btn);
+      setGroup(btn, open);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openToggle = toggles.find((t) => t.getAttribute('aria-expanded') === 'true');
+    if (openToggle) {
+      setGroup(openToggle, false);
+      openToggle.focus();
+      return;
+    }
+    if (menuBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+
+  // Close an open dropdown when focus or a click moves outside it.
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node;
+    toggles.forEach((t) => {
+      if (!t.parentElement?.contains(target)) setGroup(t, false);
+    });
+  });
+  header?.addEventListener('focusout', (e) => {
+    const next = (e as FocusEvent).relatedTarget as Node | null;
+    toggles.forEach((t) => {
+      if (next && !t.parentElement?.contains(next)) setGroup(t, false);
+    });
+  });
+
+  // Reset the mobile panel when the viewport grows past the breakpoint.
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (m) => {
+    if (m.matches) setMenu(false);
   });
 </script>
