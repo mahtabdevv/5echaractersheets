@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import SheetGrid from '../components/SheetGrid.astro';
+import { sheetsIn } from '../data/sheets';
+import { breadcrumbSchema, faqSchema } from '../data/schema';
+import { sheetListSchema } from '../data/sheetSchema';
+
+// Target: fillable character sheet 5e, 5e form fillable character sheet, editable 5e character sheet (~3.1K cluster)
+const title = 'Fillable 5e Character Sheet PDF (Free, Editable)';
+const description = 'Free form-fillable D&D 5e character sheet PDF. Type your character on your computer or phone, save it and print it. Editable fields, no sign-up.';
+const path = '/fillable-character-sheet/';
+const sheets = sheetsIn('fillable');
+const faq = [
+  { q: 'How do I fill in a fillable 5e character sheet?', a: 'Download the PDF and open it in Adobe Acrobat Reader (free), your browser or a PDF app. Click any box to type, then save the file.' },
+  { q: 'Why can\'t I type in the PDF?', a: 'Some preview apps open PDFs as images. Open the file in Adobe Acrobat Reader or Chrome instead, and make sure you downloaded the version marked Form-fillable.' },
+  { q: 'Can I fill out the character sheet on my phone?', a: 'Yes. The free Adobe Acrobat Reader app on Android and iPhone supports form fields.' },
+  { q: 'Does my data stay saved?', a: 'Your entries are saved inside the PDF file when you save it. Keep a backup copy, because the sheet is stored on your device, not online.' },
+];
+---
+<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Fillable Character Sheet', path }]), faqSchema(faq), sheetListSchema(sheets)]}>
+  <PageHead title="Fillable 5e Character Sheet" crumbs={[{ label: 'Fillable Character Sheet' }]} eyebrow="Form-fillable PDF"
+    lead="Type your character straight into the PDF, save it and print it whenever you need it. Free and editable." />
+  <div class="container">
+    <SheetGrid sheets={sheets} empty="Fillable sheets are coming soon." />
+    <div class="prose">
+      <h2>How to use a form-fillable character sheet</h2>
+      <ol>
+        <li>Download the fillable 5e character sheet PDF.</li>
+        <li>Open it in Adobe Acrobat Reader, Chrome, Edge or a PDF app on your phone.</li>
+        <li>Click a field and type. Use Tab to jump to the next box.</li>
+        <li>Save the file with your character's name, for example <em>Thorin-level-3.pdf</em>.</li>
+        <li>Update it when you level up, or print it for in-person sessions.</li>
+      </ol>
+      <div class="callout">Tip: save a new copy each time you level up. That way you always have a backup and can see how your character grew.</div>
+      <p>Prefer pencil and paper? Get a <a href="/">printable 5e character sheet</a>. Playing with the new rules? Use the <a href="/2024-character-sheet/">2024 character sheet</a>.</p>
+      <Faq items={faq} />
+    </div>
+  </div>
+</Base>

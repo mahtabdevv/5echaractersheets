@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import { SPECIES, type Species } from '../../data/species';
+import { CLASSES } from '../../data/classes';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+export function getStaticPaths() {
+  return SPECIES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Species };
+const path = `/dnd-species/${s.slug}/`;
+const title = `${s.name} D&D Species Guide (2024 & 5e)`;
+const description = `D&D ${s.name} guide: ${s.short} Size, speed, traits and best classes under the 2024 rules.`;
+const best = CLASSES.filter((c) => s.bestClasses.includes(c.slug));
+const others = SPECIES.filter((x) => x.slug !== s.slug);
+---
+<Base title={title} description={description} ogType="article"
+  schema={[breadcrumbSchema([{ name: 'Species', path: '/dnd-species/' }, { name: s.name, path }]), faqSchema(s.faq), articleSchema(title, description, path)]}>
+  <PageHead title={`${s.name} Species Guide`} crumbs={[{ label: 'Species', href: '/dnd-species/' }, { label: s.name }]} lead={s.short} />
+  <div class="container with-aside">
+    <article class="prose">
+      <h2>About the {s.name}</h2>
+      <p>{s.intro}</p>
+      <h2 id="traits">{s.name} traits</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Trait</th><th>Effect</th></tr></thead>
+        <tbody>{s.traits.map((t) => <tr><td><strong>{t.name}</strong></td><td>{t.text}</td></tr>)}</tbody>
+      </table></div>
+      <h2 id="classes">Best classes for a {s.name}</h2>
+      <ul>{best.map((c) => <li><a href={`/dnd-classes/${c.slug}/`}>{c.name}</a>: {c.short}</li>)}</ul>
+      <Faq items={s.faq} title={`${s.name} FAQ`} />
+      <h2>Other species</h2>
+      <div class="grid">{others.map((o) => <a class="card" href={`/dnd-species/${o.slug}/`}><h3>{o.name}</h3><p>{o.size}, {o.speed}</p></a>)}</div>
+    </article>
+    <aside class="aside">
+      <div class="facts">
+        <h3>{s.name} at a glance</h3>
+        <dl><dt>Size</dt><dd>{s.size}</dd><dt>Speed</dt><dd>{s.speed}</dd><dt>Traits</dt><dd>{s.traits.length}</dd></dl>
+      </div>
+    </aside>
+  </div>
+</Base>

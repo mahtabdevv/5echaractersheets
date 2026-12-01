@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import { CLASSES, type DndClass } from '../../data/classes';
+import { SPECIES } from '../../data/species';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+export function getStaticPaths() {
+  return CLASSES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: DndClass };
+const path = `/dnd-classes/${c.slug}/`;
+const title = `${c.name} D&D Class Guide (2024 & 5e)`;
+const description = `D&D ${c.name} guide: ${c.short} Hit die, abilities, features by level, playstyle tips and FAQ for the 2024 rules.`;
+const goodSpecies = SPECIES.filter((s) => s.bestClasses.includes(c.slug));
+const others = CLASSES.filter((x) => x.slug !== c.slug);
+---
+<Base title={title} description={description} ogType="article"
+  schema={[breadcrumbSchema([{ name: 'Classes', path: '/dnd-classes/' }, { name: c.name, path }]), faqSchema(c.faq), articleSchema(title, description, path)]}>
+  <PageHead title={`${c.name} Class Guide`} crumbs={[{ label: 'Classes', href: '/dnd-classes/' }, { label: c.name }]} eyebrow={c.role} lead={c.short} />
+
+  <div class="container with-aside">
+    <article class="prose">
+      <h2 id="overview">What is the {c.name}?</h2>
+      <p>{c.intro}</p>
+
+      <h2 id="features">{c.name} features by level</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Level</th><th>Feature</th><th>What it does</th></tr></thead>
+          <tbody>{c.features.map((f) => <tr><td>{f.level}</td><td><strong>{f.name}</strong></td><td>{f.text}</td></tr>)}</tbody>
+        </table>
+      </div>
+
+      {c.extraSection && (
+        <Fragment>
+          <h2 id="extra">{c.extraSection.title}</h2>
+          <p>{c.extraSection.body}</p>
+          {c.slug === 'druid' && <p><a class="btn ghost" href="/wild-shape-5e/">Open the Wild Shape guide</a></p>}
+        </Fragment>
+      )}
+
+      <h2 id="tips">How to play a {c.name}</h2>
+      <ul>{c.playstyle.map((p) => <li>{p}</li>)}</ul>
+
+      <div class="callout"><strong>Who should play a {c.name}?</strong> {c.goodFor}</div>
+
+      {goodSpecies.length > 0 && (
+        <Fragment>
+          <h2 id="species">Good species for a {c.name}</h2>
+          <p>In the 2024 rules any species works with any class, because ability increases come from your background. These species have traits that fit especially well:</p>
+          <ul>{goodSpecies.map((s) => <li><a href={`/dnd-species/${s.slug}/`}>{s.name}</a>: {s.short}</li>)}</ul>
+        </Fragment>
+      )}
+
+      <Faq items={c.faq} title={`${c.name} FAQ`} />
+
+      <h2>Other classes</h2>
+      <div class="grid">{others.map((o) => <a class="card" href={`/dnd-classes/${o.slug}/`}><h3>{o.name}</h3><p>{o.role}</p></a>)}</div>
+    </article>
+
+    <aside class="aside">
+      <div class="facts">
+        <h3>{c.name} quick facts</h3>
+        <dl>
+          <dt>Hit die</dt><dd>{c.hitDie}</dd>
+          <dt>Primary</dt><dd>{c.primary}</dd>
+          <dt>Saves</dt><dd>{c.saves}</dd>
+          <dt>Armor</dt><dd>{c.armor}</dd>
+          <dt>Weapons</dt><dd>{c.weapons}</dd>
+          <dt>Magic</dt><dd>{c.caster}</dd>
+          <dt>Complexity</dt><dd>{c.complexity}</dd>
+          <dt>SRD subclass</dt><dd>{c.srdSubclass}</dd>
+        </dl>
+      </div>
+      <div class="toc">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features by level</a></li>
+          {c.extraSection && <li><a href="#extra">{c.extraSection.title}</a></li>}
+          <li><a href="#tips">How to play</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+      <div class="facts" style="margin-top:1rem">
+        <h3>Ready to build?</h3>
+        <p class="muted" style="font-size:.93rem">Grab a free printable sheet for your {c.name}.</p>
+        <a class="btn" href="/">Get a character sheet</a>
+      </div>
+    </aside>
+  </div>
+</Base>

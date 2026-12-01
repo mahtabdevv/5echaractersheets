@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import SheetGrid from '../components/SheetGrid.astro';
+import { sheetsIn } from '../data/sheets';
+import { breadcrumbSchema, faqSchema } from '../data/schema';
+import { sheetListSchema } from '../data/sheetSchema';
+
+// Target: dnd 5e 2024 character sheet, 5e 2024 character sheet, 2024 character sheet pdf
+const title = 'D&D 2024 Character Sheet PDF (Free 5e 2024 Sheet)';
+const description = 'Free D&D 2024 character sheet PDF, built for the 2024 Player\'s Handbook rules: Weapon Mastery, Heroic Inspiration, Origin feats and more. Printable and fillable.';
+const path = '/2024-character-sheet/';
+const sheets = sheetsIn('2024');
+const changes = [
+  { t: 'Background gives ability scores', d: 'Ability score increases now come from your background, together with an Origin feat and two skills.' },
+  { t: 'Species instead of race', d: 'The sheet says species. Species give traits like darkvision, but no ability increases.' },
+  { t: 'Weapon Mastery', d: 'Martial classes need space to record the mastery property of each weapon they use.' },
+  { t: 'Heroic Inspiration', d: 'Replaces the old Inspiration box. Humans regain it after every long rest.' },
+  { t: 'Subclass at level 3', d: 'Every class now picks its subclass at level 3.' },
+  { t: 'Feat categories', d: 'Origin, General, Fighting Style and Epic Boon feats are tracked separately.' },
+];
+const faq = [
+  { q: 'Is there an official 2024 character sheet?', a: 'The 2024 Player\'s Handbook includes its own sheet. Ours is a free alternative designed for the same rules.' },
+  { q: 'Can I use a 2014 5e character sheet for 2024 rules?', a: 'Yes, but you will need to write Weapon Mastery, Heroic Inspiration and your Origin feat in the margins. A 2024 sheet has dedicated spaces for them.' },
+  { q: 'Is 2024 D&D still 5e?', a: 'Yes. The 2024 rules are a revision of fifth edition and are compatible with most 5e adventures and monsters.' },
+];
+---
+<Base title={title} description={description} schema={[breadcrumbSchema([{ name: '2024 Character Sheet', path }]), faqSchema(faq), sheetListSchema(sheets)]}>
+  <PageHead title="D&D 2024 Character Sheet" crumbs={[{ label: '2024 Character Sheet' }]} eyebrow="2024 Player's Handbook rules"
+    lead="A free 5e 2024 character sheet with spaces for everything the new rules added. Download, print or fill it in." />
+  <div class="container">
+    <SheetGrid sheets={sheets} empty="The 2024 sheet is coming soon." />
+    <div class="prose">
+      <h2>What's different on a 2024 character sheet?</h2>
+      <div class="grid wide">{changes.map((c) => <div class="card"><h3>{c.t}</h3><p>{c.d}</p></div>)}</div>
+      <p style="margin-top:1rem">Read more about the new rules in our <a href="/dnd-classes/">2024 class guides</a>, the <a href="/dnd-species/">species list</a> and <a href="/dnd-feats/">feats explained</a>.</p>
+      <Faq items={faq} />
+    </div>
+  </div>
+</Base>

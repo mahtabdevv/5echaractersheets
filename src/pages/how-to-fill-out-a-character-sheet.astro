@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import { breadcrumbSchema, faqSchema, abs } from '../data/schema';
+
+// Target: how to fill out a 5e character sheet, 5e character sheet example, character sheet guide
+const title = 'How to Fill Out a D&D 5e Character Sheet (Step by Step)';
+const description = 'A beginner guide to filling out a D&D 5e character sheet: ability scores, modifiers, skills, hit points, Armor Class and spells, with a worked example.';
+const path = '/how-to-fill-out-a-character-sheet/';
+const steps = [
+  { t: 'Choose a class', d: 'Your class sets your hit die, saving throws, armor and weapons. Write it in the class and level box at the top. See our class guides if you are undecided.' },
+  { t: 'Choose a background and species', d: 'In the 2024 rules your background gives your ability score increases, two skill proficiencies and an Origin feat. Your species gives traits like darkvision and sets your speed.' },
+  { t: 'Set your ability scores', d: 'Assign the standard array 15, 14, 13, 12, 10, 8 to Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma, then add your background increases.' },
+  { t: 'Work out your modifiers', d: 'Subtract 10 from each score, divide by 2 and round down. A score of 15 gives +2, a score of 8 gives −1. Write each modifier in the small box under its score.' },
+  { t: 'Add your proficiency bonus', d: 'At levels 1 to 4 your proficiency bonus is +2. Add it to the saving throws and skills your class and background make you proficient in, and fill in their bubbles.' },
+  { t: 'Calculate hit points', d: 'At level 1, take the maximum of your hit die and add your Constitution modifier. A Fighter (d10) with Constitution +2 starts with 12 hit points.' },
+  { t: 'Armor Class, Initiative and speed', d: 'Armor Class depends on your armor plus Dexterity. Initiative is your Dexterity modifier. Speed comes from your species, usually 30 feet.' },
+  { t: 'Attacks and equipment', d: 'For each weapon, the attack bonus is your ability modifier plus proficiency. Damage is the weapon die plus the same ability modifier.' },
+  { t: 'Spells (if you cast)', d: 'Spell save DC is 8 + proficiency + spellcasting modifier. Spell attack bonus is proficiency + spellcasting modifier. List your cantrips and prepared spells on page 3.' },
+  { t: 'Personality and backstory', d: 'Finish with a name, appearance and a few lines of backstory. This is where your character comes to life.' },
+];
+const example = [
+  ['Strength', '15', '+2'], ['Dexterity', '13', '+1'], ['Constitution', '14', '+2'],
+  ['Intelligence', '8', '−1'], ['Wisdom', '12', '+1'], ['Charisma', '10', '+0'],
+];
+const faq = [
+  { q: 'What do I need to fill out a character sheet?', a: 'A blank 5e character sheet, a pencil, a set of dice (or a dice roller) and the rules for your class, species and background.' },
+  { q: 'How long does it take to make a character?', a: 'About 30 to 60 minutes for a first character. With practice it takes 15 minutes.' },
+  { q: 'Should I write in pen or pencil?', a: 'Pencil. Hit points, gold, spell slots and equipment change constantly during play.' },
+];
+const howTo = {
+  '@context': 'https://schema.org', '@type': 'HowTo', name: title, description, url: abs(path),
+  step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.t, text: s.d })),
+};
+---
+<Base title={title} description={description} ogType="article" schema={[breadcrumbSchema([{ name: 'How to Fill Out a Character Sheet', path }]), faqSchema(faq), howTo]}>
+  <PageHead title="How to Fill Out a 5e Character Sheet" crumbs={[{ label: 'How to Fill Out' }]} eyebrow="Beginner guide"
+    lead="Ten steps from blank sheet to ready-to-play character. Grab a sheet and follow along." />
+  <div class="container prose">
+    <p><a class="btn" href="/">Download a free character sheet first</a></p>
+    <ol>
+      {steps.map((s) => <li style="margin-bottom:1rem"><strong style="color:var(--parchment)">{s.t}.</strong> {s.d}</li>)}
+    </ol>
+
+    <h2>Worked example: level 1 Human Fighter</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Ability</th><th>Score</th><th>Modifier</th></tr></thead>
+      <tbody>{example.map(([a, s, m]) => <tr><td>{a}</td><td>{s}</td><td>{m}</td></tr>)}</tbody>
+    </table></div>
+    <p>With a proficiency bonus of +2, this Fighter has a longsword attack of +4 (Strength +2, proficiency +2) dealing 1d8 + 2 slashing damage, 12 hit points (10 + Constitution 2), and Strength and Constitution saving throws of +4.</p>
+
+    <Faq items={faq} />
+  </div>
+</Base>

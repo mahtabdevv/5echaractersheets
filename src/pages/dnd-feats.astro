@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../data/schema';
+
+const title = 'D&D Feats Explained: Every Feat Type in 2024 & 5e';
+const description = 'How D&D feats work in the 2024 rules: Origin, General, Fighting Style and Epic Boon feats, when you get them, and the best feats for new players.';
+const path = '/dnd-feats/';
+const cats = [
+  { name: 'Origin feats', when: 'Level 1, from your background', text: 'Every character starts with one Origin feat from their background. Humans get a second one. These are small but useful boosts.', ex: 'Alert, Magic Initiate, Savage Attacker, Skilled' },
+  { name: 'General feats', when: 'Level 4 and up', text: 'Taken in place of an Ability Score Improvement. Most also raise an ability score by 1, so you rarely lose out by picking one.', ex: 'Ability Score Improvement, Grappler' },
+  { name: 'Fighting Style feats', when: 'Through the Fighting Style feature', text: 'Fighters, Paladins and Rangers gain these through their class. They improve one way of fighting.', ex: 'Archery, Defense, Great Weapon Fighting, Two-Weapon Fighting' },
+  { name: 'Epic Boon feats', when: 'Level 19', text: 'Very powerful feats for characters at the top of their power, granted at level 19 or by your DM as a reward.', ex: 'Boon of Combat Prowess, Boon of Dimensional Travel, Boon of Fate, Boon of Truesight' },
+];
+const srdFeats = [
+  { n: 'Alert', c: 'Origin', d: 'Add your proficiency bonus to Initiative and swap initiative with a willing ally.' },
+  { n: 'Magic Initiate', c: 'Origin', d: 'Learn two cantrips and a level 1 spell from the Cleric, Druid or Wizard list.' },
+  { n: 'Savage Attacker', c: 'Origin', d: 'Once per turn, roll weapon damage dice twice and use the higher result.' },
+  { n: 'Skilled', c: 'Origin', d: 'Gain proficiency in any three skills or tools.' },
+  { n: 'Ability Score Improvement', c: 'General', d: 'Increase one ability score by 2, or two scores by 1.' },
+  { n: 'Grappler', c: 'General', d: 'Punch and grab in one move, and gain advantage against creatures you are grappling.' },
+  { n: 'Archery', c: 'Fighting Style', d: '+2 bonus to attack rolls with ranged weapons.' },
+  { n: 'Defense', c: 'Fighting Style', d: '+1 to Armor Class while wearing armor.' },
+  { n: 'Great Weapon Fighting', c: 'Fighting Style', d: 'Treat 1s and 2s on damage dice as 3s with two-handed weapons.' },
+  { n: 'Two-Weapon Fighting', c: 'Fighting Style', d: 'Add your ability modifier to the damage of your extra light-weapon attack.' },
+];
+const faq = [
+  { q: 'How do feats work in 5e and 2024?', a: 'A feat is a special talent that gives your character a new ability. In 2024 you get an Origin feat at level 1 and can choose a feat whenever you would gain an Ability Score Improvement.' },
+  { q: 'When do you get feats in D&D?', a: 'At level 1 from your background, then at levels 4, 8, 12 and 16 for most classes, with Fighters and Rogues getting extra. Epic Boons come at level 19.' },
+  { q: 'Should I take a feat or an Ability Score Improvement?', a: 'If your main ability score is odd, a feat that also adds +1 is usually the better deal. Otherwise raise your main score to 20 first.' },
+  { q: 'Can I take the same feat twice?', a: 'Only if the feat says it is repeatable, such as Ability Score Improvement.' },
+];
+---
+<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Feats', path }]), faqSchema(faq), articleSchema(title, description, path)]}>
+  <PageHead title="D&D Feats Explained" crumbs={[{ label: 'Feats' }]} eyebrow="Character options"
+    lead="Feats are special talents that make your character unique. The 2024 rules split them into four categories and give every character a feat at level 1." />
+  <div class="container">
+    <h2>The four types of feats</h2>
+    <div class="grid wide">
+      {cats.map((c) => (
+        <div class="card">
+          <h3>{c.name}</h3>
+          <p style="margin-bottom:.6rem"><span class="tag red">{c.when}</span></p>
+          <p>{c.text}</p>
+          <p style="margin-top:.6rem"><strong style="color:var(--parchment)">Examples:</strong> {c.ex}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 id="list">Feat list (SRD 5.2)</h2>
+    <p class="muted">These feats are in the free SRD 5.2. The 2024 Player's Handbook adds many more.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feat</th><th>Category</th><th>Summary</th></tr></thead>
+        <tbody>{srdFeats.map((f) => <tr><td><strong>{f.n}</strong></td><td>{f.c}</td><td>{f.d}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>Best feats for new players</h2>
+      <p>Alert is a safe pick for almost anyone, because acting first wins fights. Spellcasters benefit from Magic Initiate for extra utility. Martial characters get steady value from Savage Attacker, and your Fighting Style feat should match your weapon: Archery for bows, Great Weapon Fighting for two-handed swords and axes.</p>
+      <Faq items={faq} />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE } from '../site.config';
+---
+<Base title="Legal, Privacy & SRD Notice" description={`Legal notice, privacy policy and SRD 5.2 attribution for ${SITE.name}.`}>
+  <PageHead title="Legal & SRD Notice" crumbs={[{ label: 'Legal' }]} />
+  <div class="container prose">
+    <h2>SRD 5.2 attribution</h2>
+    <p>This work includes material from the System Reference Document 5.2 ("SRD 5.2") by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd" rel="nofollow noopener">https://www.dndbeyond.com/srd</a>. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at <a href="https://creativecommons.org/licenses/by/4.0/legalcode" rel="nofollow noopener">https://creativecommons.org/licenses/by/4.0/legalcode</a>.</p>
+    <h2>Unofficial fan content</h2>
+    <p>{SITE.name} is an independent site. It is not affiliated with, endorsed, sponsored or approved by Wizards of the Coast. Dungeons & Dragons and D&D are trademarks of Wizards of the Coast LLC, used here only to describe the game our content is about.</p>
+    <h2>Our Etsy shop</h2>
+    <p>Premium character sheets are sold through our own Etsy shop, QuillnBramble. Free sheets on this site are always free.</p>
+    <h2>Affiliate disclosure</h2>
+    <p>Some links on this site may be affiliate links. If you buy through them we may earn a small commission at no extra cost to you.</p>
+    <h2>Privacy</h2>
+    <p>We do not require accounts or email addresses to use our tools or download sheets. Basic, anonymous analytics may be used to understand which pages are helpful. Contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with any questions.</p>
+  </div>
+</Base>

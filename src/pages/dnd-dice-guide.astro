@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../data/schema';
+
+const title = 'D&D Dice Guide: How Many Dice in a Set & How to Read Them';
+const description = 'A beginner guide to D&D dice: the 7 dice in a set, how many sides each has, how to read a d10 and d100, what each die is used for and dice materials.';
+const path = '/dnd-dice-guide/';
+const set = [
+  { d: 'd4', s: 4, use: 'Small weapons like daggers, and healing like Cure Wounds bonuses.', read: 'Read the number at the top point (or along the bottom edge, depending on the style).' },
+  { d: 'd6', s: 6, use: 'Shortswords, Sneak Attack and Fireball damage.', read: 'The face on top.' },
+  { d: 'd8', s: 8, use: 'Longswords, rapiers and many healing spells.', read: 'The face on top.' },
+  { d: 'd10', s: 10, use: 'Heavy crossbows, Fire Bolt and the ones digit of a d100 roll.', read: 'The face on top. 0 means 10 when rolled alone.' },
+  { d: 'd% (d100)', s: 100, use: 'Percentile tables like wild magic and loot.', read: 'Roll with a d10: the tens die (00–90) plus the ones die. 00 and 0 together is 100.' },
+  { d: 'd12', s: 12, use: 'Greataxes and the Barbarian hit die.', read: 'The face on top.' },
+  { d: 'd20', s: 20, use: 'Attack rolls, ability checks and saving throws.', read: 'The face on top. A 20 is a critical hit on attacks.' },
+];
+const faq = [
+  { q: 'How many dice are in a D&D set?', a: 'Seven: d4, d6, d8, d10, d% (percentile d10), d12 and d20. Many sets now include extra d6s or a second d20 for advantage.' },
+  { q: 'How many sides does each D&D die have?', a: '4, 6, 8, 10, 10 (percentile), 12 and 20.' },
+  { q: 'What are liquid core dice?', a: 'Resin dice with a sealed cavity of liquid and glitter inside. They look striking, but the liquid can make them slightly less balanced than solid dice.' },
+  { q: 'What is the best material for D&D dice?', a: 'Acrylic and resin are cheap and light, metal dice are heavy and durable, and gemstone dice are beautiful but fragile. All are fine for play.' },
+];
+---
+<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Dice Guide', path }]), faqSchema(faq), articleSchema(title, description, path)]}>
+  <PageHead title="The D&D Dice Guide" crumbs={[{ label: 'Dice Guide' }]} eyebrow="Beginner guide"
+    lead="Seven odd-looking dice and a lot of questions. Here is what each one does and how to read it." />
+  <div class="container prose">
+    <h2>The 7 dice in a D&D set</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Die</th><th>Sides</th><th>Used for</th><th>How to read it</th></tr></thead>
+      <tbody>{set.map((x) => <tr><td><strong>{x.d}</strong></td><td>{x.s}</td><td>{x.use}</td><td>{x.read}</td></tr>)}</tbody>
+    </table></div>
+    <p>Don't have dice yet? Use our free <a href="/dice-roller/">online dice roller</a>.</p>
+
+    <h2>Dice materials</h2>
+    <p><strong>Acrylic</strong> dice are inexpensive and great for a first set. <strong>Resin</strong> dice come in colorful, hand-poured designs. <strong>Liquid core</strong> dice have a liquid-filled center. <strong>Metal</strong> dice are heavy and nearly indestructible, so roll them on a tray. <strong>Gemstone</strong> dice are cut from real stone and are better for display than for hard surfaces.</p>
+
+    <h2>Custom d20s</h2>
+    <p>A custom or engraved d20 makes a great gift for a player or Dungeon Master. Look for makers who let you replace the 20 face with a symbol or initials.</p>
+    <!-- Affiliate product blocks can go here later -->
+
+    <Faq items={faq} />
+  </div>
+</Base>

@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import { SPECIES, SPECIES_FAQ } from '../../data/species';
+import { CLASSES } from '../../data/classes';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const title = 'D&D Species List: All Races Explained (2024 & 5e)';
+const description = 'Every playable D&D species (formerly races) in the 2024 rules: size, speed, key traits and the best classes for each. Dwarf, Elf, Orc, Tiefling and more.';
+const path = '/dnd-species/';
+const cname = (s: string) => CLASSES.find((c) => c.slug === s)?.name ?? s;
+---
+<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Species', path }]), faqSchema(SPECIES_FAQ), articleSchema(title, description, path)]}>
+  <PageHead title="D&D Species (Races) List" crumbs={[{ label: 'Species' }]} eyebrow="2024 & 5e"
+    lead="Your species is your character's ancestry. It sets your size and speed and gives you special traits like darkvision or a breath weapon. In the 2024 rules, races are called species." />
+  <div class="container">
+    <div class="grid">
+      {SPECIES.map((s) => (
+        <a class="card" href={`/dnd-species/${s.slug}/`}>
+          <h3>{s.name}</h3><p>{s.short}</p>
+          <div class="tags"><span class="tag">{s.size}</span><span class="tag">{s.speed}</span></div>
+        </a>
+      ))}
+    </div>
+
+    <h2 id="compare">Species comparison</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Species</th><th>Size</th><th>Speed</th><th>Key traits</th><th>Great with</th></tr></thead>
+        <tbody>
+          {SPECIES.map((s) => (
+            <tr>
+              <td><a href={`/dnd-species/${s.slug}/`}>{s.name}</a></td><td>{s.size}</td><td>{s.speed}</td>
+              <td>{s.traits.map((t) => t.name).join(', ')}</td>
+              <td>{s.bestClasses.map(cname).join(', ')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>Races vs species: what changed?</h2>
+      <p>The 2024 Player's Handbook replaced the word race with species. The bigger change is mechanical: your ability score increases now come from your background, not your species. That frees you to play any species with any class without falling behind.</p>
+      <Faq items={SPECIES_FAQ} />
+    </div>
+  </div>
+</Base>

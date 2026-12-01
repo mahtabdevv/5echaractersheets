@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE } from '../site.config';
+---
+<Base title="About" description={`About ${SITE.name}: free, clear D&D guides, character sheets and tools for players and Dungeon Masters.`}>
+  <PageHead title={`About ${SITE.name}`} crumbs={[{ label: 'About' }]} />
+  <div class="container prose">
+    <p>{SITE.name} makes Dungeons & Dragons easier to learn and quicker to play. We write plain-language guides to every class and species, share free printable character sheets and build simple tools like our dice roller.</p>
+    <p>Questions or corrections? Email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  </div>
+</Base>

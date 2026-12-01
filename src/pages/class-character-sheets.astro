@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import SheetGrid from '../components/SheetGrid.astro';
+import { sheetsIn } from '../data/sheets';
+import { CLASSES } from '../data/classes';
+import { breadcrumbSchema, faqSchema } from '../data/schema';
+import { sheetListSchema } from '../data/sheetSchema';
+
+// Target: wizard/monk/rogue/fighter/artificer 5e character sheet (long tail)
+const title = '5e Class Character Sheets: Wizard, Rogue, Monk & More';
+const description = 'Free class-specific D&D 5e character sheets for Wizard, Rogue, Monk, Fighter, Cleric, Warlock and every other class. Printable PDF with class features built in.';
+const path = '/class-character-sheets/';
+const all = sheetsIn('class');
+const faq = [
+  { q: 'What is a class character sheet?', a: 'A sheet laid out for one class, with spaces for that class\'s features, such as Sneak Attack dice for a Rogue or Focus Points for a Monk.' },
+  { q: 'Do spellcasters need a different sheet?', a: 'Casters like Wizards, Clerics and Sorcerers need a spell page. Martial classes like Fighters and Barbarians usually do not.' },
+];
+---
+<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Class Character Sheets', path }]), faqSchema(faq), sheetListSchema(all)]}>
+  <PageHead title="5e Class Character Sheets" crumbs={[{ label: 'Class Character Sheets' }]} eyebrow="By class"
+    lead="Character sheets built around each class's features. Jump to your class below." />
+  <div class="container">
+    <div class="tags" style="margin-bottom:2rem">{CLASSES.map((c) => <a class="tag" href={`#${c.slug}`} style="text-decoration:none">{c.name}</a>)}</div>
+    {CLASSES.map((c) => {
+      const list = all.filter((s) => s.classSlug === c.slug);
+      return (
+        <section id={c.slug} style="margin-bottom:2.5rem">
+          <h2>{c.name} 5e character sheet</h2>
+          <p class="muted">{c.short} Key things to track: {c.features.slice(0, 3).map((f) => f.name).join(', ')}. <a href={`/dnd-classes/${c.slug}/`}>Read the {c.name} guide</a>.</p>
+          <SheetGrid sheets={list} empty={`A ${c.name} sheet is coming soon. Until then, use our standard printable sheet.`} />
+        </section>
+      );
+    })}
+    <div class="prose"><Faq items={faq} /></div>
+  </div>
+</Base>

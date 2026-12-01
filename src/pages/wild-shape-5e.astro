@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../data/schema';
+
+const title = 'Wild Shape 5e & 2024: Rules and Beast Forms List by Level';
+const description = 'Complete D&D Wild Shape guide for Druids: 2024 and 5e rules, max CR by level, how many forms you know, and the best beast forms to pick.';
+const path = '/wild-shape-5e/';
+const progression = [
+  { lvl: 2, cr: '1/4', fly: 'No', known: 4 },
+  { lvl: 4, cr: '1/2', fly: 'No', known: 6 },
+  { lvl: 8, cr: '1', fly: 'Yes', known: 8 },
+];
+const forms = [
+  { n: 'Wolf', cr: '1/4', use: 'Pack tactics in melee, good for team fights.' },
+  { n: 'Panther', cr: '1/4', use: 'Climbing, stealth and a pounce attack.' },
+  { n: 'Giant Badger', cr: '1/4', use: 'Burrowing and tough for its level.' },
+  { n: 'Riding Horse', cr: '1/4', use: 'Fast travel and carrying an ally.' },
+  { n: 'Cat', cr: '0', use: 'Perfect scout. Nobody suspects a cat.' },
+  { n: 'Black Bear', cr: '1/2', use: 'Extra hit points and climbing.' },
+  { n: 'Crocodile', cr: '1/2', use: 'Swimming, holding breath and grappling bites.' },
+  { n: 'Reef Shark', cr: '1/2', use: 'Fast underwater combat.' },
+  { n: 'Brown Bear', cr: '1', use: 'A sturdy melee form with strong attacks.' },
+  { n: 'Dire Wolf', cr: '1', use: 'Pack tactics and knocking foes prone.' },
+  { n: 'Giant Spider', cr: '1', use: 'Climbing walls and restraining webs.' },
+  { n: 'Giant Eagle', cr: '1', use: 'Flying scout once you reach level 8.' },
+];
+const faq = [
+  { q: 'How many times can a Druid use Wild Shape?', a: 'In the 2024 rules, twice at level 2, three times at level 6 and four times at level 17. You regain one use on a short rest and all uses on a long rest.' },
+  { q: 'How long does Wild Shape last?', a: 'A number of hours equal to half your Druid level, rounded down, unless you end it early or are knocked out.' },
+  { q: 'Can I cast spells in Wild Shape?', a: 'You cannot cast spells in beast form under the 2024 rules, but you can keep concentrating on a spell you cast before transforming.' },
+  { q: 'What is the difference between 2014 and 2024 Wild Shape?', a: 'In 2024 you know a set list of forms, you gain temporary hit points equal to your Druid level instead of taking the beast\'s hit points, and you keep your own mental scores and features.' },
+];
+---
+<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Classes', path: '/dnd-classes/' }, { name: 'Druid', path: '/dnd-classes/druid/' }, { name: 'Wild Shape', path }]), faqSchema(faq), articleSchema(title, description, path)]}>
+  <PageHead title="Wild Shape Guide & Beast Forms List" crumbs={[{ label: 'Classes', href: '/dnd-classes/' }, { label: 'Druid', href: '/dnd-classes/druid/' }, { label: 'Wild Shape' }]} eyebrow="Druid guide"
+    lead="Wild Shape lets a Druid turn into a beast from level 2. Here are the rules, the limits by level and the most useful forms to learn." />
+  <div class="container prose">
+    <h2>How Wild Shape works (2024)</h2>
+    <ul>
+      <li><strong>Action:</strong> a bonus action to transform.</li>
+      <li><strong>Uses:</strong> 2 at level 2, rising with level. Regain one on a short rest, all on a long rest.</li>
+      <li><strong>Duration:</strong> hours equal to half your Druid level.</li>
+      <li><strong>Hit points:</strong> you gain temporary hit points equal to your Druid level.</li>
+      <li><strong>Forms:</strong> you know a set number of beast forms and can swap one on a long rest.</li>
+    </ul>
+
+    <h2 id="levels">Max CR and forms known by level</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Druid level</th><th>Max CR</th><th>Fly speed allowed</th><th>Forms known</th></tr></thead>
+      <tbody>{progression.map((p) => <tr><td>{p.lvl}</td><td>{p.cr}</td><td>{p.fly}</td><td>{p.known}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2 id="forms">Best Wild Shape forms</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Beast</th><th>CR</th><th>Best used for</th></tr></thead>
+      <tbody>{forms.map((f) => <tr><td><strong>{f.n}</strong></td><td>{f.cr}</td><td>{f.use}</td></tr>)}</tbody>
+    </table></div>
+
+    <div class="callout">Playing with the 2014 rules? The max CR steps are the same, but swimming forms are also limited until level 4, and you use the beast's own hit points instead of temporary hit points.</div>
+
+    <Faq items={faq} />
+    <p>Back to the <a href="/dnd-classes/druid/">Druid class guide</a>.</p>
+  </div>
+</Base>

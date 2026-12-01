@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import SheetGrid from '../components/SheetGrid.astro';
+import { SITE, ETSY, etsyLink } from '../site.config';
+import { sheetsIn } from '../data/sheets';
+import { CLASSES } from '../data/classes';
+import { faqSchema } from '../data/schema';
+import { sheetListSchema } from '../data/sheetSchema';
+
+// Target: "dnd 5e character sheet" (18K), "5e character sheet" (13K), "5e character sheet pdf", "printable", "blank"
+const title = 'Free D&D 5e Character Sheet PDF (Printable & Fillable)';
+const description = 'Download a free D&D 5e character sheet PDF. Printable, blank and form-fillable sheets for 5e and 2024 rules. No sign-up, no email, just download and play.';
+const sheets = sheetsIn('printable');
+const faq = [
+  { q: 'Where can I get a free 5e character sheet?', a: 'Right here. Every D&D 5e character sheet on this page is a free PDF you can download and print. No account or email is needed.' },
+  { q: 'Is there a fillable 5e character sheet PDF?', a: 'Yes. Sheets marked Form-fillable can be typed into in Adobe Acrobat Reader, a browser or most PDF apps, then saved or printed. See all of them on our fillable character sheet page.' },
+  { q: 'What size paper should I print a 5e character sheet on?', a: 'Our sheets are sized for US Letter and print fine on A4. Choose "Actual size" or 100% in the print settings so nothing gets cut off.' },
+  { q: 'Do 5e character sheets work for the 2024 rules?', a: 'Mostly, yes. The 2024 rules add things like Weapon Mastery and Heroic Inspiration, so a 2024 character sheet has spaces for them. You can find one on our 2024 character sheet page.' },
+  { q: 'How many pages is a 5e character sheet?', a: 'The standard layout has three pages: main stats, character details and backstory, and spellcasting. Non-casters only need the first two.' },
+  { q: 'Can I use these sheets for my group or stream?', a: 'Yes. They are free for personal use at your table, online games and streams. Please link to this site instead of re-uploading the files.' },
+];
+const pagesGuide = [
+  { t: 'Page 1: Core stats', d: 'Ability scores and modifiers, saving throws, skills, Armor Class, Initiative, speed, hit points, attacks and equipment.' },
+  { t: 'Page 2: Character details', d: 'Age, height, appearance, backstory, allies and organizations, features and traits, and treasure.' },
+  { t: 'Page 3: Spellcasting', d: 'Spellcasting ability, spell save DC, spell attack bonus, cantrips and spell slots for levels 1 to 9.' },
+];
+---
+<Base title={title} description={description} schema={[faqSchema(faq), sheetListSchema(sheets)]}>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">100% free · No sign-up</div>
+      <h1>Free D&D 5e Character Sheet</h1>
+      <p class="lead">Download a printable or form-fillable 5e character sheet PDF and get your character to the table in minutes. Works with 5e and the 2024 rules.</p>
+      <div class="btn-row">
+        <a class="btn" href="#sheets">Download a sheet</a>
+        <a class="btn ghost" href="/fillable-character-sheet/">Fillable PDF</a>
+        <a class="btn ghost" href="/2024-character-sheet/">2024 sheet</a>
+        <a class="btn etsy" href={etsyLink('hero')} target="_blank" rel="noopener">Premium sheets on Etsy ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sheets">
+    <div class="container">
+      <h2>Download a 5e character sheet PDF</h2>
+      <p class="muted">Pick a sheet, download the PDF and print it, or type into the fillable versions on your computer.</p>
+      <SheetGrid sheets={sheets} />
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <div class="etsy-band">
+        <div>
+          <div class="eyebrow">Premium collection</div>
+          <h2>Want a sheet that looks as epic as your character?</h2>
+          <p class="muted" style="margin:0">Our premium themed character sheets, with gothic, dark-fantasy and class designs, are available in the {ETSY.shop} shop on Etsy. Instant digital download, print-ready and form-fillable.</p>
+        </div>
+        <a class="btn etsy" href={etsyLink('home-band')} target="_blank" rel="noopener">Shop on Etsy ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <h2>Find the right sheet</h2>
+      <div class="grid">
+        <a class="card" href="/fillable-character-sheet/"><div class="icon-badge">✎</div><h3>Fillable 5e Sheet</h3><p>Type straight into the PDF and save your character.</p></a>
+        <a class="card" href="/2024-character-sheet/"><div class="icon-badge">24</div><h3>2024 Character Sheet</h3><p>Updated for the 2024 Player's Handbook rules.</p></a>
+        <a class="card" href="/class-character-sheets/"><div class="icon-badge">⚔</div><h3>Class Sheets</h3><p>Sheets built for Wizard, Rogue, Monk and more.</p></a>
+        <a class="card" href="/how-to-fill-out-a-character-sheet/"><div class="icon-badge">?</div><h3>How to Fill Out</h3><p>A step-by-step guide for your first character.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container prose">
+      <h2>What's on a 5e character sheet?</h2>
+      <p>A D&D 5e character sheet is the record of everything your character can do. The standard version is split into three pages:</p>
+      <div class="grid wide">
+        {pagesGuide.map((p) => <div class="card"><h3>{p.t}</h3><p>{p.d}</p></div>)}
+      </div>
+      <p style="margin-top:1rem">New to D&D? Follow our <a href="/how-to-fill-out-a-character-sheet/">guide to filling out a 5e character sheet</a>, then roll your stats with the free <a href="/dice-roller/">dice roller</a>.</p>
+
+      <h2>Printable vs fillable: which should you use?</h2>
+      <p><strong>Printable sheets</strong> are best for in-person games. Write in pencil so you can update hit points, gold and spell slots as you play. <strong>Fillable sheets</strong> are best for online games and for keeping a tidy copy of your character that you can reprint any time. Many players fill in the PDF, then print it for the table.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <h2>Choose your class</h2>
+      <p class="muted">Not sure what to play? Read a quick guide to each of the 12 classes.</p>
+      <div class="grid">
+        {CLASSES.map((c) => (
+          <a class="card" href={`/dnd-classes/${c.slug}/`}>
+            <h3>{c.name}</h3><p>{c.short}</p>
+            <div class="tags"><span class="tag">{c.hitDie}</span><span class="tag">{c.primary}</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container prose"><Faq items={faq} title="5e character sheet FAQ" /></div>
+  </section>
+</Base>

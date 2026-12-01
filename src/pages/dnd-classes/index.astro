@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import { CLASSES, CLASS_FAQ } from '../../data/classes';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const title = 'All D&D Classes Explained (2024 & 5e)';
+const description = 'All 12 D&D classes explained: what each class does, hit dice, primary abilities, armor and the best classes for beginners. Updated for the 2024 rules.';
+const path = '/dnd-classes/';
+const byRole = [
+  { r: 'Tough frontline', list: ['barbarian', 'fighter', 'paladin'] },
+  { r: 'Healing & support', list: ['cleric', 'bard', 'druid'] },
+  { r: 'Spellcasting power', list: ['wizard', 'sorcerer', 'warlock'] },
+  { r: 'Speed & precision', list: ['rogue', 'monk', 'ranger'] },
+];
+const name = (s: string) => CLASSES.find((c) => c.slug === s)!.name;
+---
+<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Classes', path }]), faqSchema(CLASS_FAQ), articleSchema(title, description, path)]}>
+  <PageHead title={title} crumbs={[{ label: 'Classes' }]} eyebrow="Player's guide"
+    lead="There are 12 classes in Dungeons & Dragons. Your class decides how your character fights, what magic they use and how they grow. Here is every class side by side." />
+
+  <div class="container">
+    <h2 id="list">The 12 D&D classes</h2>
+    <div class="grid">
+      {CLASSES.map((c) => (
+        <a class="card" href={`/dnd-classes/${c.slug}/`}>
+          <div class="icon-badge">{c.name[0]}</div>
+          <h3>{c.name}</h3>
+          <p>{c.short}</p>
+          <div class="tags"><span class="tag red">{c.role}</span></div>
+        </a>
+      ))}
+    </div>
+
+    <h2 id="compare">Class comparison table</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Class</th><th>Hit die</th><th>Primary ability</th><th>Saves</th><th>Armor</th><th>Magic</th><th>Complexity</th></tr></thead>
+        <tbody>
+          {CLASSES.map((c) => (
+            <tr><td><a href={`/dnd-classes/${c.slug}/`}>{c.name}</a></td><td>{c.hitDie}</td><td>{c.primary}</td><td>{c.saves}</td><td>{c.armor}</td><td>{c.caster}</td><td>{c.complexity}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2 id="pick">How to pick a class</h2>
+      <p>Start with the role you want at the table, then pick the class whose style you like best. Every class can be fun, and none is a wrong choice.</p>
+      <div class="grid wide">
+        {byRole.map((g) => (
+          <div class="card"><h3>{g.r}</h3><p>{g.list.map((s, i) => <Fragment>{i > 0 && ', '}<a href={`/dnd-classes/${s}/`}>{name(s)}</a></Fragment>)}</p></div>
+        ))}
+      </div>
+
+      <h2 id="beginners">Best classes for beginners</h2>
+      <p>If this is your first character, choose a class with few resources to track. The <a href="/dnd-classes/fighter/">Fighter</a> and <a href="/dnd-classes/barbarian/">Barbarian</a> have simple turns and lots of hit points. The <a href="/dnd-classes/rogue/">Rogue</a> is easy to play and great outside combat. If you want magic without too much bookkeeping, try the <a href="/dnd-classes/cleric/">Cleric</a> or <a href="/dnd-classes/paladin/">Paladin</a>.</p>
+
+      <h2 id="2024">What changed for classes in 2024</h2>
+      <p>The 2024 rules keep the same 12 classes but rework many of them. All subclasses now start at level 3, martial classes gain Weapon Mastery, the Monk uses Focus Points, the Ranger builds around Hunter's Mark, and the Warlock picks its pact as an Eldritch Invocation. Ability score increases moved from your species to your background.</p>
+
+      <Faq items={CLASS_FAQ} />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import { breadcrumbSchema, faqSchema, abs } from '../data/schema';
+import { SITE } from '../site.config';
+
+const title = 'Free D&D Dice Roller Online (d4, d6, d8, d10, d12, d20, d100)';
+const description = 'Roll D&D dice online for free. Pick any mix of d4 to d100, add modifiers, roll with advantage or disadvantage and keep a roll history.';
+const path = '/dice-roller/';
+const dice = [4, 6, 8, 10, 12, 20, 100];
+const faq = [
+  { q: 'Is this dice roller random?', a: 'Yes. It uses your browser\'s cryptographic random number generator, which is more random than a typical online roller.' },
+  { q: 'How do I roll with advantage?', a: 'Choose Advantage in the mode menu and roll a d20. The roller rolls two d20s and keeps the higher one. Disadvantage keeps the lower one.' },
+  { q: 'Can I roll several dice at once?', a: 'Yes. Click a die several times to add more, for example 8d6 for a Fireball, then press Roll.' },
+];
+const appSchema = { '@context': 'https://schema.org', '@type': 'WebApplication', name: `${SITE.name} Dice Roller`, url: abs(path), applicationCategory: 'GameApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
+---
+<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Dice Roller', path }]), faqSchema(faq), appSchema]}>
+  <PageHead title="D&D Dice Roller" crumbs={[{ label: 'Dice Roller' }]} eyebrow="Free tool"
+    lead="Click dice to add them to your pool, set a modifier and roll. Works on phone and desktop." />
+  <div class="container">
+    <div class="roller">
+      <div class="dice-row">
+        {dice.map((d) => <button class="die-btn" data-die={d} type="button">d{d}<span class="count">0</span></button>)}
+      </div>
+      <div class="roller-controls">
+        <label>Modifier <input type="number" id="mod" value="0" /></label>
+        <label>Mode
+          <select id="mode">
+            <option value="normal">Normal</option>
+            <option value="adv">Advantage (d20)</option>
+            <option value="dis">Disadvantage (d20)</option>
+          </select>
+        </label>
+        <button class="btn" id="roll" type="button">Roll</button>
+        <button class="btn ghost" id="clear" type="button">Clear</button>
+      </div>
+      <div class="muted" id="pool">Pool: empty. Click a die to add it.</div>
+      <div class="result-box" aria-live="polite">
+        <div class="result-total" id="total">–</div>
+        <div class="result-detail" id="detail">Your result appears here</div>
+      </div>
+      <ul class="history" id="history"></ul>
+    </div>
+
+    <div class="prose">
+      <h2>Which dice does D&D use?</h2>
+      <p>A standard set has seven dice: d4, d6, d8, d10, a percentile d10 (d100), d12 and d20. The d20 decides attacks, checks and saves, while the others roll damage and healing. Learn more in our <a href="/dnd-dice-guide/">D&D dice guide</a>.</p>
+      <Faq items={faq} />
+    </div>
+  </div>
+
+  <script>
+    const pool: Record<number, number> = {};
+    const $ = (id: string) => document.getElementById(id)!;
+    const rand = (sides: number) => {
+      const a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      return (a[0] % sides) + 1;
+    };
+    function renderPool() {
+      document.querySelectorAll<HTMLButtonElement>('.die-btn').forEach((b) => {
+        const d = Number(b.dataset.die);
+        const n = pool[d] || 0;
+        b.classList.toggle('has', n > 0);
+        b.querySelector('.count')!.textContent = String(n);
+      });
+      const parts = Object.entries(pool).filter(([, n]) => n > 0).map(([d, n]) => `${n}d${d}`);
+      $('pool').textContent = parts.length ? `Pool: ${parts.join(' + ')}` : 'Pool: empty. Click a die to add it.';
+    }
+    document.querySelectorAll<HTMLButtonElement>('.die-btn').forEach((b) =>
+      b.addEventListener('click', () => { const d = Number(b.dataset.die); pool[d] = (pool[d] || 0) + 1; renderPool(); })
+    );
+    $('clear').addEventListener('click', () => { for (const k in pool) delete pool[k]; renderPool(); });
+    $('roll').addEventListener('click', () => {
+      const mode = ($('mode') as HTMLSelectElement).value;
+      const mod = Number(($('mod') as HTMLInputElement).value) || 0;
+      if (!Object.values(pool).some((n) => n > 0)) pool[20] = 1;
+      let total = 0;
+      const details: string[] = [];
+      let natural: number | null = null;
+      for (const [dStr, n] of Object.entries(pool)) {
+        const d = Number(dStr);
+        for (let i = 0; i < n; i++) {
+          if (d === 20 && mode !== 'normal') {
+            const a = rand(20), b = rand(20);
+            const keep = mode === 'adv' ? Math.max(a, b) : Math.min(a, b);
+            details.push(`d20 [${a}, ${b}] → ${keep}`);
+            total += keep; natural = keep;
+          } else {
+            const r = rand(d);
+            details.push(`d${d}: ${r}`);
+            total += r;
+            if (d === 20) natural = r;
+          }
+        }
+      }
+      total += mod;
+      const totalEl = $('total');
+      totalEl.textContent = String(total);
+      totalEl.classList.remove('crit', 'fumble', 'rolling');
+      void totalEl.offsetWidth;
+      totalEl.classList.add('rolling');
+      const onlyOneD20 = Object.keys(pool).length === 1 && pool[20] === 1;
+      if (onlyOneD20 && natural === 20) totalEl.classList.add('crit');
+      if (onlyOneD20 && natural === 1) totalEl.classList.add('fumble');
+      const modTxt = mod ? ` ${mod > 0 ? '+' : '−'} ${Math.abs(mod)}` : '';
+      $('detail').textContent = details.join(' · ') + modTxt + (onlyOneD20 && natural === 20 ? ' · Natural 20!' : onlyOneD20 && natural === 1 ? ' · Natural 1' : '');
+      const li = document.createElement('li');
+      li.textContent = `${$('pool').textContent?.replace('Pool: ', '')}${modTxt} = ${total}`;
+      $('history').prepend(li);
+    });
+    renderPool();
+  </script>
+</Base>

@@ -1,0 +1,24 @@
+---
+import { SITE, NAV, ETSY, etsyLink } from '../site.config';
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />{SITE.name}</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {NAV.map((item) => (
+        <a href={item.href} aria-current={(item.href === '/' ? path === '/' : path.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <a class="nav-etsy" href={etsyLink('header')} target="_blank" rel="noopener">Etsy Shop ↗</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  btn?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(!!open));
+  });
+</script>

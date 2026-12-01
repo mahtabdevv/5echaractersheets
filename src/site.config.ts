@@ -1,0 +1,28 @@
+// Change brand name, domain and colors here — everything else reads from this file.
+export const SITE = {
+  name: '5e Character Sheets',
+  tagline: 'Free D&D 5e character sheets, guides & tools',
+  url: 'https://5echaractersheets.com',
+  email: 'hello@5echaractersheets.com',
+  twitter: '',
+};
+
+// Etsy shop: premium sheets. UTM tags show Etsy-referred traffic from this site in Etsy Stats.
+export const ETSY = {
+  shop: 'QuillnBramble',
+  url: 'https://quillnbramble.etsy.com',
+  utm: 'utm_source=5echaractersheets&utm_medium=referral',
+};
+export const etsyLink = (campaign: string, url: string = ETSY.url) =>
+  `${url}${url.includes('?') ? '&' : '?'}${ETSY.utm}&utm_campaign=${campaign}`;
+
+export const NAV = [
+  { label: 'Character Sheets', href: '/' },
+  { label: 'Fillable', href: '/fillable-character-sheet/' },
+  { label: '2024 Sheet', href: '/2024-character-sheet/' },
+  { label: 'Class Sheets', href: '/class-character-sheets/' },
+  { label: 'How to Fill Out', href: '/how-to-fill-out-a-character-sheet/' },
+  { label: 'Classes', href: '/dnd-classes/' },
+  { label: 'Species', href: '/dnd-species/' },
+  { label: 'Dice Roller', href: '/dice-roller/' },
+];
