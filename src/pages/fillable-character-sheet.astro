@@ -1,91 +1,236 @@
 ---
+// LAYOUT for /fillable-character-sheet/. All copy comes from FILLABLE in src/content/fillable.ts.
+// Section order follows the journey: get the sheet → fill it in → pick an app → fix problems →
+// fillable vs printable → upgrade (Etsy) → related pages → FAQ.
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
 import Faq from '../components/Faq.astro';
 import SheetGrid from '../components/SheetGrid.astro';
+import DieSteps from '../components/home/DieSteps.astro';
+import PremiumBand from '../components/home/PremiumBand.astro';
+import FillMock from '../components/fillable/FillMock.astro';
+import { SITE } from '../site.config';
+import { FILLABLE } from '../content/fillable';
 import { sheetsIn } from '../data/sheets';
 import { breadcrumbSchema, faqSchema, abs } from '../data/schema';
 import { sheetListSchema } from '../data/sheetSchema';
-import { etsyLink } from '../site.config';
 
-// Target: fillable character sheet 5e, dnd 5e character sheet fillable, 5e fillable character sheet,
-// form fillable character sheet 5e, editable 5e character sheet, 5e fillable character sheet pdf, interactive 5e character sheet (~3.1K cluster)
-const title = 'Fillable 5e Character Sheet PDF (Free, Editable)';
-const description = 'Free form-fillable D&D 5e character sheet PDF. Type your character on a computer or phone, save it and print it. Editable fields, no sign-up.';
 const path = '/fillable-character-sheet/';
-const updated = '2026-12-01';
 const sheets = sheetsIn('fillable');
-const apps = [
-  { app: 'Adobe Acrobat Reader (free)', devices: 'Windows, Mac, Android, iPhone, iPad', note: 'Most reliable choice for typing and saving.' },
-  { app: 'Google Chrome or Microsoft Edge', devices: 'Windows, Mac, Chromebook', note: 'Built-in PDF viewer. Use Download or Save to keep your entries.' },
-  { app: 'Mozilla Firefox', devices: 'Windows, Mac, Linux', note: 'Built-in PDF viewer supports form fields.' },
-  { app: 'Preview', devices: 'Mac', note: 'Fills form fields. Save a copy before you start editing.' },
-];
-const faq = [
-  { q: 'How do I fill in a fillable 5e character sheet?', a: 'Download the PDF and open it in Adobe Acrobat Reader, Chrome, Edge or Firefox. Click a box to type and press Tab to jump to the next one. Save the file when you finish.' },
-  { q: 'Why can\'t I type in my fillable character sheet?', a: 'Your app is probably showing the PDF as a flat image. Download the file first, then open it in Adobe Acrobat Reader or a desktop browser instead of an in-app preview or email attachment viewer.' },
-  { q: 'Can I fill out a 5e character sheet on my phone?', a: 'Yes. The free Adobe Acrobat Reader app on Android and iPhone supports form fields. Save the file to your phone so your entries are kept between sessions.' },
-  { q: 'Where are my entries saved?', a: 'Inside the PDF file on your device. Nothing is stored online, so keep a backup copy in cloud storage or email it to yourself.' },
-  { q: 'Can I print a fillable character sheet?', a: 'Yes. Print it filled in for a table game, or print it blank and write on it in pencil. The same file works both ways.' },
-];
-const pageSchema = {
-  '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: abs(path), dateModified: updated,
+const { hero, sheetsSection, howTo, apps, fixes, comparison, premium, related, faq } = FILLABLE;
+
+const updatedDate = new Date(`${FILLABLE.updated}T00:00:00Z`);
+const updatedLabel = updatedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: FILLABLE.seo.title,
+  description: FILLABLE.seo.description,
+  url: abs(path),
+  dateModified: FILLABLE.updated,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
 };
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: howTo.h2,
+  description: howTo.answer,
+  step: howTo.steps.map((s, i) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: s.title,
+    text: s.desc,
+    url: `${abs(path)}#how-to-fill`,
+  })),
+};
+
+const schema = [
+  breadcrumbSchema([{ name: FILLABLE.breadcrumb, path }]),
+  webPageSchema,
+  howToSchema,
+  faqSchema(faq.items),
+  sheetListSchema(sheets),
+];
 ---
-<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Fillable Character Sheet', path }]), faqSchema(faq), sheetListSchema(sheets), pageSchema]}>
-  <PageHead title="Fillable 5e Character Sheet" crumbs={[{ label: 'Fillable Character Sheet' }]} eyebrow="Form-fillable PDF"
-    lead="Yes, there is a free fillable 5e character sheet. 5e Character Sheets offers a form-fillable PDF you can type into on a computer, tablet or phone. Open it in Adobe Acrobat Reader or your browser, fill in each field, save it, and print a paper copy whenever you need one. No sign-up needed.">
-    <p class="muted" style="font-size:.9rem;margin-top:.5rem">Updated <time datetime={updated}>December 2026</time></p>
-  </PageHead>
-  <div class="container">
-    <SheetGrid sheets={sheets} empty="Fillable sheets are coming soon." />
-    <div class="prose">
-      <h2>What is a fillable 5e character sheet?</h2>
-      <p>A fillable 5e character sheet is a PDF with typing fields in every box. You click a box, type your character's details, and save the file, so you never have to erase anything.</p>
-      <p>It holds the same information as a <a href="/">printable 5e character sheet</a>: ability scores, saving throws, skills, hit points, attacks, equipment, features and spells.</p>
+<Base title={FILLABLE.seo.title} description={FILLABLE.seo.description} schema={schema}>
+  {/* 1. Hero: answer first, free download first */}
+  <section class="home-hero fill-hero" aria-labelledby="hero-h">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">›</span><span class="crumb-current" aria-current="page">{FILLABLE.breadcrumb}</span>
+      </nav>
+    </div>
+    <div class="container home-hero-inner">
+      <div class="home-hero-copy">
+        {hero.eyebrow && <p class="kicker">{hero.eyebrow}</p>}
+        <h1 id="hero-h">{hero.h1}</h1>
+        <p class="hero-answer">{hero.answer}</p>
+        <div class="btn-row">
+          <a class="btn btn-lg" href={hero.primaryCta.href}>
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            {hero.primaryCta.label}
+          </a>
+          <a class="btn ghost btn-lg" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+        </div>
+        {hero.trustPoints.length > 0 && (
+          <ul class="trust-list">
+            {hero.trustPoints.map((t) => <li>{t}</li>)}
+          </ul>
+        )}
+        <p class="updated">Updated <time datetime={FILLABLE.updated}>{updatedLabel}</time></p>
+      </div>
+      <div class="home-hero-art">
+        <FillMock />
+      </div>
+    </div>
+  </section>
 
-      <h2>How do I fill in an editable 5e character sheet?</h2>
-      <p>Download it, open it in a PDF reader that supports forms, type, and save. Here are the steps:</p>
-      <ol>
-        <li>Download the fillable 5e character sheet PDF to your device.</li>
-        <li>Open it in Adobe Acrobat Reader, Chrome, Edge, Firefox or Preview on a Mac.</li>
-        <li>Click a field and type. Press Tab to move to the next box.</li>
-        <li>Save the file with your character's name, for example <em>Thorin-level-3.pdf</em>.</li>
-        <li>Open it again after each session to update hit points, gold and spell slots.</li>
-      </ol>
-      <p>New to the boxes? Our guide on <a href="/how-to-fill-out-a-character-sheet/">how to fill out a 5e character sheet</a> explains each one with a filled-out example.</p>
+  {/* 2. Free fillable sheets */}
+  <section class="home-section" id="sheets" aria-labelledby="sheets-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="sheets-h">{sheetsSection.h2}</h2>
+        {sheetsSection.intro && <p>{sheetsSection.intro}</p>}
+      </div>
+      <SheetGrid sheets={sheets} empty={sheetsSection.empty} />
+    </div>
+  </section>
 
-      <h2>Which apps can open a form-fillable character sheet?</h2>
-      <p>Any PDF reader that supports form fields will work. These are the common ones:</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th>App</th><th>Devices</th><th>Notes</th></tr></thead>
-        <tbody>{apps.map((a) => <tr><td>{a.app}</td><td>{a.devices}</td><td>{a.note}</td></tr>)}</tbody>
-      </table></div>
+  {/* 3. How to fill in the PDF */}
+  <section class="home-section" id="how-to-fill" aria-labelledby="how-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="how-h">{howTo.h2}</h2>
+        {howTo.answer && <p class="answer">{howTo.answer}</p>}
+      </div>
+      <DieSteps steps={howTo.steps} />
+      <p class="fill-more">
+        {howTo.guideLink.lead} <a href={howTo.guideLink.href}>{howTo.guideLink.label}</a>
+      </p>
+    </div>
+  </section>
 
-      <h2>Fillable or printable: which 5e sheet should I use?</h2>
-      <p>Use the fillable sheet if you play online or like a tidy digital record. Use the printable sheet if you play in person and want pencil notes.</p>
-      <ul>
-        <li><strong>Fillable:</strong> easy to edit, easy to back up, easy to share with your DM.</li>
-        <li><strong>Printable:</strong> no device needed at the table, quick to scribble on mid-combat.</li>
-        <li><strong>Both:</strong> fill it in on screen, then print it before game night.</li>
+  {/* 4. Which app works? */}
+  <section class="home-section" id="apps" aria-labelledby="apps-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="apps-h">{apps.h2}</h2>
+        {apps.answer && <p class="answer">{apps.answer}</p>}
+      </div>
+      <div class="table-wrap compare app-table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{apps.columns.app}</th>
+              <th scope="col">{apps.columns.type}</th>
+              <th scope="col">{apps.columns.save}</th>
+              <th scope="col" class="app-note">{apps.columns.note}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {apps.rows.map((r) => (
+              <tr>
+                <th scope="row">
+                  {r.app}
+                  <span class="app-devices">{r.devices}</span>
+                </th>
+                <td data-label={apps.columns.type}><span class:list={['support', `support--${r.type}`]}>{apps.supportLabels[r.type]}</span></td>
+                <td data-label={apps.columns.save}><span class:list={['support', `support--${r.save}`]}>{apps.supportLabels[r.save]}</span></td>
+                <td class="app-note" data-label={apps.columns.note}>{r.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {/* 5. Troubleshooting */}
+  <section class="home-section" id="fixes" aria-labelledby="fixes-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="fixes-h">{fixes.h2}</h2>
+        {fixes.answer && <p class="answer">{fixes.answer}</p>}
+      </div>
+      <ul class="fix-list">
+        {fixes.items.map((f) => (
+          <li class="fix-card">
+            <h3>{f.problem}</h3>
+            <p>{f.fix}</p>
+          </li>
+        ))}
       </ul>
-      <p>Playing with the 2024 Player's Handbook? Use the <a href="/2024-character-sheet/">fillable 2024 character sheet</a> instead.</p>
+    </div>
+  </section>
 
-      <h2>Why won't my fillable character sheet save?</h2>
-      <p>Usually because the PDF is open in a preview window rather than a real PDF reader. Try these fixes:</p>
-      <ul>
-        <li>Download the file first instead of opening it from an email or chat app.</li>
-        <li>Open it in Adobe Acrobat Reader and use File → Save.</li>
-        <li>In Chrome or Edge, use the download icon to save a copy with your entries.</li>
-        <li>On a phone, save the file to your device before you start typing.</li>
+  {/* 6. Fillable vs printable */}
+  <section class="home-section" id="fillable-vs-printable" aria-labelledby="compare-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="compare-h">{comparison.h2}</h2>
+        {comparison.answer && <p class="answer">{comparison.answer}</p>}
+      </div>
+      <div class="table-wrap compare">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Feature</span></th>
+              <th scope="col">Fillable</th>
+              <th scope="col">Printable</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                <td>{r.fillable}</td>
+                <td>{r.printable}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="fill-more">
+        {comparison.link.lead} <a href={comparison.link.href}>{comparison.link.label}</a>
+      </p>
+    </div>
+  </section>
+
+  {/* 7. Premium (after value is delivered) */}
+  <PremiumBand
+    eyebrow={premium.eyebrow}
+    h2={premium.h2}
+    body={premium.body}
+    bullets={premium.bullets}
+    cta={premium.cta}
+    campaign={premium.campaign}
+  />
+
+  {/* 8. Related pages */}
+  <section class="home-section" id="related" aria-labelledby="related-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="related-h">{related.h2}</h2>
+        {related.intro && <p>{related.intro}</p>}
+      </div>
+      <ul class="guide-list">
+        {related.links.map((g) => (
+          <li>
+            <a href={g.href}>{g.title}</a>
+            {g.desc && <p>{g.desc}</p>}
+          </li>
+        ))}
       </ul>
-      <div class="callout">Tip: save a new copy each time you level up. You keep a backup and can see how your character grew.</div>
+    </div>
+  </section>
 
-      <h2>Want a premium version?</h2>
-      <p>Our Etsy shop, QuillnBramble, sells themed character sheet designs as instant digital downloads. The free sheet has everything you need to play; the premium ones are for players who want their sheet to match their campaign.</p>
-      <p><a class="btn etsy" href={etsyLink('fillable-cta')} target="_blank" rel="noopener">Browse premium sheets on Etsy</a></p>
-
-      <Faq items={faq} title="Fillable 5e character sheet FAQ" />
+  {/* 9. FAQ */}
+  <div class="home-section home-faq">
+    <div class="container">
+      <div class="prose">
+        <Faq items={faq.items} title={faq.h2} />
+      </div>
     </div>
   </div>
 </Base>

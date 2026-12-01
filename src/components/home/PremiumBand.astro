@@ -6,8 +6,9 @@ interface Props {
   body: string;
   bullets: string[];
   cta: string;
+  campaign?: string; // utm_campaign for the Etsy link; defaults to the homepage value
 }
-const { eyebrow, h2, body, bullets, cta } = Astro.props;
+const { eyebrow, h2, body, bullets, cta, campaign = 'home-premium' } = Astro.props;
 ---
 <section class="premium" id="premium" aria-labelledby="premium-h">
   <div class="container premium-inner">
@@ -20,7 +21,7 @@ const { eyebrow, h2, body, bullets, cta } = Astro.props;
           {bullets.map((b) => <li>{b}</li>)}
         </ul>
       )}
-      <a class="btn etsy btn-lg" href={etsyLink('home-premium')} target="_blank" rel="noopener">
+      <a class="btn etsy btn-lg" href={etsyLink(campaign)} target="_blank" rel="noopener">
         {cta} <span aria-hidden="true">↗</span><span class="sr-only"> (opens {ETSY.shop} on Etsy in a new tab)</span>
       </a>
     </div>

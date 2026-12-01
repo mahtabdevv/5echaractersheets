@@ -423,3 +423,57 @@ main:has(.home-hero) + .site-footer { margin-top: 0; }
   .compare th, .compare td { padding: .65rem .6rem; }
   .compare tbody th { width: 28%; }
 }
+
+/* ==========================================================================
+   Fillable page (/fillable-character-sheet/) — reuses the homepage hero,
+   section, table, premium and guide-list styles above.
+   ========================================================================== */
+.fill-hero .crumbs { margin: 0 0 clamp(1.2rem, 3vw, 2rem); }
+.crumbs .crumb-current { margin: 0; color: var(--parchment); }
+
+/* Hero art: form-fillable sheet in a PDF viewer */
+.fill-mock { position: relative; width: min(100%, 420px); }
+.fill-window { width: 100%; height: auto; display: block; transform: rotate(-1.5deg); border-radius: 12px; box-shadow: 0 30px 60px -12px rgba(0,0,0,.65), 0 12px 24px rgba(0,0,0,.35); }
+.fm-key { position: absolute; left: -9%; top: 75.5%; display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .75rem .45rem .5rem; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; color: var(--parchment); font-size: .82rem; font-weight: 600; white-space: nowrap; box-shadow: 0 12px 24px rgba(0,0,0,.45); transform: rotate(-4deg); }
+.fm-key kbd { font: inherit; font-size: .78rem; padding: .18rem .55rem; border-radius: 6px; background: var(--paper); color: var(--paper-ink); box-shadow: inset 0 -2px 0 #d4c19a; }
+@media (prefers-reduced-motion: no-preference) {
+  .fm-caret { animation: fm-blink 1.05s steps(1) infinite; }
+  @keyframes fm-blink { 50% { opacity: 0; } }
+}
+
+/* Small "next step" line under a section */
+.fill-more { margin: 2rem 0 0; color: var(--muted); }
+.fill-more a { font-weight: 600; }
+
+/* App support table */
+.app-table { max-width: 1040px; }
+.app-table tbody th { width: 24%; }
+.app-devices { display: block; font-family: var(--sans); color: var(--muted); font-weight: 400; font-size: .85rem; margin-top: .15rem; }
+.app-table .app-note { color: var(--muted); font-size: .93rem; }
+.support { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; white-space: nowrap; color: var(--parchment); }
+.support::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; flex: none; box-sizing: border-box; }
+.support--yes::before { background: var(--gold); }
+.support--usually::before { border: 2px solid var(--gold); }
+.support--varies::before { background: var(--crimson-2); }
+
+/* Troubleshooting cards */
+.fix-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.fix-card { background: var(--ink-2); border: 1px solid var(--line); border-left: 3px solid var(--crimson); border-radius: var(--radius); padding: 1.2rem 1.3rem; }
+.fix-card h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.fix-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+@media (max-width: 960px) {
+  .fill-mock { width: min(86%, 380px); }
+  .fm-key { left: auto; right: -3%; top: 21%; transform: rotate(3deg); }
+}
+@media (max-width: 700px) {
+  /* App table becomes stacked cards */
+  .app-table { border: 0; background: none; overflow: visible; }
+  .app-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .app-table table, .app-table tbody, .app-table tr, .app-table th, .app-table td { display: block; }
+  .app-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1rem; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; margin-bottom: .8rem; }
+  .app-table tbody th, .app-table td { padding: 0; border: 0; width: auto; }
+  .app-table tbody th { grid-column: 1 / -1; font-family: var(--serif); font-size: 1.05rem; }
+  .app-table td::before { content: attr(data-label); display: block; font-size: .75rem; color: var(--muted); letter-spacing: .02em; }
+  .app-table td.app-note { grid-column: 1 / -1; }
+}
