@@ -1,86 +1,227 @@
 ---
+// LAYOUT for /2024-character-sheet/. All copy comes from SHEET2024 in src/content/sheet2024.ts.
+// Section order follows the journey: get the sheet → what changed (2014 vs 2024) → new boxes →
+// fill it out → old sheet? → upgrade (Etsy) → related pages → FAQ.
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
 import Faq from '../components/Faq.astro';
 import SheetGrid from '../components/SheetGrid.astro';
+import DieSteps from '../components/home/DieSteps.astro';
+import PremiumBand from '../components/home/PremiumBand.astro';
+import Mock2024 from '../components/sheet2024/Mock2024.astro';
+import { SITE } from '../site.config';
+import { SHEET2024 } from '../content/sheet2024';
 import { sheetsIn } from '../data/sheets';
 import { breadcrumbSchema, faqSchema, abs } from '../data/schema';
 import { sheetListSchema } from '../data/sheetSchema';
-import { etsyLink } from '../site.config';
 
-// Target: dnd 5e 2024 character sheet, 5e 2024 character sheet, 2024 5e character sheet, dnd 5e character sheet 2024,
-// dnd 5e 2024 character sheet pdf, dnd 5e 2024 character sheet fillable, fillable character sheet 5e 2024
-const title = 'D&D 5e 2024 Character Sheet PDF (Free, Fillable)';
-const description = 'Free D&D 5e 2024 character sheet PDF for the 2024 Player\'s Handbook: space for Weapon Mastery, Heroic Inspiration and Origin feats. Printable and fillable.';
 const path = '/2024-character-sheet/';
-const updated = '2026-12-01';
 const sheets = sheetsIn('2024');
-const changes = [
-  { t: 'Background gives ability scores', d: 'Your background lists three abilities. Raise one by 2 and another by 1, or all three by 1. It also gives an Origin feat and two skill proficiencies.' },
-  { t: 'Species instead of race', d: 'The sheet says species. Species give traits like darkvision and your speed, but no ability score increases.' },
-  { t: 'Weapon Mastery', d: 'Barbarians, Fighters, Paladins, Rangers and Rogues need space to record the mastery property of each weapon they have mastered.' },
-  { t: 'Heroic Inspiration', d: 'Replaces the old Inspiration box. Humans gain it each time they finish a long rest.' },
-  { t: 'Subclass at level 3', d: 'Every class now picks its subclass at level 3, so there is one consistent spot for it.' },
-  { t: 'Feat categories', d: 'Origin, General, Fighting Style and Epic Boon feats are tracked separately.' },
-];
-const compare = [
-  ['Ability score increases', 'From your race', 'From your background'],
-  ['Heritage box', 'Race', 'Species'],
-  ['Starting feat', 'Only with variant options', 'Every character gets an Origin feat'],
-  ['Inspiration', 'Inspiration', 'Heroic Inspiration'],
-  ['Weapon Mastery', 'Not in the rules', 'Barbarian, Fighter, Paladin, Ranger, Rogue'],
-  ['Subclass level', 'Level 1, 2 or 3 depending on class', 'Level 3 for every class'],
-  ['Proficiency bonus', '+2 at levels 1 to 4', '+2 at levels 1 to 4 (unchanged)'],
-];
-const faq = [
-  { q: 'Is there an official 2024 character sheet?', a: 'Yes. The 2024 Player\'s Handbook includes its own character sheet. Ours is a free alternative designed for the same rules, with a printable and a fillable version.' },
-  { q: 'Can I use a 2014 5e character sheet for the 2024 rules?', a: 'Yes, but you will have to write Weapon Mastery, Heroic Inspiration and your Origin feat in the margins. A 2024 character sheet has dedicated spaces for them.' },
-  { q: 'Is 2024 D&D still 5e?', a: 'Yes. The 2024 rules are a revision of fifth edition, often called 5.5e or 5e 2024. They work with most existing 5e adventures and monsters.' },
-  { q: 'Is the 2024 character sheet fillable?', a: 'Yes. Our 2024 sheet is a form-fillable PDF, so you can type into it on a computer or phone. You can also print it blank and fill it in by hand.' },
-  { q: 'Where do I write Weapon Mastery on my character sheet?', a: 'Write the mastery property next to the weapon in your attacks section, for example "Longsword: Sap". If your sheet has no space for it, use the features and traits box.' },
-];
-const pageSchema = {
-  '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: abs(path), dateModified: updated,
+const { hero, sheetsSection, changes, newBoxes, howTo, oldSheet, premium, related, faq } = SHEET2024;
+
+const updatedDate = new Date(`${SHEET2024.updated}T00:00:00Z`);
+const updatedLabel = updatedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: SHEET2024.seo.title,
+  description: SHEET2024.seo.description,
+  url: abs(path),
+  dateModified: SHEET2024.updated,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
 };
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: howTo.h2,
+  description: howTo.answer,
+  step: howTo.steps.map((s, i) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: s.title,
+    text: s.desc,
+    url: `${abs(path)}#how-to-fill`,
+  })),
+};
+
+const schema = [
+  breadcrumbSchema([{ name: SHEET2024.breadcrumb, path }]),
+  webPageSchema,
+  howToSchema,
+  faqSchema(faq.items),
+  sheetListSchema(sheets),
+];
 ---
-<Base title={title} description={description} schema={[breadcrumbSchema([{ name: '2024 Character Sheet', path }]), faqSchema(faq), sheetListSchema(sheets), pageSchema]}>
-  <PageHead title="D&D 5e 2024 Character Sheet" crumbs={[{ label: '2024 Character Sheet' }]} eyebrow="2024 Player's Handbook rules"
-    lead="The 5e 2024 character sheet from 5e Character Sheets is a free PDF built for the 2024 Player's Handbook rules. It has space for the things older sheets lack: background ability increases, your Origin feat, Weapon Mastery and Heroic Inspiration. Print it blank or type into the fillable version.">
-    <p class="muted" style="font-size:.9rem;margin-top:.5rem">Updated <time datetime={updated}>December 2026</time></p>
-  </PageHead>
-  <div class="container">
-    <SheetGrid sheets={sheets} empty="The 2024 sheet is coming soon." />
-    <div class="prose">
-      <h2>What's different on a 2024 character sheet?</h2>
-      <p>A 2024 character sheet moves ability score increases to your background and adds boxes for Origin feats, Weapon Mastery and Heroic Inspiration. The core stats, skills and spell page work the same way as before.</p>
-      <div class="grid wide">{changes.map((c) => <div class="card"><h3>{c.t}</h3><p>{c.d}</p></div>)}</div>
+<Base title={SHEET2024.seo.title} description={SHEET2024.seo.description} schema={schema}>
+  {/* 1. Hero: answer first, free download first */}
+  <section class="home-hero fill-hero" aria-labelledby="hero-h">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">›</span><span class="crumb-current" aria-current="page">{SHEET2024.breadcrumb}</span>
+      </nav>
+    </div>
+    <div class="container home-hero-inner">
+      <div class="home-hero-copy">
+        {hero.eyebrow && <p class="kicker">{hero.eyebrow}</p>}
+        <h1 id="hero-h">{hero.h1}</h1>
+        <p class="hero-answer">{hero.answer}</p>
+        <div class="btn-row">
+          <a class="btn btn-lg" href={hero.primaryCta.href}>
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            {hero.primaryCta.label}
+          </a>
+          <a class="btn ghost btn-lg" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+        </div>
+        {hero.trustPoints.length > 0 && (
+          <ul class="trust-list">
+            {hero.trustPoints.map((t) => <li>{t}</li>)}
+          </ul>
+        )}
+        <p class="updated">Updated <time datetime={SHEET2024.updated}>{updatedLabel}</time></p>
+      </div>
+      <div class="home-hero-art">
+        <Mock2024 />
+      </div>
+    </div>
+  </section>
 
-      <h2 style="margin-top:2rem">2014 vs 2024 character sheet: what changed?</h2>
-      <p>Most boxes are the same. These are the ones that changed:</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Sheet box</th><th>2014 5e</th><th>2024 5e</th></tr></thead>
-        <tbody>{compare.map(([box, old, nu]) => <tr><td>{box}</td><td>{old}</td><td>{nu}</td></tr>)}</tbody>
-      </table></div>
+  {/* 2. Free 2024 sheets */}
+  <section class="home-section" id="sheets" aria-labelledby="sheets-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="sheets-h">{sheetsSection.h2}</h2>
+        {sheetsSection.intro && <p>{sheetsSection.intro}</p>}
+      </div>
+      <SheetGrid sheets={sheets} empty={sheetsSection.empty} />
+    </div>
+  </section>
 
-      <h2>In what order do I fill out a 2024 character sheet?</h2>
-      <p>Follow the 2024 Player's Handbook order: class, origin, ability scores, then details.</p>
-      <ol>
-        <li><strong>Class.</strong> Sets your hit die, saving throws, armor and weapon training. See our <a href="/dnd-classes/">2024 class guides</a>.</li>
-        <li><strong>Background.</strong> Gives ability score increases, an Origin feat, two skills and a tool proficiency.</li>
-        <li><strong>Species.</strong> Gives your size, speed and traits. See the <a href="/dnd-species/">species list</a>.</li>
-        <li><strong>Ability scores.</strong> Use the standard array (15, 14, 13, 12, 10, 8), point buy or rolls, then add your background increases.</li>
-        <li><strong>Numbers.</strong> Work out modifiers, proficiency bonus (+2 at level 1), hit points, Armor Class and attacks.</li>
-      </ol>
-      <p>Need help with each box? Read <a href="/how-to-fill-out-a-character-sheet/">how to fill out a 5e character sheet</a>, or check <a href="/dnd-feats/">feats explained</a> for your Origin feat.</p>
+  {/* 3. What changed: 2014 vs 2024 */}
+  <section class="home-section" id="what-changed" aria-labelledby="changes-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="changes-h">{changes.h2}</h2>
+        {changes.answer && <p class="answer">{changes.answer}</p>}
+      </div>
+      <div class="table-wrap compare v24-table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{changes.columns.box}</th>
+              <th scope="col">{changes.columns.old}</th>
+              <th scope="col" class="v24-now">{changes.columns.now}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {changes.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.box}</th>
+                <td data-label={changes.columns.old}>{r.old}</td>
+                <td class="v24-now" data-label={changes.columns.now}>{r.now}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {changes.note && <p class="fill-more">{changes.note}</p>}
+    </div>
+  </section>
 
-      <h2>Is the 2024 sheet still a 5e character sheet?</h2>
-      <p>Yes. The 2024 rules are an update to fifth edition, not a new edition, so a 2024 sheet is still a 5e character sheet. If your group still plays the 2014 rules, use our <a href="/">classic 5e character sheet</a> instead.</p>
+  {/* 4. New boxes and where they go */}
+  <section class="home-section" id="new-boxes" aria-labelledby="boxes-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="boxes-h">{newBoxes.h2}</h2>
+        {newBoxes.answer && <p class="answer">{newBoxes.answer}</p>}
+      </div>
+      <ul class="box-list">
+        {newBoxes.items.map((b) => (
+          <li class="box-card">
+            <div class="box-field" aria-hidden="true">
+              <span class="box-value">{b.example}</span>
+              <span class="box-label">{b.label}</span>
+            </div>
+            <h3>{b.label}</h3>
+            <p class="box-where"><span>Where:</span> {b.where}</p>
+            <p>{b.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-      <h2>Want a premium version?</h2>
-      <p>Our Etsy shop, QuillnBramble, sells themed character sheet designs as instant digital downloads, for players who want a sheet that matches their campaign.</p>
-      <p><a class="btn etsy" href={etsyLink('2024-cta')} target="_blank" rel="noopener">Browse premium sheets on Etsy</a></p>
+  {/* 5. How to fill out a 2024 sheet */}
+  <section class="home-section" id="how-to-fill" aria-labelledby="how-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="how-h">{howTo.h2}</h2>
+        {howTo.answer && <p class="answer">{howTo.answer}</p>}
+      </div>
+      <DieSteps steps={howTo.steps} />
+      <p class="fill-more">
+        {howTo.guideLink.lead} <a href={howTo.guideLink.href}>{howTo.guideLink.label}</a>
+      </p>
+    </div>
+  </section>
 
-      <Faq items={faq} title="2024 character sheet FAQ" />
+  {/* 6. Old 5e sheet for 2024? */}
+  <section class="home-section" id="old-sheet" aria-labelledby="old-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="old-h">{oldSheet.h2}</h2>
+        {oldSheet.answer && <p class="answer">{oldSheet.answer}</p>}
+      </div>
+      <ul class="swap-list">
+        {oldSheet.mapping.map((m) => (
+          <li>
+            <span class="swap-from">{m.from}</span>
+            <span class="swap-arrow" aria-hidden="true">→</span>
+            <span class="sr-only">: </span>
+            <span class="swap-to">{m.to}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="fill-more">
+        {oldSheet.link.lead} <a href={oldSheet.link.href}>{oldSheet.link.label}</a>
+      </p>
+    </div>
+  </section>
+
+  {/* 7. Premium (after value is delivered) */}
+  <PremiumBand
+    eyebrow={premium.eyebrow}
+    h2={premium.h2}
+    body={premium.body}
+    bullets={premium.bullets}
+    cta={premium.cta}
+    campaign={premium.campaign}
+  />
+
+  {/* 8. Related pages */}
+  <section class="home-section" id="related" aria-labelledby="related-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="related-h">{related.h2}</h2>
+        {related.intro && <p>{related.intro}</p>}
+      </div>
+      <ul class="guide-list">
+        {related.links.map((g) => (
+          <li>
+            <a href={g.href}>{g.title}</a>
+            {g.desc && <p>{g.desc}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* 9. FAQ */}
+  <div class="home-section home-faq">
+    <div class="container">
+      <div class="prose">
+        <Faq items={faq.items} title={faq.h2} />
+      </div>
     </div>
   </div>
 </Base>

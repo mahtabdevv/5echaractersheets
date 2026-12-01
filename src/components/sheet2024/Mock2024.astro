@@ -1,0 +1,142 @@
+---
+// Decorative 2024 character sheet: a level 1 Orc Fighter with the Soldier background, built with the
+// standard array. Boxes that are new in the 2024 rules (Species, Background, Heroic Inspiration,
+// Weapon Mastery, Origin feat) are highlighted in gold. Pure SVG + CSS, no external art. Hidden from
+// assistive tech.
+//
+// Rules check (2024 PHB / SRD 5.2): standard array STR 15, CON 14, DEX 13, WIS 12, CHA 10, INT 8;
+// Soldier (Str/Dex/Con) +2 STR, +1 CON. Fighter d10 → HP 10 + 2 = 12. Chain mail AC 16. Prof +2.
+// Attacks use STR: +3 + 2 = +5. Masteries: Greatsword Graze, Flail Sap, Javelin Slow.
+const abilities = [
+  { k: 'STR', mod: '+3', score: 17, bump: '+2' },
+  { k: 'DEX', mod: '+1', score: 13, bump: '' },
+  { k: 'CON', mod: '+2', score: 15, bump: '+1' },
+  { k: 'INT', mod: '-1', score: 8, bump: '' },
+  { k: 'WIS', mod: '+1', score: 12, bump: '' },
+  { k: 'CHA', mod: '+0', score: 10, bump: '' },
+];
+const combat = [
+  { label: 'ARMOR CLASS', value: '16' },
+  { label: 'INITIATIVE', value: '+1' },
+  { label: 'SPEED', value: '30' },
+  { label: 'HIT POINTS', value: '12' },
+];
+const weapons = [
+  { name: 'Greatsword', atk: '+5', dmg: '2d6+3', mastery: 'Graze' },
+  { name: 'Flail', atk: '+5', dmg: '1d8+3', mastery: 'Sap' },
+  { name: 'Javelin', atk: '+5', dmg: '1d6+3', mastery: 'Slow' },
+];
+const features = ['Fighting Style', 'Second Wind', 'Weapon Mastery'];
+const HL = 'rgba(220,174,82,.3)';
+const HL_LINE = '#b8862b';
+const LABEL = '#7a6545';
+const LINE = '#8b7550';
+---
+<div class="m24-mock" aria-hidden="true">
+  <span class="m24-key"><span class="m24-swatch"></span> New in 2024</span>
+  <svg class="m24-paper" viewBox="0 0 360 466" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <defs>
+      <filter id="m24-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="n" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .18  0 0 0 .07 0" />
+        <feComposite in2="SourceGraphic" operator="in" />
+      </filter>
+    </defs>
+    <rect width="360" height="466" rx="6" fill="#f3e7cc" />
+    <rect width="360" height="466" rx="6" filter="url(#m24-grain)" />
+    <rect x="10" y="10" width="340" height="446" rx="4" fill="none" stroke="#b49c73" stroke-width="1" />
+    <rect x="14" y="14" width="332" height="438" rx="3" fill="none" stroke="#cdb88f" stroke-width=".6" />
+
+    <g font-family="Georgia, serif" fill="#2c2016">
+      <!-- Name -->
+      <text x="26" y="46" font-size="20" font-style="italic">Brakka</text>
+      <line x1="24" y1="54" x2="168" y2="54" stroke={LINE} stroke-width="1" />
+      <text x="24" y="65" font-family="Inter, sans-serif" font-size="6" letter-spacing=".8" fill={LABEL}>CHARACTER NAME</text>
+
+      <!-- Header fields: Species and Background highlighted -->
+      <rect x="178" y="48" width="76" height="26" rx="3" fill={HL} stroke={HL_LINE} stroke-width=".8" stroke-dasharray="3 2" />
+      <rect x="260" y="48" width="78" height="26" rx="3" fill={HL} stroke={HL_LINE} stroke-width=".8" stroke-dasharray="3 2" />
+      <g font-size="10.5" font-style="italic">
+        <text x="182" y="34">Fighter 1</text>
+        <text x="264" y="34" fill="#8f7b5a">at level 3</text>
+        <text x="182" y="62">Orc</text>
+        <text x="264" y="62">Soldier</text>
+      </g>
+      <g stroke="#a89068" stroke-width=".7">
+        <line x1="180" y1="38" x2="252" y2="38" /><line x1="262" y1="38" x2="336" y2="38" />
+        <line x1="180" y1="65" x2="252" y2="65" /><line x1="262" y1="65" x2="336" y2="65" />
+      </g>
+      <g font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill={LABEL}>
+        <text x="180" y="45">CLASS &amp; LEVEL</text><text x="262" y="45">SUBCLASS</text>
+        <text x="180" y="71.5" fill="#6b4a12">SPECIES</text><text x="262" y="71.5" fill="#6b4a12">BACKGROUND</text>
+      </g>
+      <line x1="20" y1="84" x2="340" y2="84" stroke="#b49c73" stroke-width="1.2" />
+
+      <!-- Ability scores, with the background increases marked -->
+      {abilities.map((a, i) => (
+        <g transform={`translate(${24 + i * 52.8} 96)`}>
+          <rect width="48" height="58" rx="6" fill="#efe1c2" stroke={LINE} stroke-width=".9" />
+          <text x="24" y="11" text-anchor="middle" font-family="Inter, sans-serif" font-size="6" letter-spacing=".9" fill="#6a5538">{a.k}</text>
+          <text x="24" y="33" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="15">{a.mod}</text>
+          <ellipse cx="24" cy="47" rx="11" ry="6.5" fill="#f6ecd5" stroke={LINE} stroke-width=".8" />
+          <text x="24" y="50" text-anchor="middle" font-size="7.5" font-style="italic">{a.score}</text>
+          {a.bump && <rect x="31" y="-6" width="20" height="11" rx="5.5" fill="#dcae52" stroke={HL_LINE} stroke-width=".6" />}
+          {a.bump && <text x="41" y="2" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="6.5" fill="#3a2608">{a.bump}</text>}
+        </g>
+      ))}
+
+      <!-- Combat stats + Heroic Inspiration -->
+      {combat.map((c, i) => (
+        <g transform={`translate(${24 + i * 59} 166)`}>
+          <rect width="54" height="44" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+          <text x="27" y="24" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="14" fill={i === 3 ? '#9e2f3c' : '#2c2016'}>{c.value}</text>
+          <text x="27" y="37" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.6" letter-spacing=".5" fill={LABEL}>{c.label}</text>
+        </g>
+      ))}
+      <g transform="translate(260 166)">
+        <rect width="78" height="44" rx="5" fill={HL} stroke={HL_LINE} stroke-width="1" stroke-dasharray="3 2" />
+        <rect x="31" y="7" width="16" height="16" rx="2" transform="rotate(45 39 15)" fill="#f6ecd5" stroke="#6b4a12" stroke-width="1" />
+        <path d="M33.5 15.2 37.5 19l7-8" fill="none" stroke="#9e2f3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="39" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.6" letter-spacing=".5" fill="#6b4a12">HEROIC</text>
+        <text x="39" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.6" letter-spacing=".5" fill="#6b4a12">INSPIRATION</text>
+      </g>
+
+      <!-- Weapons with a Weapon Mastery column -->
+      <rect x="24" y="222" width="314" height="92" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+      <rect x="258" y="226" width="76" height="84" rx="3" fill={HL} stroke={HL_LINE} stroke-width=".8" stroke-dasharray="3 2" />
+      <g font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill={LABEL}>
+        <text x="34" y="238">WEAPON</text>
+        <text x="158" y="238" text-anchor="middle">ATK</text>
+        <text x="214" y="238" text-anchor="middle">DAMAGE</text>
+        <text x="296" y="238" text-anchor="middle" fill="#6b4a12">MASTERY</text>
+      </g>
+      {weapons.map((w, i) => (
+        <g transform={`translate(0 ${256 + i * 19})`} font-size="9" font-style="italic">
+          <text x="34">{w.name}</text>
+          <text x="158" text-anchor="middle">{w.atk}</text>
+          <text x="214" text-anchor="middle">{w.dmg}</text>
+          <text x="296" text-anchor="middle" font-weight="700" fill="#5a3c0c">{w.mastery}</text>
+          <line x1="32" y1="4" x2="250" y2="4" stroke="#cdb88f" stroke-width=".6" />
+        </g>
+      ))}
+
+      <!-- Feats: Origin feat highlighted -->
+      <rect x="24" y="326" width="150" height="62" rx="5" fill={HL} stroke={HL_LINE} stroke-width="1" stroke-dasharray="3 2" />
+      <text x="34" y="340" font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill="#6b4a12">ORIGIN FEAT</text>
+      <text x="34" y="360" font-size="12" font-style="italic">Savage Attacker</text>
+      <text x="34" y="377" font-family="Inter, sans-serif" font-size="5.5" fill="#6a5538">from Soldier background</text>
+
+      <rect x="182" y="326" width="156" height="62" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+      <text x="192" y="340" font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill={LABEL}>CLASS FEATURES</text>
+      {features.map((f, i) => (
+        <text x="192" y={354 + i * 12} font-size="8.5" font-style="italic">{f}</text>
+      ))}
+
+      <!-- Proficiencies -->
+      <rect x="24" y="398" width="314" height="44" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+      <text x="34" y="411" font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill={LABEL}>PROFICIENCIES &amp; LANGUAGES</text>
+      <text x="34" y="423" font-size="7.5" font-style="italic">Saves: Str, Con · Athletics, Intimidation, Perception, Survival</text>
+      <text x="34" y="434" font-size="7.5" font-style="italic">Common, Orc, Giant · Gaming set</text>
+    </g>
+  </svg>
+</div>
