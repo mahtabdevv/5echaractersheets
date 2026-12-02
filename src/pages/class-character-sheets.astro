@@ -1,81 +1,241 @@
 ---
+// LAYOUT for /class-character-sheets/. All copy comes from CLASS_SHEETS in src/content/classSheets.ts.
+// Section order follows the journey: pick your class → what a class sheet tracks (table) → one card per
+// class (boxes + sheets) → spell sheet? → upgrade (Etsy) → related pages → FAQ.
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
 import Faq from '../components/Faq.astro';
 import SheetGrid from '../components/SheetGrid.astro';
+import PremiumBand from '../components/home/PremiumBand.astro';
+import ClassMock from '../components/classSheets/ClassMock.astro';
+import ClassGlyph from '../components/classSheets/ClassGlyph.astro';
+import { SITE } from '../site.config';
+import { CLASS_SHEETS } from '../content/classSheets';
 import { sheetsIn } from '../data/sheets';
-import { CLASSES } from '../data/classes';
 import { breadcrumbSchema, faqSchema, abs } from '../data/schema';
 import { sheetListSchema } from '../data/sheetSchema';
-import { etsyLink } from '../site.config';
 
-// Target: artificer 5e character sheet, dnd 5e rogue/fighter/wizard/monk character sheet, wizard character sheet 5e,
-// monk 5e character sheet, cleric/druid/paladin/warlock/bard character sheet 5e (long tail, ~350 combined)
-const title = '5e Class Character Sheets: Wizard, Rogue, Monk & More';
-const description = 'Free class character sheets for D&D 5e: what each class needs on its sheet, from Wizard spells to Rogue Sneak Attack, plus an Artificer sheet guide.';
 const path = '/class-character-sheets/';
-const updated = '2026-12-01';
-const all = sheetsIn('class');
-const artificerSheets = all.filter((s) => s.classSlug === 'artificer');
-const casterLabel: Record<string, string> = { None: 'No spell page', Half: 'Half caster', Full: 'Full caster', Pact: 'Pact magic' };
-const faq = [
-  { q: 'What is a class character sheet?', a: 'A class character sheet is laid out for one class, with spaces for that class\'s features. Examples are Sneak Attack dice for a Rogue, Focus Points for a Monk or a spellbook list for a Wizard.' },
-  { q: 'Do spellcasters need a different character sheet?', a: 'Spellcasters need a spell page, and martial classes usually do not. Bards, Clerics, Druids, Sorcerers, Warlocks and Wizards use it from level 1, while Paladins and Rangers fill in fewer, lower-level slots.' },
-  { q: 'Is there an Artificer 5e character sheet?', a: 'Yes, any full 5e character sheet works for an Artificer, as long as it has a spell page. Track your Intelligence-based spells, tool proficiencies and the magic items you have made in the features box.' },
-  { q: 'Which class has the simplest character sheet?', a: 'The Barbarian, Fighter and Rogue have the simplest sheets because they cast no spells. They are good picks for a first character.' },
-  { q: 'Can I use a standard 5e sheet for any class?', a: 'Yes. A standard three-page 5e character sheet covers every class. A class sheet just puts the features you use most in easier reach.' },
-];
-const pageSchema = {
-  '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: abs(path), dateModified: updated,
+const sheets = sheetsIn('class');
+const { hero, picker, track, sections, classes, spellSheet, premium, related, faq } = CLASS_SHEETS;
+
+const updatedDate = new Date(`${CLASS_SHEETS.updated}T00:00:00Z`);
+const updatedLabel = updatedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: CLASS_SHEETS.seo.title,
+  description: CLASS_SHEETS.seo.description,
+  url: abs(path),
+  dateModified: CLASS_SHEETS.updated,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
 };
+
+const schema = [
+  breadcrumbSchema([{ name: CLASS_SHEETS.breadcrumb, path }]),
+  webPageSchema,
+  faqSchema(faq.items),
+  sheetListSchema(sheets),
+];
 ---
-<Base title={title} description={description} schema={[breadcrumbSchema([{ name: 'Class Character Sheets', path }]), faqSchema(faq), sheetListSchema(all), pageSchema]}>
-  <PageHead title="5e Class Character Sheets" crumbs={[{ label: 'Class Character Sheets' }]} eyebrow="By class"
-    lead="A class character sheet is a 5e sheet set up around one class's features, so a Wizard sees spell slots first and a Rogue sees Sneak Attack. 5e Character Sheets lists what every class needs to track below. Until a class sheet is ready, our standard printable sheet works for any class.">
-    <p class="muted" style="font-size:.9rem;margin-top:.5rem">Updated <time datetime={updated}>December 2026</time></p>
-  </PageHead>
-  <div class="container">
-    <div class="tags" style="margin-bottom:2rem">
-      {CLASSES.map((c) => <a class="tag" href={`#${c.slug}`} style="text-decoration:none">{c.name}</a>)}
-      <a class="tag" href="#artificer" style="text-decoration:none">Artificer</a>
+<Base title={CLASS_SHEETS.seo.title} description={CLASS_SHEETS.seo.description} schema={schema}>
+  {/* 1. Hero: answer first */}
+  <section class="home-hero fill-hero" aria-labelledby="hero-h">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">›</span><span class="crumb-current" aria-current="page">{CLASS_SHEETS.breadcrumb}</span>
+      </nav>
     </div>
-
-    <div class="prose" style="margin-bottom:2.5rem">
-      <h2>What does each class need on its character sheet?</h2>
-      <p>Every class uses the same core boxes. The differences are your hit die, your main ability and whether you need the spell page.</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Class</th><th>Hit die</th><th>Main ability</th><th>Saving throws</th><th>Spells</th></tr></thead>
-        <tbody>
-          {CLASSES.map((c) => <tr><td><a href={`#${c.slug}`}>{c.name}</a></td><td>{c.hitDie}</td><td>{c.primary}</td><td>{c.saves}</td><td>{casterLabel[c.caster] ?? c.caster}</td></tr>)}
-          <tr><td><a href="#artificer">Artificer</a></td><td>d8</td><td>Intelligence</td><td>Constitution, Intelligence</td><td>Half caster</td></tr>
-        </tbody>
-      </table></div>
-      <p class="muted" style="font-size:.9rem">Rules for the 12 core classes follow the 2024 rules and SRD 5.2. The Artificer is not in SRD 5.2; it comes from separate Eberron and Tasha's Cauldron of Everything books.</p>
+    <div class="container home-hero-inner">
+      <div class="home-hero-copy">
+        {hero.eyebrow && <p class="kicker">{hero.eyebrow}</p>}
+        <h1 id="hero-h">{hero.h1}</h1>
+        <p class="hero-answer">{hero.answer}</p>
+        <div class="btn-row">
+          <a class="btn btn-lg" href={hero.primaryCta.href}>
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m0 0-4-4m4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            {hero.primaryCta.label}
+          </a>
+          <a class="btn ghost btn-lg" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+        </div>
+        {hero.trustPoints.length > 0 && (
+          <ul class="trust-list">
+            {hero.trustPoints.map((t) => <li>{t}</li>)}
+          </ul>
+        )}
+        <p class="updated">Updated <time datetime={CLASS_SHEETS.updated}>{updatedLabel}</time></p>
+      </div>
+      <div class="home-hero-art">
+        <ClassMock />
+      </div>
     </div>
+  </section>
 
-    {CLASSES.map((c) => {
-      const list = all.filter((s) => s.classSlug === c.slug);
-      return (
-        <section id={c.slug} style="margin-bottom:2.5rem">
-          <h2>{c.name} 5e character sheet</h2>
-          <p class="muted">{c.short} Hit die {c.hitDie}, main ability {c.primary}. Key things to track: {c.features.slice(0, 3).map((f) => f.name).join(', ')}. <a href={`/dnd-classes/${c.slug}/`}>Read the {c.name} guide</a>.</p>
-          <SheetGrid sheets={list} empty={`A ${c.name} sheet is coming soon. Until then, use our standard printable 5e character sheet.`} />
-        </section>
-      );
-    })}
+  {/* 2. Class picker */}
+  <section class="home-section" id="classes" aria-labelledby="classes-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="classes-h">{picker.h2}</h2>
+        {picker.intro && <p>{picker.intro}</p>}
+      </div>
+      <ul class="cls-picker">
+        {classes.map((c) => (
+          <li>
+            <a class="cls-tile" href={`#${c.slug}`}>
+              <span class="cls-tile-glyph"><ClassGlyph slug={c.slug} /></span>
+              <span class="cls-tile-name">{c.name}</span>
+              <span class="cls-tile-role">{c.tileRole}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-    <section id="artificer" style="margin-bottom:2.5rem">
-      <h2>Artificer 5e character sheet</h2>
-      <p class="muted">An inventor who channels magic through tools and crafted items. Hit die d8, main ability Intelligence. Key things to track: Intelligence-based spell slots and spell save DC, tool proficiencies (including thieves' tools and tinker's tools), Magical Tinkering, and the magic items you have made.</p>
-      <SheetGrid sheets={artificerSheets} empty="An Artificer sheet is coming soon. Until then, use our standard printable 5e character sheet with its spell page." />
-    </section>
+  {/* 3. What a class sheet should track */}
+  <section class="home-section" id="what-to-track" aria-labelledby="track-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="track-h">{track.h2}</h2>
+        {track.answer && <p class="answer">{track.answer}</p>}
+      </div>
+      <div class="table-wrap compare cls-table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{track.columns.cls}</th>
+              <th scope="col">{track.columns.hitDie}</th>
+              <th scope="col">{track.columns.key}</th>
+              <th scope="col">{track.columns.saves}</th>
+              <th scope="col">{track.columns.spells}</th>
+              <th scope="col" class="cls-track">{track.columns.track}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {classes.map((c) => (
+              <tr>
+                <th scope="row"><a href={`#${c.slug}`}>{c.name}</a></th>
+                <td data-label={track.columns.hitDie}>{c.hitDie}</td>
+                <td data-label={track.columns.key}>{c.keyAbility}</td>
+                <td data-label={track.columns.saves}>{c.saves}</td>
+                <td data-label={track.columns.spells}>{c.spellcasting}</td>
+                <td class="cls-track" data-label={track.columns.track}>{c.track}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {track.note && <p class="fill-more">{track.note}</p>}
+    </div>
+  </section>
 
-    <div class="prose">
-      <h2>Want a premium version?</h2>
-      <p>Our Etsy shop, QuillnBramble, sells themed character sheet designs as instant digital downloads, for players who want a sheet that fits their class and campaign.</p>
-      <p><a class="btn etsy" href={etsyLink('class-cta')} target="_blank" rel="noopener">Browse premium sheets on Etsy</a></p>
-      <p>Still choosing a class? Compare all of them in our <a href="/dnd-classes/">D&amp;D 5e classes guide</a>, or grab the <a href="/">free printable 5e character sheet</a>.</p>
-      <Faq items={faq} title="Class character sheet FAQ" />
+  {/* 4. One card per class */}
+  <div class="home-section cls-sections" aria-label={sections.label}>
+    <div class="container">
+      {sections.intro && <p class="cls-sections-intro">{sections.intro}</p>}
+      <div class="cls-cards">
+        {classes.map((c) => {
+          const list = sheets.filter((s) => s.classSlug === c.slug);
+          return (
+            <section class="cls-card" id={c.slug} aria-labelledby={`${c.slug}-h`}>
+              <header class="cls-card-head">
+                <span class="cls-card-glyph"><ClassGlyph slug={c.slug} size={26} /></span>
+                <div>
+                  <h2 id={`${c.slug}-h`}>{c.h2}</h2>
+                  <p class="cls-facts">
+                    <span>Hit die {c.hitDie}</span>
+                    <span>{c.keyAbility}</span>
+                    <span>{c.spellcasting === 'None' ? sections.noSpellsLabel : c.spellcasting}</span>
+                  </p>
+                </div>
+              </header>
+              <p class="cls-answer">{c.answer}</p>
+              <h3 class="cls-sub">{sections.boxesLabel}</h3>
+              <ul class="cls-boxes">
+                {c.boxes.map((b) => (
+                  <li><span class="cls-box-label">{b.label}</span> <span class="cls-box-detail">{b.detail}</span></li>
+                ))}
+              </ul>
+              {list.length > 0 && (
+                <div class="cls-sheets">
+                  <h3 class="cls-sub">{sections.sheetsLabel}</h3>
+                  <SheetGrid sheets={list} />
+                </div>
+              )}
+              <p class="cls-card-foot">
+                {list.length === 0 && (
+                  <span class="cls-empty">
+                    {sections.empty.lead} <a href={sections.empty.href}>{sections.empty.label}</a>{sections.empty.tail && ` ${sections.empty.tail}`}
+                  </span>
+                )}
+                {c.guideHref && <a href={c.guideHref}>Read the {c.name} {sections.guideLabel} <span aria-hidden="true">→</span></a>}
+                {c.extraLink && <a href={c.extraLink.href}>{c.extraLink.label} <span aria-hidden="true">→</span></a>}
+                {c.note && <span class="cls-note">{c.note}</span>}
+              </p>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  {/* 5. Spell sheet? */}
+  <section class="home-section" id="spell-sheet" aria-labelledby="spell-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="spell-h">{spellSheet.h2}</h2>
+        {spellSheet.answer && <p class="answer">{spellSheet.answer}</p>}
+      </div>
+      <ul class="swap-list cls-swap">
+        {spellSheet.mapping.map((m) => (
+          <li>
+            <span class="swap-from">{m.from}</span>
+            <span class="swap-arrow" aria-hidden="true">→</span>
+            <span class="sr-only">: </span>
+            <span class="swap-to">{m.to}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="fill-more">
+        {spellSheet.link.lead} <a href={spellSheet.link.href}>{spellSheet.link.label}</a>
+      </p>
+    </div>
+  </section>
+
+  {/* 6. Premium (after value is delivered) */}
+  <PremiumBand
+    eyebrow={premium.eyebrow}
+    h2={premium.h2}
+    body={premium.body}
+    bullets={premium.bullets}
+    cta={premium.cta}
+    campaign={premium.campaign}
+  />
+
+  {/* 7. Related pages */}
+  <section class="home-section" id="related" aria-labelledby="related-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="related-h">{related.h2}</h2>
+        {related.intro && <p>{related.intro}</p>}
+      </div>
+      <ul class="guide-list">
+        {related.links.map((g) => (
+          <li>
+            <a href={g.href}>{g.title}</a>
+            {g.desc && <p>{g.desc}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* 8. FAQ */}
+  <div class="home-section home-faq">
+    <div class="container">
+      <div class="prose">
+        <Faq items={faq.items} title={faq.h2} />
+      </div>
     </div>
   </div>
 </Base>

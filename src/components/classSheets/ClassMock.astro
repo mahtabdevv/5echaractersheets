@@ -1,0 +1,121 @@
+---
+// Decorative fanned stack of three level 3 class sheets, each with its signature class box highlighted
+// in gold. Pure SVG + CSS, no external art. Hidden from assistive tech.
+//
+// Rules check (2024 PHB / SRD 5.2), all level 3, proficiency +2:
+// Fighter 3: Second Wind 2 uses (heals 1d10 + Fighter level = 1d10 + 3), Action Surge 1 use (short or long rest).
+// Rogue 3: Sneak Attack 2d6 (1d6 + 1d6 at level 3), Expertise in two skills.
+// Wizard 3, Intelligence 17 (+3): spell save DC 8 + 2 + 3 = 13, spell attack +5;
+// spell slots 4 × 1st and 2 × 2nd; one 1st-level slot shown as spent.
+const HL = 'rgba(220,174,82,.3)';
+const HL_LINE = '#b8862b';
+const LABEL = '#7a6545';
+const LINE = '#8b7550';
+const filler = [0, 1, 2, 3, 4, 5];
+const prepared = ['Magic Missile', 'Shield', 'Detect Magic', 'Misty Step'];
+---
+<div class="cls-mock" aria-hidden="true">
+  <span class="cls-key"><span class="m24-swatch"></span> Class box</span>
+  <svg class="cls-stack" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <defs>
+      <filter id="cls-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".55" />
+      </filter>
+      <filter id="cls-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .18  0 0 0 .07 0" />
+        <feComposite in2="SourceGraphic" operator="in" />
+      </filter>
+    </defs>
+
+    <g font-family="Georgia, serif" fill="#2c2016">
+      <!-- Fighter (back left): Second Wind + Action Surge -->
+      <g transform="translate(24 20) rotate(-8 115 150)">
+        <rect width="230" height="300" rx="5" fill="#efe1c2" filter="url(#cls-shadow)" />
+        <rect width="230" height="300" rx="5" filter="url(#cls-grain)" />
+        <rect x="7" y="7" width="216" height="286" rx="3" fill="none" stroke="#b49c73" stroke-width=".9" />
+        <text x="18" y="32" font-size="15" font-style="italic">Fighter 3</text>
+        <line x1="16" y1="38" x2="132" y2="38" stroke={LINE} stroke-width=".8" />
+        <text x="16" y="46" font-family="Inter, sans-serif" font-size="5" letter-spacing=".7" fill={LABEL}>CLASS &amp; LEVEL</text>
+        <rect x="12" y="56" width="206" height="96" rx="4" fill={HL} stroke={HL_LINE} stroke-width=".9" stroke-dasharray="3 2" />
+        <text x="22" y="72" font-family="Inter, sans-serif" font-size="6" letter-spacing=".7" fill="#6b4a12">SECOND WIND</text>
+        <circle cx="30" cy="88" r="6" fill="#9e2f3c" stroke="#6b4a12" stroke-width="1" />
+        <circle cx="48" cy="88" r="6" fill="#f6ecd5" stroke="#6b4a12" stroke-width="1" />
+        <text x="66" y="92" font-size="11" font-style="italic">1d10 + 3 hit points</text>
+        <text x="22" y="114" font-family="Inter, sans-serif" font-size="6" letter-spacing=".7" fill="#6b4a12">ACTION SURGE</text>
+        <rect x="25" y="125" width="11" height="11" rx="1.5" transform="rotate(45 30.5 130.5)" fill="#f6ecd5" stroke="#6b4a12" stroke-width="1" />
+        <text x="48" y="134" font-size="11" font-style="italic">1 use · short rest</text>
+        {filler.map((i) => (
+          <line x1="18" y1={176 + i * 18} x2="212" y2={176 + i * 18} stroke="#cdb88f" stroke-width=".7" />
+        ))}
+      </g>
+
+      <!-- Rogue (back right): Sneak Attack dice -->
+      <g transform="translate(226 14) rotate(7 115 150)">
+        <rect width="230" height="300" rx="5" fill="#efe1c2" filter="url(#cls-shadow)" />
+        <rect width="230" height="300" rx="5" filter="url(#cls-grain)" />
+        <rect x="7" y="7" width="216" height="286" rx="3" fill="none" stroke="#b49c73" stroke-width=".9" />
+        <text x="18" y="32" font-size="15" font-style="italic">Rogue 3</text>
+        <line x1="16" y1="38" x2="132" y2="38" stroke={LINE} stroke-width=".8" />
+        <text x="16" y="46" font-family="Inter, sans-serif" font-size="5" letter-spacing=".7" fill={LABEL}>CLASS &amp; LEVEL</text>
+        <rect x="12" y="56" width="206" height="96" rx="4" fill={HL} stroke={HL_LINE} stroke-width=".9" stroke-dasharray="3 2" />
+        <text x="22" y="72" font-family="Inter, sans-serif" font-size="6" letter-spacing=".7" fill="#6b4a12">SNEAK ATTACK</text>
+        <text x="22" y="108" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="30">2d6</text>
+        <g transform="translate(108 84)">
+          <rect width="24" height="24" rx="5" fill="#f6ecd5" stroke="#6b4a12" stroke-width="1" transform="rotate(-8 12 12)" />
+          <circle cx="7.5" cy="8" r="2" fill="#9e2f3c" /><circle cx="12" cy="12" r="2" fill="#9e2f3c" /><circle cx="16.5" cy="16" r="2" fill="#9e2f3c" />
+        </g>
+        <g transform="translate(140 84)">
+          <rect width="24" height="24" rx="5" fill="#f6ecd5" stroke="#6b4a12" stroke-width="1" transform="rotate(7 12 12)" />
+          <circle cx="8" cy="8" r="2" fill="#9e2f3c" /><circle cx="16" cy="8" r="2" fill="#9e2f3c" /><circle cx="8" cy="16" r="2" fill="#9e2f3c" /><circle cx="16" cy="16" r="2" fill="#9e2f3c" />
+        </g>
+        <text x="22" y="128" font-family="Inter, sans-serif" font-size="5.5" fill="#6a5538">once per turn · advantage or an ally adjacent</text>
+        <text x="22" y="143" font-size="9" font-style="italic">Expertise: Stealth, Sleight of Hand</text>
+        {filler.map((i) => (
+          <line x1="18" y1={176 + i * 18} x2="212" y2={176 + i * 18} stroke="#cdb88f" stroke-width=".7" />
+        ))}
+      </g>
+
+      <!-- Wizard (front): spell slots -->
+      <g transform="translate(112 168) rotate(-1.5 118 150)">
+        <rect width="236" height="300" rx="5" fill="#f3e7cc" filter="url(#cls-shadow)" />
+        <rect width="236" height="300" rx="5" filter="url(#cls-grain)" />
+        <rect x="7" y="7" width="222" height="286" rx="3" fill="none" stroke="#b49c73" stroke-width=".9" />
+        <text x="18" y="32" font-size="15" font-style="italic">Wizard 3</text>
+        <line x1="16" y1="38" x2="132" y2="38" stroke={LINE} stroke-width=".8" />
+        <text x="16" y="46" font-family="Inter, sans-serif" font-size="5" letter-spacing=".7" fill={LABEL}>CLASS &amp; LEVEL</text>
+
+        <!-- Spellcasting numbers -->
+        {[['INT', 'ABILITY'], ['13', 'SAVE DC'], ['+5', 'SPELL ATTACK']].map(([v, l], i) => (
+          <g transform={`translate(${16 + i * 70} 56)`}>
+            <rect width="62" height="38" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+            <text x="31" y="21" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="13">{v}</text>
+            <text x="31" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.6" letter-spacing=".5" fill={LABEL}>{l}</text>
+          </g>
+        ))}
+
+        <!-- Spell slots: highlighted class box -->
+        <rect x="12" y="104" width="212" height="74" rx="4" fill={HL} stroke={HL_LINE} stroke-width=".9" stroke-dasharray="3 2" />
+        <text x="22" y="120" font-family="Inter, sans-serif" font-size="6" letter-spacing=".7" fill="#6b4a12">SPELL SLOTS</text>
+        <text x="22" y="142" font-family="Inter, sans-serif" font-weight="700" font-size="7" fill="#6b4a12">1ST</text>
+        {[0, 1, 2, 3].map((i) => (
+          <rect x={48 + i * 22} y="132" width="12" height="12" rx="1.5" transform={`rotate(45 ${54 + i * 22} 138)`} fill={i === 0 ? '#9e2f3c' : '#f6ecd5'} stroke="#6b4a12" stroke-width="1" />
+        ))}
+        <text x="22" y="166" font-family="Inter, sans-serif" font-weight="700" font-size="7" fill="#6b4a12">2ND</text>
+        {[0, 1].map((i) => (
+          <rect x={48 + i * 22} y="156" width="12" height="12" rx="1.5" transform={`rotate(45 ${54 + i * 22} 162)`} fill="#f6ecd5" stroke="#6b4a12" stroke-width="1" />
+        ))}
+
+        <!-- Prepared spells -->
+        <text x="18" y="198" font-family="Inter, sans-serif" font-size="5" letter-spacing=".7" fill={LABEL}>PREPARED SPELLS</text>
+        {prepared.map((s, i) => (
+          <g transform={`translate(0 ${216 + i * 18})`}>
+            <circle cx="22" cy="-3" r="3" fill="none" stroke={LINE} stroke-width=".8" />
+            <text x="32" font-size="10" font-style="italic">{s}</text>
+            <line x1="30" y1="4" x2="218" y2="4" stroke="#cdb88f" stroke-width=".6" />
+          </g>
+        ))}
+      </g>
+    </g>
+  </svg>
+</div>

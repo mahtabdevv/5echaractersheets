@@ -1,0 +1,24 @@
+---
+// Small line-art glyph for each class (24×24, currentColor). Decorative: hidden from assistive tech.
+interface Props { slug: string; size?: number }
+const { slug, size = 24 } = Astro.props;
+const PATHS: Record<string, string> = {
+  barbarian: 'M5 21 16 6M13.5 4.5c3.5-.5 6.5 1.5 7 5-2-1-4-.8-5.5.6z',
+  bard: 'M9 18V6l10-2v11M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 15a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z',
+  cleric: 'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1',
+  druid: 'M5 19C5 10 11 4 20 4c0 9-6 15-15 15zM5 19l8-8',
+  fighter: 'M19 4 9.5 13.5M19 4h-4.5M19 4v4.5M7 11.5l5.5 5.5M8.5 15.5 4.5 19.5',
+  monk: 'M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM12 4a4 4 0 0 1 0 8 4 4 0 0 0 0 8',
+  paladin: 'M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6zM12 8v8M9 11h6',
+  ranger: 'M4 20 18 6M18 6h-4M18 6v4M6 3.5c8 0 14.5 6.5 14.5 14.5',
+  rogue: 'M20 4l-1 4-8 8-3-3 8-8zM6.5 11.5l6 6M8 16l-4 4',
+  sorcerer: 'M12 21c-4 0-6-3-6-6 0-4 3-6 4-10 2 2 3 4 3 6 1-1 2-2 2-4 2 2 3 5 3 8 0 3-2 6-6 6z',
+  warlock: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z',
+  wizard: 'M3.5 20h17M7 20l5-16 5 16M9.2 13h5.6',
+  artificer: 'M15 4a5 5 0 0 0-4.2 6.8L4 17.6 6.4 20l6.8-6.8A5 5 0 0 0 20 9l-3 1-2-2 1-3z',
+};
+const d = PATHS[slug] ?? 'M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16z';
+---
+<svg class="cls-glyph" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d={d} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

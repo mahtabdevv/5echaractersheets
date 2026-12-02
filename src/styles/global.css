@@ -328,7 +328,7 @@ td a { white-space: nowrap; }
 .rune-list { list-style: none; padding: 0; margin: 1.2rem 0 1.8rem; display: grid; gap: .55rem; }
 .rune-list li { display: flex; gap: .7rem; align-items: baseline; }
 .rune-list li::before { content: ""; width: .5rem; height: .5rem; background: var(--gold); transform: rotate(45deg) translateY(-1px); flex: none; }
-.premium-art { position: relative; height: 320px; }
+.premium-art { position: relative; height: 320px; overflow-x: clip; }
 .cover { position: absolute; top: 50%; left: 50%; width: 168px; aspect-ratio: 8.5 / 11; border-radius: 6px; display: grid; place-items: center;
   box-shadow: inset 0 0 0 6px rgba(255,255,255,.04), inset 0 0 0 7px rgba(255,255,255,.18), 0 24px 40px -10px rgba(0,0,0,.7); }
 .cover svg { width: 46%; }
@@ -530,4 +530,92 @@ main:has(.home-hero) + .site-footer { margin-top: 0; }
   .v24-table td.v24-now::before { color: var(--gold); }
   .swap-list li { grid-template-columns: 1fr; gap: .15rem; }
   .swap-arrow { display: none; }
+}
+
+/* ==========================================================================
+   Class sheets page (/class-character-sheets/) — reuses the homepage + 2024
+   hero, section, compare table, swap-list, premium and guide-list styles above.
+   ========================================================================== */
+/* Hero art: fanned stack of three class sheets */
+.cls-mock { position: relative; width: min(100%, 460px); }
+.cls-stack { width: 100%; height: auto; display: block; overflow: visible; }
+.cls-key { position: absolute; left: -2%; bottom: 2%; display: inline-flex; align-items: center; gap: .55rem; padding: .45rem .8rem; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; color: var(--parchment); font-size: .82rem; font-weight: 600; white-space: nowrap; box-shadow: 0 12px 24px rgba(0,0,0,.45); transform: rotate(-4deg); z-index: 1; }
+
+/* Class picker */
+.cls-picker { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.cls-tile { height: 100%; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .75rem; align-items: center; padding: .85rem .95rem; border-radius: var(--radius); background: var(--ink-2); border: 1px solid var(--line); color: var(--text); text-decoration: none; transition: border-color .15s, background-color .15s; }
+.cls-tile:hover { border-color: var(--gold); background: #231e2f; color: var(--text); }
+.cls-tile-glyph { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--crimson); box-shadow: inset 0 -3px 0 #d4c19a; }
+.cls-tile-name { font-family: var(--serif); font-weight: 700; color: var(--parchment); font-size: 1.02rem; line-height: 1.2; }
+.cls-tile-role { font-size: .82rem; color: var(--muted); line-height: 1.3; }
+
+/* Class table */
+.cls-table { max-width: none; }
+.cls-table table { font-size: .95rem; }
+.cls-table tbody th { width: auto; white-space: nowrap; }
+.cls-table tbody th a { color: var(--gold); text-decoration: none; }
+.cls-table tbody th a:hover { text-decoration: underline; }
+.cls-table thead th.cls-track { color: var(--gold); }
+.cls-table td.cls-track { color: var(--parchment); }
+
+/* One card per class */
+.cls-sections-intro { color: var(--muted); max-width: 680px; margin: 0 0 1.6rem; }
+.cls-cards { display: grid; gap: 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.cls-card { background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.4rem 1.2rem; }
+.cls-card:target { border-color: var(--gold); }
+/* Odd card out (13 classes) spans the full row, boxes side by side */
+.cls-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.cls-card:last-child:nth-child(odd) .cls-answer { max-width: 80ch; }
+.cls-card:last-child:nth-child(odd) .cls-boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem 1.5rem; }
+.cls-card-head { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: center; margin-bottom: .8rem; }
+.cls-card-glyph { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--crimson); box-shadow: inset 0 -3px 0 #d4c19a; }
+.cls-card h2 { margin: 0 0 .3rem; font-size: clamp(1.2rem, 2vw, 1.35rem); }
+.cls-facts { display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin: 0; font-size: .8rem; }
+.cls-facts span { padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--parchment); }
+.cls-answer { margin: 0 0 .9rem; font-size: .98rem; }
+.cls-sub { font-family: var(--sans); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 0 0 .5rem; }
+.cls-boxes { list-style: none; margin: 0; padding: .75rem .9rem; display: grid; gap: .5rem; border-radius: 8px; background: var(--ink); border: 1px solid var(--line); }
+.cls-boxes li { position: relative; padding-left: 1rem; font-size: .93rem; line-height: 1.5; }
+.cls-boxes li::before { content: ""; position: absolute; left: 0; top: .55em; width: .42rem; height: .42rem; background: var(--gold); transform: rotate(45deg); }
+.cls-box-label { font-weight: 600; color: var(--parchment); }
+.cls-box-label::after { content: ":"; }
+.cls-box-detail { color: var(--muted); }
+.cls-sheets { margin-top: 1rem; }
+.cls-sheets .grid { grid-template-columns: 1fr; }
+.cls-empty { flex-basis: 100%; color: var(--muted); }
+.cls-empty a { font-weight: 400; }
+.cls-card-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.2rem; margin: .9rem 0 0; font-size: .92rem; }
+.cls-card-foot a { font-weight: 600; }
+.cls-note { color: var(--muted); font-size: .85rem; }
+
+/* Spell sheet list: wider "from" column for class lists */
+.cls-swap { max-width: 880px; }
+.cls-swap li { grid-template-columns: minmax(0, 17rem) 1.5rem minmax(0, 1fr); }
+
+@media (max-width: 960px) {
+  .cls-mock { width: min(86%, 400px); }
+  .cls-key { position: relative; left: auto; bottom: auto; margin: 0 0 .9rem; transform: none; box-shadow: none; }
+  .cls-cards { grid-template-columns: 1fr; }
+  .cls-card:last-child:nth-child(odd) .cls-boxes { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  /* Class table becomes stacked cards */
+  .cls-table { border: 0; background: none; overflow: visible; }
+  .cls-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cls-table table, .cls-table tbody, .cls-table tr, .cls-table th, .cls-table td { display: block; }
+  .cls-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem 1rem; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: .85rem 1rem; margin-bottom: .6rem; font-size: .9rem; line-height: 1.4; }
+  .cls-table tbody th, .cls-table td { padding: 0; border: 0; width: auto; }
+  .cls-table tbody th { grid-column: 1 / -1; font-family: var(--serif); font-size: 1.05rem; }
+  .cls-table td::before { content: attr(data-label); display: block; font-size: .72rem; color: var(--muted); letter-spacing: .02em; }
+  .cls-table td.cls-track { grid-column: 1 / -1; }
+  .cls-table td.cls-track::before { color: var(--gold); }
+  .cls-swap li { grid-template-columns: 1fr; }
+  .cls-card { padding: 1rem 1rem .95rem; }
+  .cls-card-head { gap: .75rem; margin-bottom: .65rem; }
+  .cls-card-glyph { width: 40px; height: 40px; }
+  .cls-facts { font-size: .75rem; gap: .25rem .35rem; }
+  .cls-answer { font-size: .95rem; margin-bottom: .75rem; }
+  .cls-boxes { padding: .65rem .75rem; gap: .4rem; }
+  .cls-boxes li { font-size: .9rem; line-height: 1.45; }
+  .cls-card-foot { margin-top: .75rem; font-size: .9rem; }
 }
