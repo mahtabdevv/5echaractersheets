@@ -619,3 +619,166 @@ main:has(.home-hero) + .site-footer { margin-top: 0; }
   .cls-boxes li { font-size: .9rem; line-height: 1.45; }
   .cls-card-foot { margin-top: .75rem; font-size: .9rem; }
 }
+
+/* ==========================================================================
+   How-to page (/how-to-fill-out-a-character-sheet/) — reuses the homepage +
+   fillable hero, section, compare table, fix-card, premium and guide-list styles.
+   ========================================================================== */
+/* Hero art: filled-out sheet with numbered fill-order badges */
+.hm-mock { position: relative; width: min(100%, 440px); }
+.hm-paper { width: 100%; height: auto; display: block; overflow: visible; transform: rotate(1.5deg); filter: drop-shadow(0 26px 34px rgba(0,0,0,.55)) drop-shadow(0 10px 14px rgba(0,0,0,.3)); }
+.hm-key { position: absolute; left: -4%; bottom: 0; display: inline-flex; align-items: center; gap: .55rem; padding: .45rem .8rem; background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; color: var(--parchment); font-size: .82rem; font-weight: 600; white-space: nowrap; box-shadow: 0 12px 24px rgba(0,0,0,.45); transform: rotate(-4deg); z-index: 1; }
+.hm-key-dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--crimson); color: #fff; font-size: .72rem; font-weight: 700; box-shadow: 0 0 0 2px var(--paper); flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hm-badge { transform-box: fill-box; transform-origin: center; animation: hm-pop .45s cubic-bezier(.2,.9,.3,1.3) both; animation-delay: calc(var(--i) * 80ms + 250ms); }
+  @keyframes hm-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+}
+.ht-time { white-space: nowrap; margin-left: .35rem; }
+
+/* What you need */
+.ht-need { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.ht-need-card { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.15rem; }
+.ht-need-icon { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--crimson); box-shadow: inset 0 -3px 0 #d4c19a; }
+.ht-need-card h3 { margin: .1rem 0 .25rem; font-size: 1.05rem; }
+.ht-need-card p { margin: 0 0 .35rem; color: var(--muted); font-size: .93rem; line-height: 1.5; }
+.ht-need-card a { font-size: .9rem; font-weight: 600; }
+
+/* Steps: nav + step cards */
+.ht-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 2.2rem; align-items: start; }
+.ht-nav { position: sticky; top: calc(var(--header-h) + 1.2rem); background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem .7rem .8rem; }
+.ht-nav-h { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 0 .4rem .5rem; }
+.ht-nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.ht-nav a { display: grid; grid-template-columns: 24px 1fr; gap: .55rem; align-items: center; padding: .38rem .4rem; border-radius: 8px; color: var(--text); text-decoration: none; font-size: .88rem; line-height: 1.3; }
+.ht-nav a:hover { background: var(--ink-3); color: var(--parchment); }
+.ht-nav a[aria-current="step"] { background: var(--ink-3); color: var(--parchment); }
+.ht-nav-n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 700; color: var(--parchment); border: 1px solid var(--line); }
+.ht-nav a[aria-current="step"] .ht-nav-n, .ht-nav a:hover .ht-nav-n { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+.ht-steps { display: grid; gap: 1.2rem; }
+.ht-step { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 1.1rem; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.5rem 1.4rem 1.2rem; }
+.ht-step:target { border-color: var(--gold); }
+.ht-step-n { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--crimson); color: #fff; font-family: var(--serif); font-weight: 700; font-size: 1.3rem; box-shadow: 0 0 0 3px var(--paper), 0 8px 18px rgba(0,0,0,.4); }
+.ht-step-body { display: grid; gap: 1.2rem 1.8rem; min-width: 0; }
+.ht-step-body.has-extra { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); align-items: start; }
+.ht-step h2 { margin: .35rem 0 .6rem; font-size: clamp(1.2rem, 2.1vw, 1.45rem); }
+.ht-answer { font-size: 1.02rem; color: var(--text); margin: 0 0 .9rem; }
+.ht-fills { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin: 0 0 .9rem; }
+.ht-fills-label { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-right: .1rem; }
+.ht-fills ul { list-style: none; margin: 0; padding: 0; display: contents; }
+.ht-fills li { padding: .12rem .55rem; border-radius: 5px; background: var(--paper); color: var(--paper-ink); font-size: .8rem; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(120,92,52,.35); }
+.ht-detail { color: var(--muted); font-size: .96rem; margin: 0 0 .9rem; }
+.ht-example { margin: 0; padding: .6rem .8rem; border-left: 3px solid var(--gold); background: rgba(220,174,82,.07); border-radius: 0 8px 8px 0; font-size: .93rem; }
+.ht-example span { color: var(--gold); font-weight: 600; }
+.ht-link { display: inline-block; margin-top: .8rem; font-weight: 600; font-size: .93rem; }
+.ht-step-extra { display: grid; gap: .8rem; }
+.ht-formula { margin: 0; padding: .7rem .85rem; border-radius: 8px; background: var(--paper); color: var(--paper-ink); font-family: Georgia, serif; font-style: italic; font-size: .98rem; line-height: 1.45; box-shadow: inset 0 0 0 1px rgba(120,92,52,.35); }
+.ht-formula span:first-child { display: block; font-family: var(--sans); font-style: normal; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: #6b4a12; font-weight: 600; margin-bottom: .15rem; }
+.ht-formula-line { display: block; }
+.ht-formula-line + .ht-formula-line { margin-top: .3rem; padding-top: .3rem; border-top: 1px dashed rgba(120,92,52,.4); }
+.ht-formula--wide { max-width: 520px; margin-bottom: 1.4rem; }
+.ht-options { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.ht-options li { padding: .6rem .8rem; border-radius: 8px; background: var(--ink); border: 1px solid var(--line); font-size: .9rem; line-height: 1.45; color: var(--muted); }
+.ht-option-label { display: block; color: var(--parchment); font-weight: 600; }
+.ht-mini { margin: 0; background: var(--ink); }
+.ht-mini table { font-size: .88rem; }
+.ht-mini caption { caption-side: top; text-align: left; padding: .55rem .8rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 600; border-bottom: 1px solid var(--line); }
+.ht-mini th, .ht-mini td { padding: .45rem .8rem; }
+.ht-mini thead th { font-size: .8rem; color: var(--muted); background: transparent; }
+.ht-mini tbody th { color: var(--parchment); background: transparent; }
+
+/* Ability modifier table: four short tables */
+.ht-mod-grid { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 900px; }
+.ht-mod { margin: 0; background: var(--ink-2); }
+.ht-mod table { font-size: 1rem; }
+.ht-mod th, .ht-mod td { padding: .55rem .9rem; }
+.ht-mod thead th { font-size: .8rem; color: var(--muted); }
+.ht-mod tbody th { background: transparent; color: var(--parchment); font-weight: 600; }
+.ht-mod td { font-family: var(--serif); font-weight: 700; color: var(--parchment); text-align: right; }
+.ht-mod thead th:last-child { text-align: right; }
+.ht-mod tr.is-zero { background: rgba(220,174,82,.1); }
+.ht-mod tr.is-zero td { color: var(--gold); }
+
+/* Worked example */
+.ht-id { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin: 0 0 2rem; max-width: 900px; }
+.ht-id-field { display: flex; flex-direction: column-reverse; gap: .1rem; padding: .7rem .9rem .55rem; border-radius: 6px; background: var(--paper); color: var(--paper-ink); box-shadow: inset 0 0 0 1px rgba(120,92,52,.35), 0 10px 20px -8px rgba(0,0,0,.5); }
+.ht-id-field dd { margin: 0; font-family: Georgia, serif; font-style: italic; font-size: 1.12rem; border-bottom: 1px solid #a89068; padding-bottom: .1rem; }
+.ht-id-field dt { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: #6b4a12; font-weight: 600; }
+.ht-ex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2rem; align-items: start; }
+.ht-ex-wide { grid-column: 1 / -1; }
+.ht-ex-block { min-width: 0; }
+.ht-ab-short { display: none; text-decoration: none; }
+.ht-ex-block h3 { margin: 0 0 .7rem; font-size: 1.12rem; }
+.ht-ex-table { max-width: none; margin: 0; position: relative; }
+.ht-ex-table table { font-size: .93rem; }
+.ht-ex-table thead th { font-size: .9rem; white-space: normal; }
+.ht-ex-table tbody th { width: auto; }
+.ht-ex-table td.ht-val, .ht-ex-table .ht-mod-cell { font-weight: 700; color: var(--parchment); white-space: nowrap; }
+.ht-ex-table td.ht-how { color: var(--muted); }
+.ht-ex-table td.is-prof { color: var(--parchment); font-weight: 700; }
+.ht-ex-table td.is-prof::after, .ht-dot { content: ""; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--crimson-2); margin-left: .4rem; vertical-align: .1em; }
+.ht-dot { margin: 0 .3rem 0 0; }
+.ht-legend, .ht-note { margin: .6rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.ht-features { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.ht-features div { background: var(--ink-2); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; }
+.ht-features dt { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: .2rem; }
+.ht-features dd { margin: 0; font-size: .93rem; line-height: 1.5; }
+
+/* Mistakes: four across on wide screens */
+.ht-mistakes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr)); }
+
+@media (max-width: 1100px) {
+  .ht-step-body.has-extra { grid-template-columns: 1fr; }
+  .ht-step-extra { max-width: 520px; }
+  .ht-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .hm-mock { width: min(86%, 400px); }
+  .hm-key { position: relative; left: auto; bottom: auto; margin: 0 0 .9rem; transform: none; box-shadow: none; }
+  .ht-layout { grid-template-columns: 1fr; gap: 1.4rem; }
+  .ht-nav { position: static; padding: .9rem .7rem .7rem; }
+  .ht-nav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .4rem; }
+  .ht-ex-grid { grid-template-columns: 1fr; }
+  .ht-mod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .ht-id { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ht-step { grid-template-columns: 1fr; gap: 0; padding: 1.1rem 1rem 1.1rem; }
+  .ht-step-n { position: absolute; top: -.9rem; left: 1rem; width: 38px; height: 38px; font-size: 1.05rem; box-shadow: 0 0 0 2px var(--paper), 0 6px 12px rgba(0,0,0,.4); }
+  .ht-step h2 { margin-top: .9rem; }
+  .ht-steps { gap: 1.8rem; }
+  .ht-features { grid-template-columns: 1fr; }
+  .ht-features div { padding: .7rem .9rem; }
+  .ht-ex-table table { font-size: .85rem; }
+  .ht-ex-table th, .ht-ex-table td { padding: .55rem .45rem; }
+  .ht-ex-table thead th { font-size: .78rem; }
+  .ht-answer { font-size: .98rem; line-height: 1.55; margin-bottom: .75rem; }
+  .ht-detail { font-size: .92rem; line-height: 1.55; margin-bottom: .75rem; }
+  .ht-fills { margin-bottom: .75rem; }
+  .ht-example { font-size: .9rem; line-height: 1.5; }
+  .ht-step-body { gap: .9rem; }
+  .ht-options li { padding: .5rem .7rem; font-size: .88rem; }
+  .ht-mini th, .ht-mini td { padding: .4rem .7rem; }
+  .ht-need-card { padding: .9rem 1rem; gap: .8rem; }
+  .ht-need-icon { width: 38px; height: 38px; }
+  .ht-mistakes .fix-card { padding: .95rem 1.05rem; }
+  .ht-mistakes .fix-card p { font-size: .92rem; line-height: 1.5; }
+}
+@media (max-width: 420px) {
+  .ht-ex-table table { font-size: .8rem; }
+  .ht-ex-table th, .ht-ex-table td { padding: .5rem .32rem; }
+  .ht-ex-table th:first-child, .ht-ex-table td:first-child { padding-left: .6rem; }
+  .ht-ex-table thead th { font-size: .72rem; }
+  .ht-ab-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ht-ab-short { display: inline; }
+  .ht-mod table { font-size: .92rem; }
+  .ht-mod th, .ht-mod td { padding: .45rem .55rem; }
+}
+@media (max-width: 359px) {
+  .ht-nav ol { grid-template-columns: 1fr; }
+  .ht-mod table { font-size: .86rem; }
+  .ht-mod th, .ht-mod td { padding: .42rem .4rem; }
+  .ht-mod-grid { gap: .7rem; }
+  .ht-ex-table table { font-size: .76rem; }
+  .ht-ex-table th, .ht-ex-table td { padding: .45rem .25rem; }
+  .ht-nav a { padding: .3rem .4rem; }
+}

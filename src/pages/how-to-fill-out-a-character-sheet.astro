@@ -1,104 +1,445 @@
 ---
+// LAYOUT for /how-to-fill-out-a-character-sheet/. All copy comes from HOWTO in src/content/howTo.ts.
+// Section order follows the journey: answer + start → what you need → the 10 steps (with step nav) →
+// ability modifier table → filled-out example → common mistakes → upgrade (Etsy) → related pages → FAQ.
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
 import Faq from '../components/Faq.astro';
+import PremiumBand from '../components/home/PremiumBand.astro';
+import HowToMock from '../components/howTo/HowToMock.astro';
+import { SITE } from '../site.config';
+import { HOWTO } from '../content/howTo';
 import { breadcrumbSchema, faqSchema, abs } from '../data/schema';
-import { etsyLink } from '../site.config';
 
-// Target: how to fill out a 5e character sheet, how to fill out a dnd 5e character sheet, dnd 5e character sheet example,
-// 5e character sheet example, dnd 5e character sheet filled out, d&d 5e character sheet explained, how to make a character sheet dnd 5e
-const title = 'How to Fill Out a D&D 5e Character Sheet (With Example)';
-const description = 'How to fill out a 5e character sheet in 10 steps: ability scores, modifiers, proficiency, hit points, Armor Class and spells, plus a filled-out example.';
 const path = '/how-to-fill-out-a-character-sheet/';
-const updated = '2026-12-01';
-const steps = [
-  { t: 'Choose a class', d: 'Your class sets your hit die, saving throw proficiencies, armor and weapon training. Write it in the class and level box at the top.' },
-  { t: 'Choose a background and species', d: 'In the 2024 rules your background gives ability score increases, two skill proficiencies, a tool proficiency and an Origin feat. Your species gives traits like darkvision and sets your size and speed.' },
-  { t: 'Set your ability scores', d: 'Assign the standard array (15, 14, 13, 12, 10, 8) to Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma. Then add your background increases: +2 and +1, or +1 to three scores.' },
-  { t: 'Work out your modifiers', d: 'Subtract 10 from each score, divide by 2 and round down. A score of 15 gives +2 and a score of 8 gives −1. Write each modifier in the small box by its score.' },
-  { t: 'Add your proficiency bonus', d: 'Your proficiency bonus is +2 at levels 1 to 4. Add it to the saving throws and skills you are proficient in, and fill in their bubbles.' },
-  { t: 'Calculate hit points', d: 'At level 1, take the highest number on your hit die and add your Constitution modifier. Write the same number as current hit points.' },
-  { t: 'Armor Class, Initiative and Speed', d: 'With no armor, your Armor Class is 10 + your Dexterity modifier. Armor replaces the 10 with its own base, and heavy armor ignores Dexterity. Initiative is your Dexterity modifier. Speed comes from your species.' },
-  { t: 'Attacks and equipment', d: 'Attack bonus = ability modifier + proficiency bonus (if you are proficient with the weapon). Damage = weapon die + the same ability modifier.' },
-  { t: 'Spells (if you cast them)', d: 'Spell save DC = 8 + proficiency bonus + spellcasting modifier. Spell attack bonus = proficiency bonus + spellcasting modifier. List your cantrips and prepared spells on the spell page.' },
-  { t: 'Personality and backstory', d: 'Finish with a name, appearance, alignment and a few lines of backstory on page 2.' },
+const { hero, need, stepsSection, steps, modifiers, example, mistakes, premium, related, faq } = HOWTO;
+
+const updatedDate = new Date(`${HOWTO.updated}T00:00:00Z`);
+const updatedLabel = updatedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Modifier table split into four short tables (4 rows each) so it reads as a grid on every width.
+const modChunks = [0, 4, 8, 12].map((i) => modifiers.rows.slice(i, i + 4));
+
+// Decorative icons for "What you need" (sheet, pencil, die, book), in item order.
+const needIcons = [
+  'M6 3h9l4 4v14H6z M15 3v4h4 M9 11h7 M9 14h7 M9 17h4',
+  'M4 20l1.2-4.2L16 5l3 3L8.2 18.8z M14 7l3 3',
+  'M12 3l8 4.6v8.8L12 21l-8-4.6V7.6z M12 3v18 M4 7.6l16 8.8 M20 7.6 4 16.4',
+  'M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5z M12 5.5C14.5 4 17.5 4 20 5.5v14c-2.5-1.5-5.5-1.5-8 0',
 ];
-const scores = [
-  ['Strength', '15 + 2 = 17', '+3', '+5 (proficient)'],
-  ['Dexterity', '13', '+1', '+1'],
-  ['Constitution', '14 + 1 = 15', '+2', '+4 (proficient)'],
-  ['Intelligence', '8', '−1', '−1'],
-  ['Wisdom', '12', '+1', '+1'],
-  ['Charisma', '10', '+0', '+0'],
-];
-const boxes = [
-  ['Class and level', 'Fighter 1', 'Hit die d10'],
-  ['Background', 'Soldier', '+2 Strength, +1 Constitution; Savage Attacker feat; Athletics and Intimidation'],
-  ['Species', 'Human', 'Heroic Inspiration after each long rest; Tough as a bonus Origin feat'],
-  ['Proficiency bonus', '+2', 'Levels 1 to 4'],
-  ['Hit points', '14', '10 (d10 max) + 2 (Constitution) + 2 (Tough)'],
-  ['Armor Class', '17', 'Chain mail 16 + 1 from the Defense fighting style'],
-  ['Initiative', '+1', 'Dexterity modifier'],
-  ['Speed', '30 ft', 'Human speed'],
-  ['Longsword attack', '+5 to hit, 1d8 + 3 slashing', 'Strength +3 + proficiency +2; mastery property Sap'],
-  ['Skills', 'Athletics +5, Intimidation +2, Perception +3', 'Proficient skills add +2'],
-  ['Passive Perception', '13', '10 + Perception modifier (+3)'],
-];
-const faq = [
-  { q: 'What do I need to fill out a 5e character sheet?', a: 'A blank 5e character sheet, a pencil, a set of dice (or a dice roller) and the rules for your class, species and background. The free rules in SRD 5.2 cover all 12 core classes.' },
-  { q: 'How long does it take to fill out a character sheet?', a: 'Plan on 30 to 60 minutes for your first character. Once you know the steps, it takes about 15 minutes.' },
-  { q: 'How do I calculate ability modifiers?', a: 'Subtract 10 from the score, divide by 2 and round down. A 10 or 11 is +0, a 16 or 17 is +3, and an 8 or 9 is −1.' },
-  { q: 'What is my proficiency bonus at level 1?', a: 'Your proficiency bonus is +2 at level 1 and stays +2 until level 5, when it becomes +3. It goes up again at levels 9, 13 and 17.' },
-  { q: 'How do I calculate initiative on a 5e character sheet?', a: 'Initiative is your Dexterity modifier. Some features add to it, such as the Alert feat, which adds your proficiency bonus.' },
-  { q: 'Should I fill out my character sheet in pen or pencil?', a: 'Use pencil. Hit points, gold, spell slots and equipment change constantly during play. If you want a tidy record, use a fillable PDF instead.' },
-];
-const howTo = {
-  '@context': 'https://schema.org', '@type': 'HowTo', name: title, description, url: abs(path), dateModified: updated,
-  step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.t, text: s.d })),
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: HOWTO.seo.title,
+  description: HOWTO.seo.description,
+  url: abs(path),
+  dateModified: HOWTO.updated,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
 };
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: hero.h1,
+  description: hero.answer,
+  url: abs(path),
+  dateModified: HOWTO.updated,
+  totalTime: HOWTO.totalTime,
+  supply: need.items.map((n) => ({ '@type': 'HowToSupply', name: n.title })),
+  step: steps.map((s, i) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: s.nav,
+    text: s.answer,
+    url: `${abs(path)}#${s.id}`,
+  })),
+};
+
+const schema = [
+  breadcrumbSchema([{ name: HOWTO.breadcrumb, path }]),
+  webPageSchema,
+  howToSchema,
+  faqSchema(faq.items),
+];
 ---
-<Base title={title} description={description} ogType="article" schema={[breadcrumbSchema([{ name: 'How to Fill Out a Character Sheet', path }]), faqSchema(faq), howTo]}>
-  <PageHead title="How to Fill Out a 5e Character Sheet" crumbs={[{ label: 'How to Fill Out' }]} eyebrow="Beginner guide"
-    lead="To fill out a 5e character sheet, choose your class, background and species, set your six ability scores, then work out modifiers, proficiency bonus (+2 at level 1), hit points, Armor Class and attacks. This 5e Character Sheets guide covers all ten steps, with a filled-out level 1 Fighter as an example.">
-    <p class="muted" style="font-size:.9rem;margin-top:.5rem">Updated <time datetime={updated}>December 2026</time> · Rules checked against SRD 5.2</p>
-  </PageHead>
-  <div class="container prose">
-    <p><a class="btn" href="/">Download a free character sheet first</a> <a class="btn ghost" href="/fillable-character-sheet/">Or use the fillable PDF</a></p>
+<Base title={HOWTO.seo.title} description={HOWTO.seo.description} ogType="article" schema={schema}>
+  {/* 1. Hero: answer first */}
+  <section class="home-hero fill-hero" aria-labelledby="hero-h">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">›</span><span class="crumb-current" aria-current="page">{HOWTO.breadcrumb}</span>
+      </nav>
+    </div>
+    <div class="container home-hero-inner">
+      <div class="home-hero-copy">
+        {hero.eyebrow && <p class="kicker">{hero.eyebrow}</p>}
+        <h1 id="hero-h">{hero.h1}</h1>
+        <p class="hero-answer">{hero.answer}</p>
+        <div class="btn-row">
+          <a class="btn btn-lg" href={hero.primaryCta.href}>
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m0 0-4-4m4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            {hero.primaryCta.label}
+          </a>
+          <a class="btn ghost btn-lg" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+        </div>
+        {hero.trustPoints.length > 0 && (
+          <ul class="trust-list">
+            {hero.trustPoints.map((t) => <li>{t}</li>)}
+          </ul>
+        )}
+        <p class="updated">
+          Updated <time datetime={HOWTO.updated}>{updatedLabel}</time>
+          <span class="ht-time"><span aria-hidden="true">·</span> {HOWTO.timeLabel}</span>
+        </p>
+      </div>
+      <div class="home-hero-art">
+        <HowToMock />
+      </div>
+    </div>
+  </section>
 
-    <h2>How do you fill out a D&amp;D 5e character sheet, step by step?</h2>
-    <p>Work from the top of the sheet down: choices first, then numbers, then story. Each step below fills in one part of the sheet.</p>
-    <ol>
-      {steps.map((s) => <li style="margin-bottom:1rem"><strong style="color:var(--parchment)">{s.t}.</strong> {s.d}</li>)}
-    </ol>
+  {/* 2. What you need */}
+  <section class="home-section ht-need-section" id="what-you-need" aria-labelledby="need-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="need-h">{need.h2}</h2>
+        {need.answer && <p class="answer">{need.answer}</p>}
+      </div>
+      <ul class="ht-need">
+        {need.items.map((n, i) => (
+          <li class="ht-need-card">
+            <span class="ht-need-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path d={needIcons[i % needIcons.length]} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></svg>
+            </span>
+            <div>
+              <h3>{n.title}</h3>
+              <p>{n.text}</p>
+              {n.link && <a href={n.link.href}>{n.link.label} <span aria-hidden="true">→</span></a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-    <h2>What does a filled-out 5e character sheet look like?</h2>
-    <p>Here is a level 1 Human Fighter with the Soldier background, built with the standard array and the 2024 rules. Use it as a 5e character sheet example to check your own numbers.</p>
-    <h3>Ability scores, modifiers and saving throws</h3>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Ability</th><th>Score</th><th>Modifier</th><th>Saving throw</th></tr></thead>
-      <tbody>{scores.map(([a, s, m, st]) => <tr><td>{a}</td><td>{s}</td><td>{m}</td><td>{st}</td></tr>)}</tbody>
-    </table></div>
-    <h3>The rest of page 1</h3>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Box</th><th>Value</th><th>Where it comes from</th></tr></thead>
-      <tbody>{boxes.map(([b, v, w]) => <tr><td>{b}</td><td>{v}</td><td>{w}</td></tr>)}</tbody>
-    </table></div>
-    <p>Fighters are proficient in Strength and Constitution saving throws, so those two add +2. Perception and two other skills come from the Fighter's skill choices and the Human's Skillful trait.</p>
+  {/* 3. The 10 steps, with a step nav (sticky on desktop) */}
+  <section class="home-section" id="steps" aria-labelledby="steps-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="steps-h">{stepsSection.h2}</h2>
+        {stepsSection.answer && <p class="answer">{stepsSection.answer}</p>}
+      </div>
+      <div class="ht-layout">
+        <nav class="ht-nav" aria-labelledby="ht-nav-h">
+          <p class="ht-nav-h" id="ht-nav-h">{stepsSection.navLabel}</p>
+          <ol>
+            {steps.map((s, i) => (
+              <li><a href={`#${s.id}`}><span class="ht-nav-n" aria-hidden="true">{i + 1}</span>{s.nav}</a></li>
+            ))}
+          </ol>
+        </nav>
+        <div class="ht-steps">
+          {steps.map((s, i) => {
+            const hasExtra = Boolean(s.formulas || s.options || s.table);
+            return (
+              <section class="ht-step" id={s.id} aria-labelledby={`${s.id}-h`}>
+                <span class="ht-step-n" aria-hidden="true">{i + 1}</span>
+                <div class:list={['ht-step-body', { 'has-extra': hasExtra }]}>
+                  <div class="ht-step-main">
+                    <h2 id={`${s.id}-h`}>{s.h2}</h2>
+                    <p class="ht-answer">{s.answer}</p>
+                    <div class="ht-fills">
+                      <span class="ht-fills-label">{stepsSection.fillsLabel}</span>
+                      <ul>
+                        {s.fills.map((f) => <li>{f}</li>)}
+                      </ul>
+                    </div>
+                    <p class="ht-detail">{s.detail}</p>
+                    <p class="ht-example"><span>{stepsSection.exampleLabel}:</span> {s.example}</p>
+                    {s.link && <a class="ht-link" href={s.link.href}>{s.link.label} <span aria-hidden="true">→</span></a>}
+                  </div>
+                  {hasExtra && (
+                    <div class="ht-step-extra">
+                      {s.formulas && (
+                        <p class="ht-formula">
+                          <span>{s.formulas.length > 1 ? 'Formulas' : 'Formula'}</span>
+                          {s.formulas.map((f) => <span class="ht-formula-line">{f}</span>)}
+                        </p>
+                      )}
+                      {s.options && (
+                        <ul class="ht-options">
+                          {s.options.map((o) => (
+                            <li><span class="ht-option-label">{o.label}</span> {o.text}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {s.table && (
+                        <div class="table-wrap ht-mini">
+                          <table>
+                            <caption>{s.table.caption}</caption>
+                            <thead>
+                              <tr><th scope="col">{s.table.head[0]}</th><th scope="col">{s.table.head[1]}</th></tr>
+                            </thead>
+                            <tbody>
+                              {s.table.rows.map(([a, b]) => (
+                                <tr><th scope="row">{a}</th><td>{b}</td></tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <h2>What are the most common character sheet mistakes?</h2>
-    <p>Most errors come from mixing up scores and modifiers. Check these before your first session:</p>
-    <ul>
-      <li>Adding the ability <em>score</em> to a roll instead of its <em>modifier</em>.</li>
-      <li>Forgetting the proficiency bonus on proficient skills, saves and attacks.</li>
-      <li>Adding Dexterity to Armor Class while wearing heavy armor.</li>
-      <li>Using a 2014 sheet for 2024 rules and missing Weapon Mastery or your Origin feat. The <a href="/2024-character-sheet/">2024 character sheet</a> has boxes for both.</li>
-    </ul>
-    <p>For class-specific boxes, see <a href="/class-character-sheets/">class character sheets</a> or the <a href="/dnd-classes/">class guides</a>. Missing dice? Use our <a href="/dice-roller/">free dice roller</a>.</p>
+  {/* 4. Ability modifier table */}
+  <section class="home-section" id="modifier-table" aria-labelledby="mod-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="mod-h">{modifiers.h2}</h2>
+        {modifiers.answer && <p class="answer">{modifiers.answer}</p>}
+      </div>
+      <p class="ht-formula ht-formula--wide"><span>Formula</span> <span class="ht-formula-line">{modifiers.formula}</span></p>
+      <div class="ht-mod-grid">
+        {modChunks.map((rows) => (
+          <div class="table-wrap ht-mod">
+            <table>
+              <caption class="sr-only">Ability scores {rows[0][0]} to {rows[rows.length - 1][0]}</caption>
+              <thead>
+                <tr><th scope="col">Score</th><th scope="col">Modifier</th></tr>
+              </thead>
+              <tbody>
+                {rows.map(([score, mod]) => (
+                  <tr class:list={{ 'is-zero': mod === '+0' }}><th scope="row">{score}</th><td>{mod}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+      {modifiers.note && <p class="fill-more">{modifiers.note}</p>}
+    </div>
+  </section>
 
-    <h2>Want a premium version?</h2>
-    <p>Once your character is ready, you might want a sheet worth keeping. Our Etsy shop, QuillnBramble, sells themed character sheets as instant digital downloads.</p>
-    <p><a class="btn etsy" href={etsyLink('howto-cta')} target="_blank" rel="noopener">Browse premium sheets on Etsy</a></p>
+  {/* 5. Worked example: a filled-out level 1 Fighter */}
+  <section class="home-section" id="example" aria-labelledby="example-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="example-h">{example.h2}</h2>
+        {example.answer && <p class="answer">{example.answer}</p>}
+      </div>
+      <dl class="ht-id">
+        {example.identity.map((f) => (
+          <div class="ht-id-field">
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
 
-    <Faq items={faq} title="Filling out a character sheet: FAQ" />
+      <div class="ht-ex-grid">
+        <div class="ht-ex-block">
+          <h3>{example.abilities.h3}</h3>
+          <div class="table-wrap compare ht-ex-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{example.abilities.columns.ability}</th>
+                  <th scope="col">{example.abilities.columns.base}</th>
+                  <th scope="col">{example.abilities.columns.bonus}</th>
+                  <th scope="col">{example.abilities.columns.score}</th>
+                  <th scope="col">{example.abilities.columns.mod}</th>
+                  <th scope="col">{example.abilities.columns.save}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {example.abilities.rows.map((r) => (
+                  <tr>
+                    <th scope="row"><span class="ht-ab-full">{r.ability}</span><abbr class="ht-ab-short" title={r.ability}>{r.ability.slice(0, 3)}</abbr></th>
+                    <td>{r.base}</td>
+                    <td>{r.bonus}</td>
+                    <td><strong>{r.score}</strong></td>
+                    <td class="ht-mod-cell">{r.mod}</td>
+                    <td class:list={{ 'is-prof': r.proficient }}>
+                      {r.save}{r.proficient && <span class="sr-only"> (proficient)</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="ht-legend"><span class="ht-dot" aria-hidden="true"></span> Proficient: modifier + 2</p>
+        </div>
+
+        <div class="ht-ex-block">
+          <h3>{example.combat.h3}</h3>
+          <div class="table-wrap compare ht-ex-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{example.combat.columns.box}</th>
+                  <th scope="col">{example.combat.columns.value}</th>
+                  <th scope="col">{example.combat.columns.how}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {example.combat.rows.map((r) => (
+                  <tr>
+                    <th scope="row">{r.box}</th>
+                    <td class="ht-val">{r.value}</td>
+                    <td class="ht-how">{r.how}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ht-ex-block">
+          <h3>{example.skills.h3}</h3>
+          <div class="table-wrap compare ht-ex-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{example.skills.columns.skill}</th>
+                  <th scope="col">{example.skills.columns.source}</th>
+                  <th scope="col">{example.skills.columns.bonus}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {example.skills.rows.map((r) => (
+                  <tr>
+                    <th scope="row">{r.skill}</th>
+                    <td class="ht-how">{r.source}</td>
+                    <td class="ht-val">{r.bonus}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="ht-note">{example.skills.others}</p>
+        </div>
+
+        <div class="ht-ex-block">
+          <h3>{example.attacks.h3}</h3>
+          <div class="table-wrap compare ht-ex-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{example.attacks.columns.weapon}</th>
+                  <th scope="col">{example.attacks.columns.attack}</th>
+                  <th scope="col">{example.attacks.columns.damage}</th>
+                  <th scope="col">{example.attacks.columns.mastery}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {example.attacks.rows.map((r) => (
+                  <tr>
+                    <th scope="row">{r.weapon}</th>
+                    <td class="ht-val">{r.attack}</td>
+                    <td>{r.damage}</td>
+                    <td>{r.mastery}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="ht-note">{example.attacks.note}</p>
+        </div>
+
+        <div class="ht-ex-block ht-ex-wide">
+          <h3>{example.features.h3}</h3>
+          <dl class="ht-features">
+            {example.features.items.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 6. Common mistakes */}
+  <section class="home-section" id="mistakes" aria-labelledby="mistakes-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="mistakes-h">{mistakes.h2}</h2>
+        {mistakes.answer && <p class="answer">{mistakes.answer}</p>}
+      </div>
+      <ul class="fix-list ht-mistakes">
+        {mistakes.items.map((m) => (
+          <li class="fix-card">
+            <h3>{m.title}</h3>
+            <p>{m.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* 7. Premium (after value is delivered) */}
+  <PremiumBand
+    eyebrow={premium.eyebrow}
+    h2={premium.h2}
+    body={premium.body}
+    bullets={premium.bullets}
+    cta={premium.cta}
+    campaign={premium.campaign}
+  />
+
+  {/* 8. Related pages */}
+  <section class="home-section" id="related" aria-labelledby="related-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="related-h">{related.h2}</h2>
+        {related.intro && <p>{related.intro}</p>}
+      </div>
+      <ul class="guide-list">
+        {related.links.map((g) => (
+          <li>
+            <a href={g.href}>{g.title}</a>
+            {g.desc && <p>{g.desc}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* 9. FAQ */}
+  <div class="home-section home-faq">
+    <div class="container">
+      <div class="prose">
+        <Faq items={faq.items} title={faq.h2} />
+      </div>
+    </div>
   </div>
 </Base>
+
+<script>
+  // Step nav: mark the step currently in view (desktop sticky nav). Progressive enhancement only.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.ht-nav a'));
+  const byId = new Map(links.map((a) => [a.getAttribute('href')!.slice(1), a]));
+  if ('IntersectionObserver' in window && links.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          byId.get(e.target.id)?.setAttribute('aria-current', 'step');
+        }
+      },
+      { rootMargin: '-35% 0px -60% 0px' },
+    );
+    document.querySelectorAll('.ht-step').forEach((s) => io.observe(s));
+  }
+</script>

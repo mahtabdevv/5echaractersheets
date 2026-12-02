@@ -1,0 +1,203 @@
+---
+// Decorative filled-out character sheet with numbered badges (1–10) on the boxes, in the order the
+// guide fills them. Values are the worked example from src/content/howTo.ts: a level 1 Human Fighter
+// with the Soldier background (STR 17, DEX 13, CON 15, INT 8, WIS 12, CHA 10; AC 17, HP 14, +5 attacks).
+// The Fighter casts no spells, so the spellcasting box (badge 9) stays empty. Pure SVG + CSS, no
+// external art. Hidden from assistive tech.
+const abilities = [
+  { k: 'STR', mod: '+3', score: 17 },
+  { k: 'DEX', mod: '+1', score: 13 },
+  { k: 'CON', mod: '+2', score: 15 },
+  { k: 'INT', mod: '-1', score: 8 },
+  { k: 'WIS', mod: '+1', score: 12 },
+  { k: 'CHA', mod: '+0', score: 10 },
+];
+const saves = [
+  { n: 'Strength', v: '+5', p: true },
+  { n: 'Dexterity', v: '+1', p: false },
+  { n: 'Constitution', v: '+4', p: true },
+  { n: 'Intelligence', v: '-1', p: false },
+  { n: 'Wisdom', v: '+1', p: false },
+  { n: 'Charisma', v: '+0', p: false },
+];
+const skills = [
+  { n: 'Acrobatics', v: '+1', p: false },
+  { n: 'Athletics', v: '+5', p: true },
+  { n: 'Insight', v: '+3', p: true },
+  { n: 'Intimidation', v: '+2', p: true },
+  { n: 'Medicine', v: '+1', p: false },
+  { n: 'Perception', v: '+3', p: true },
+  { n: 'Stealth', v: '+1', p: false },
+  { n: 'Survival', v: '+3', p: true },
+];
+const combat = [
+  { label: 'ARMOR CLASS', value: '17' },
+  { label: 'INITIATIVE', value: '+1' },
+  { label: 'SPEED', value: '30' },
+];
+const weapons = [
+  { name: 'Greatsword', atk: '+5', dmg: '2d6+3' },
+  { name: 'Flail', atk: '+5', dmg: '1d8+3' },
+  { name: 'Javelin', atk: '+5', dmg: '1d6+3' },
+];
+// Badge positions (top-left corner of each box), in fill order.
+const badges = [
+  { n: 1, x: 171, y: 30 },
+  { n: 2, x: 171, y: 58 },
+  { n: 3, x: 348, y: 143 },
+  { n: 4, x: 12, y: 121 },
+  { n: 5, x: 24, y: 168 },
+  { n: 6, x: 160, y: 216 },
+  { n: 7, x: 160, y: 168 },
+  { n: 8, x: 160, y: 264 },
+  { n: 9, x: 160, y: 336 },
+  { n: 10, x: 24, y: 396 },
+];
+const LABEL = '#7a6545';
+const LINE = '#8b7550';
+const INK = '#2c2016';
+---
+<div class="hm-mock" aria-hidden="true">
+  <span class="hm-key"><span class="hm-key-dot">1</span> Fill the boxes in this order</span>
+  <svg class="hm-paper" viewBox="-18 -10 396 482" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <defs>
+      <filter id="hm-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="n" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .18  0 0 0 .07 0" />
+        <feComposite in2="SourceGraphic" operator="in" />
+      </filter>
+    </defs>
+    <g class="hm-sheet">
+      <rect width="360" height="466" rx="6" fill="#f3e7cc" />
+      <rect width="360" height="466" rx="6" filter="url(#hm-grain)" />
+      <rect x="10" y="10" width="340" height="446" rx="4" fill="none" stroke="#b49c73" stroke-width="1" />
+      <rect x="14" y="14" width="332" height="438" rx="3" fill="none" stroke="#cdb88f" stroke-width=".6" />
+    </g>
+
+    <g font-family="Georgia, serif" fill={INK}>
+      <!-- Name -->
+      <text x="26" y="46" font-size="20" font-style="italic">Aldric</text>
+      <line x1="24" y1="54" x2="156" y2="54" stroke={LINE} stroke-width="1" />
+      <text x="24" y="65" font-family="Inter, sans-serif" font-size="6" letter-spacing=".8" fill={LABEL}>CHARACTER NAME</text>
+
+      <!-- Header: class (1), background + species (2) -->
+      <g font-size="10.5" font-style="italic">
+        <text x="184" y="34">Fighter 1</text>
+        <text x="264" y="34" fill="#8f7b5a">at level 3</text>
+        <text x="184" y="62">Soldier</text>
+        <text x="264" y="62">Human</text>
+      </g>
+      <g stroke="#a89068" stroke-width=".7">
+        <line x1="182" y1="38" x2="252" y2="38" /><line x1="262" y1="38" x2="336" y2="38" />
+        <line x1="182" y1="65" x2="252" y2="65" /><line x1="262" y1="65" x2="336" y2="65" />
+      </g>
+      <g font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill={LABEL}>
+        <text x="182" y="45">CLASS &amp; LEVEL</text><text x="262" y="45">SUBCLASS</text>
+        <text x="182" y="71.5">BACKGROUND</text><text x="262" y="71.5">SPECIES</text>
+      </g>
+      <line x1="20" y1="84" x2="340" y2="84" stroke="#b49c73" stroke-width="1.2" />
+
+      <!-- Ability scores (3) and modifiers (4) -->
+      {abilities.map((a, i) => (
+        <g transform={`translate(${24 + i * 52.8} 96)`}>
+          <rect width="48" height="58" rx="6" fill="#efe1c2" stroke={LINE} stroke-width=".9" />
+          <text x="24" y="11" text-anchor="middle" font-family="Inter, sans-serif" font-size="6" letter-spacing=".9" fill="#6a5538">{a.k}</text>
+          <text x="24" y="33" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="15">{a.mod}</text>
+          <ellipse cx="24" cy="47" rx="11" ry="6.5" fill="#f6ecd5" stroke={LINE} stroke-width=".8" />
+          <text x="24" y="50" text-anchor="middle" font-size="7.5" font-style="italic">{a.score}</text>
+        </g>
+      ))}
+
+      <!-- Proficiency bonus, saving throws and skills (5) -->
+      <rect x="24" y="168" width="126" height="26" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+      <circle cx="42" cy="181" r="9" fill="#f6ecd5" stroke={LINE} stroke-width=".8" />
+      <text x="42" y="184.5" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="9">+2</text>
+      <text x="57" y="183" font-family="Inter, sans-serif" font-size="5" letter-spacing=".5" fill={LABEL}>PROFICIENCY BONUS</text>
+
+      <rect x="24" y="200" width="126" height="70" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+      <text x="32" y="211" font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill={LABEL}>SAVING THROWS</text>
+      {saves.map((s, i) => (
+        <g transform={`translate(32 ${221 + i * 8.4})`} font-size="6.2">
+          <circle cx="2.5" cy="-2" r="2.3" fill={s.p ? '#9e2f3c' : 'none'} stroke={LINE} stroke-width=".6" />
+          <text x="9" font-style="italic">{s.v}</text>
+          <text x="24" fill="#4e3d2a">{s.n}</text>
+        </g>
+      ))}
+
+      <rect x="24" y="276" width="126" height="110" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+      <text x="32" y="287" font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill={LABEL}>SKILLS</text>
+      {skills.map((s, i) => (
+        <g transform={`translate(32 ${299 + i * 10.6})`} font-size="6.6">
+          <circle cx="2.5" cy="-2.2" r="2.4" fill={s.p ? '#9e2f3c' : 'none'} stroke={LINE} stroke-width=".6" />
+          <text x="9" font-style="italic">{s.v}</text>
+          <text x="25" fill="#4e3d2a">{s.n}</text>
+        </g>
+      ))}
+
+      <!-- AC, Initiative, Speed (7) -->
+      {combat.map((c, i) => (
+        <g transform={`translate(${160 + i * 61} 168)`}>
+          <rect width="56" height="40" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+          <text x="28" y="22" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="14">{c.value}</text>
+          <text x="28" y="33" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.6" letter-spacing=".5" fill={LABEL}>{c.label}</text>
+        </g>
+      ))}
+
+      <!-- Hit points (6) -->
+      <rect x="160" y="216" width="178" height="40" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+      <text x="200" y="240" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="16" fill="#9e2f3c">14</text>
+      <text x="200" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.6" letter-spacing=".5" fill={LABEL}>HIT POINT MAXIMUM</text>
+      <line x1="244" y1="222" x2="244" y2="250" stroke="#cdb88f" stroke-width=".7" />
+      <text x="291" y="240" text-anchor="middle" font-size="11" font-style="italic">1d10</text>
+      <text x="291" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.6" letter-spacing=".5" fill={LABEL}>HIT DICE</text>
+
+      <!-- Attacks (8) -->
+      <rect x="160" y="264" width="178" height="64" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+      <g font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill={LABEL}>
+        <text x="170" y="276">WEAPON</text>
+        <text x="262" y="276" text-anchor="middle">ATK</text>
+        <text x="306" y="276" text-anchor="middle">DAMAGE</text>
+      </g>
+      {weapons.map((w, i) => (
+        <g transform={`translate(0 ${290 + i * 13})`} font-size="8" font-style="italic">
+          <text x="170">{w.name}</text>
+          <text x="262" text-anchor="middle">{w.atk}</text>
+          <text x="306" text-anchor="middle">{w.dmg}</text>
+          <line x1="168" y1="3.5" x2="330" y2="3.5" stroke="#cdb88f" stroke-width=".5" />
+        </g>
+      ))}
+
+      <!-- Spellcasting (9): empty for a Fighter -->
+      <rect x="160" y="336" width="178" height="50" rx="5" fill="none" stroke={LINE} stroke-width=".9" stroke-dasharray="3 2" />
+      <text x="170" y="348" font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill={LABEL}>SPELLCASTING</text>
+      <g stroke="#cdb88f" stroke-width=".6">
+        <line x1="170" y1="368" x2="218" y2="368" /><line x1="226" y1="368" x2="274" y2="368" /><line x1="282" y1="368" x2="330" y2="368" />
+      </g>
+      <g font-family="Inter, sans-serif" font-size="4.4" letter-spacing=".4" fill={LABEL} text-anchor="middle">
+        <text x="194" y="377">ABILITY</text><text x="250" y="377">SAVE DC</text><text x="306" y="377">SPELL ATTACK</text>
+      </g>
+      <g font-size="8" font-style="italic" fill="#a8946e" text-anchor="middle">
+        <text x="194" y="364">—</text><text x="250" y="364">—</text><text x="306" y="364">—</text>
+      </g>
+
+      <!-- Equipment and personality (10) -->
+      <rect x="24" y="396" width="314" height="48" rx="5" fill="none" stroke={LINE} stroke-width=".9" />
+      <line x1="181" y1="402" x2="181" y2="438" stroke="#cdb88f" stroke-width=".7" />
+      <text x="34" y="407" font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill={LABEL}>EQUIPMENT</text>
+      <text x="34" y="419" font-size="7" font-style="italic">Chain mail, greatsword, flail</text>
+      <text x="34" y="430" font-size="7" font-style="italic">8 javelins, dungeoneer's pack</text>
+      <text x="34" y="440" font-size="7" font-style="italic" fill="#5a3c0c">54 GP</text>
+      <text x="190" y="407" font-family="Inter, sans-serif" font-size="5" letter-spacing=".6" fill={LABEL}>PERSONALITY &amp; BACKSTORY</text>
+      <text x="190" y="419" font-size="7" font-style="italic">Former shield-wall sergeant,</text>
+      <text x="190" y="430" font-size="7" font-style="italic">looking for his lost company.</text>
+    </g>
+
+    <!-- Numbered fill-order badges -->
+    {badges.map((b) => (
+      <g class="hm-badge" style={`--i:${b.n}`}>
+        <circle cx={b.x} cy={b.y} r="9.5" fill="#b23a48" stroke="#f3e7cc" stroke-width="2" />
+        <text x={b.x} y={b.y + 3.4} text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size={b.n === 10 ? 8.2 : 9.5} fill="#fff">{b.n}</text>
+      </g>
+    ))}
+  </svg>
+</div>
