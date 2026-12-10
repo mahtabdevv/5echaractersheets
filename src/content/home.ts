@@ -48,7 +48,7 @@ export const HOME: HomeContent = {
   sheetsSection: {
     h2: 'Download a printable 5e character sheet PDF',
     intro:
-      'Every sheet below is a free PDF. Download it, print as many copies as your table needs, and keep a blank one for your next character.',
+      'Free sheets download as a PDF: print as many copies as your table needs. Cards marked Premium are our themed sets, sold as instant downloads on Etsy.',
   },
   chooser: {
     h2: 'Which 5e character sheet should I use?',

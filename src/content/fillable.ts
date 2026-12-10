@@ -70,7 +70,7 @@ export const FILLABLE: FillableContent = {
   sheetsSection: {
     h2: 'Download a free form-fillable 5e character sheet',
     intro:
-      'Each sheet below is an editable PDF with typing fields in the boxes. Download it once and keep updating the same file as your character levels up.',
+      'Each sheet below is an editable PDF with typing fields in the boxes. Download it once and keep updating the same file as your character levels up. Premium sets are sold on Etsy.',
     empty: 'Fillable sheets are coming soon.',
   },
   howTo: {

@@ -73,7 +73,7 @@ export const SHEET2024: Sheet2024Content = {
   sheetsSection: {
     h2: 'Download a free 5e 2024 character sheet',
     intro:
-      'This 2024 5e character sheet is a printable and editable PDF. Print it and fill it in by hand, or type into the form fields and save it.',
+      'These 2024 5e character sheets are printable and editable PDFs. Print and fill in by hand, or type into the form fields and save. Premium sets are sold on Etsy.',
     empty: 'The 2024 character sheet is coming soon.',
   },
   changes: {
