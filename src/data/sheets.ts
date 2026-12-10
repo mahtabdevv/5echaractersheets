@@ -1,3 +1,5 @@
+import { CELESTIAL, CELESTIAL_CLASSES } from './products';
+
 // Aapki character sheet PDFs yahan register hongi.
 // 1) PDF ko /public/sheets/ folder mein daalein (e.g. public/sheets/classic-5e.pdf)
 // 2) Preview image (optional) bhi wahin daalein (e.g. public/sheets/classic-5e.jpg)
@@ -12,21 +14,53 @@ export interface Sheet {
   title: string;
   edition: '2024' | '5e (2014)' | 'Any';
   fillable: boolean;
-  pages: number;
+  pages: number | string; // e.g. 3 or '9-12'
   description: string;
   categories: SheetCategory[];
   classSlug?: string; // e.g. 'wizard' for class sheets
   file: string; // e.g. '/sheets/classic-5e.pdf'
   preview?: string; // e.g. '/sheets/classic-5e.jpg'
   etsyUrl?: string; // premium version on Etsy (listing URL); shows 'Get it on Etsy' button
+  premium?: boolean; // paid product (Etsy only), shown with a Premium badge
 }
 
-export const SHEETS: Sheet[] = [
-  { slug: 'classic-5e', title: 'Classic 5e Character Sheet', edition: '5e (2014)', fillable: false, pages: 3, description: 'Placeholder. Replace with your printable 5e PDF.', categories: ['printable'], file: '' },
-  { slug: 'fillable-5e', title: 'Form-Fillable 5e Character Sheet', edition: '5e (2014)', fillable: true, pages: 3, description: 'Placeholder. Replace with your fillable PDF.', categories: ['printable', 'fillable'], file: '' },
-  { slug: 'sheet-2024', title: '2024 Character Sheet', edition: '2024', fillable: true, pages: 3, description: 'Placeholder. Replace with your 2024 rules PDF.', categories: ['printable', 'fillable', '2024'], file: '' },
-  { slug: 'blank-5e', title: 'Blank Minimal 5e Sheet', edition: 'Any', fillable: false, pages: 1, description: 'Placeholder. Replace with a simple one-page sheet.', categories: ['printable'], file: '' },
-  { slug: 'spell-sheet', title: '5e Spell Sheet', edition: 'Any', fillable: true, pages: 1, description: 'Placeholder. Replace with your spellcasting page.', categories: ['printable', 'spell'], file: '' },
+// Free sheets: replace `file: ''` with the PDF path once the free PDFs are ready.
+const FREE: Sheet[] = [
+  { slug: 'classic-5e', title: 'Free 5e Character Sheet', edition: 'Any', fillable: false, pages: 3, description: 'A clean, printable 5e character sheet. Free PDF coming soon.', categories: ['printable'], file: '' },
+  { slug: 'fillable-5e', title: 'Free Fillable 5e Character Sheet', edition: '2024', fillable: true, pages: 3, description: 'Type into the PDF and save your character. Free PDF coming soon.', categories: ['printable', 'fillable', '2024'], file: '' },
 ];
+
+// Premium sheets sold on the QuillnBramble Etsy shop (see src/data/products.ts).
+const PREMIUM: Sheet[] = [
+  {
+    slug: CELESTIAL.slug,
+    title: CELESTIAL.shortName,
+    edition: '2024',
+    fillable: true,
+    pages: '9-12',
+    description: CELESTIAL.summary,
+    categories: ['printable', 'fillable', '2024', 'spell'],
+    file: '',
+    preview: CELESTIAL.images[0].thumb,
+    etsyUrl: CELESTIAL.etsyUrl,
+    premium: true,
+  },
+  ...CELESTIAL_CLASSES.map((c): Sheet => ({
+    slug: `celestial-${c.classSlug}`,
+    title: `Celestial ${c.name} Sheet`,
+    edition: '2024',
+    fillable: true,
+    pages: '9-12',
+    description: c.blurb,
+    categories: ['class'],
+    classSlug: c.classSlug,
+    file: '',
+    preview: CELESTIAL.images[1].thumb,
+    etsyUrl: c.etsyUrl,
+    premium: true,
+  })),
+];
+
+export const SHEETS: Sheet[] = [...FREE, ...PREMIUM];
 
 export const sheetsIn = (cat: SheetCategory) => SHEETS.filter((s) => s.categories.includes(cat));

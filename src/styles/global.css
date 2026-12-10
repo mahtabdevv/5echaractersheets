@@ -782,3 +782,7 @@ main:has(.home-hero) + .site-footer { margin-top: 0; }
   .ht-ex-table th, .ht-ex-table td { padding: .45rem .25rem; }
   .ht-nav a { padding: .3rem .4rem; }
 }
+
+/* Premium sheet cards */
+.tag.premium { background: rgba(241,100,30,.18); border-color: rgba(241,100,30,.55); color: #ffb48a; }
+.sheet-card.is-premium { border-color: rgba(241,100,30,.45); }

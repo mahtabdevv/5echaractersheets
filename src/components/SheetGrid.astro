@@ -7,19 +7,20 @@ const { sheets, empty = 'New sheets are coming soon.' } = Astro.props;
 {sheets.length === 0 ? <p class="muted">{empty}</p> : (
   <div class="grid">
     {sheets.map((s) => (
-      <div class="card sheet-card" id={s.slug}>
-        <div class="thumb">{s.preview ? <img src={s.preview} alt={`${s.title} preview`} loading="lazy" /> : <span>Preview coming soon</span>}</div>
+      <div class={s.premium ? 'card sheet-card is-premium' : 'card sheet-card'} id={s.slug}>
+        <div class="thumb">{s.preview ? <img src={s.preview} alt={`${s.title} preview`} loading="lazy" width="600" height="600" /> : <span>Preview coming soon</span>}</div>
         <h3>{s.title}</h3>
         <p>{s.description}</p>
         <div class="tags">
+          {s.premium && <span class="tag premium">Premium</span>}
           <span class="tag red">{s.edition}</span>
           <span class="tag">{s.fillable ? 'Form-fillable' : 'Print & write'}</span>
-          <span class="tag">{s.pages} page{s.pages > 1 ? 's' : ''}</span>
+          <span class="tag">{s.pages} page{s.pages === 1 ? '' : 's'}</span>
         </div>
         <div class="btn-row" style="margin-top:1rem">
           {s.file && <a class="btn" href={s.file} download>Download PDF</a>}
           {s.file && <a class="btn ghost" href={s.file} target="_blank" rel="noopener">Open & print</a>}
-          {s.etsyUrl && <a class="btn etsy" href={etsyLink(`sheet-${s.slug}`, s.etsyUrl)} target="_blank" rel="noopener">Get premium on Etsy</a>}
+          {s.etsyUrl && <a class="btn etsy" href={etsyLink(`sheet-${s.slug}`, s.etsyUrl)} target="_blank" rel="noopener">{s.file ? 'Get premium on Etsy' : 'View on Etsy'}</a>}
           {!s.file && !s.etsyUrl && <span class="muted" style="font-size:.9rem">Coming soon</span>}
         </div>
       </div>
