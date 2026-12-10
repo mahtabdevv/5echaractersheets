@@ -20,6 +20,9 @@ export const etsyLink = (campaign: string, url: string = ETSY.url) =>
 export interface NavLink { label: string; href: string; desc?: string }
 export interface NavItem extends NavLink { children?: NavLink[] }
 
+// Google Tag Manager container
+export const GTM_ID = 'GTM-5ZNSWLPJ';
+
 export const NAV: NavItem[] = [
   {
     label: 'Character Sheets',
