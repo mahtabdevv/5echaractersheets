@@ -55,7 +55,7 @@ const PREMIUM: Sheet[] = [
     categories: ['class'],
     classSlug: c.classSlug,
     file: '',
-    preview: CELESTIAL.images[1].thumb,
+    preview: `/premium/celestial/celestial-${c.classSlug}-emblem.webp`,
     etsyUrl: c.etsyUrl,
     premium: true,
   })),
