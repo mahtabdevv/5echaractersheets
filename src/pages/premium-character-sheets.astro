@@ -1,0 +1,255 @@
+---
+// LAYOUT for /premium-character-sheets/. All copy comes from SHOP in src/content/shop.ts;
+// product facts, images and Etsy URLs come from src/data/products.ts.
+// Section order: hero → collections → shop by class → compare → how buying works → FAQ.
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import DieSteps from '../components/home/DieSteps.astro';
+import { SITE, ETSY, etsyLink } from '../site.config';
+import { SHOP } from '../content/shop';
+import { PRODUCTS, CELESTIAL, CELESTIAL_CLASSES } from '../data/products';
+import { breadcrumbSchema, faqSchema, abs } from '../data/schema';
+
+const path = '/premium-character-sheets/';
+const { hero, collections, classes, compare, steps, faq } = SHOP;
+const heroImg = CELESTIAL.images[0];
+const GALLERY_SIZE = 5; // main image + 4 thumbnails
+
+const showcase = collections.items
+  .map((c) => ({ copy: c, product: PRODUCTS.find((p) => p.slug === c.slug) }))
+  .filter((x) => x.product !== undefined)
+  .map((x) => ({ copy: x.copy, product: x.product!, gallery: x.product!.images.slice(0, GALLERY_SIZE) }));
+
+const emblem = (classSlug: string) => `/premium/celestial/celestial-${classSlug}-emblem.webp`;
+
+const updatedDate = new Date(`${SHOP.updated}T00:00:00Z`);
+const updatedLabel = updatedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: SHOP.seo.title,
+  description: SHOP.seo.description,
+  url: abs(path),
+  dateModified: SHOP.updated,
+  primaryImageOfPage: abs(heroImg.src),
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+};
+
+// Plain list items (no Product type): Google treats Product without offers/reviews as invalid,
+// and Etsy prices change, so we don't publish offers here.
+const productItems = [
+  ...PRODUCTS.map((p) => ({ name: p.name, url: p.etsyUrl, image: abs(p.images[0].src) })),
+  ...CELESTIAL_CLASSES.map((c) => ({
+    name: `${c.name} Character Sheet, Celestial Ink & Starlight Edition`,
+    url: c.etsyUrl,
+    image: abs(emblem(c.classSlug)),
+  })),
+];
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: hero.h1,
+  numberOfItems: productItems.length,
+  itemListElement: productItems.map((item, i) => ({ '@type': 'ListItem', position: i + 1, ...item })),
+};
+
+const schema = [
+  breadcrumbSchema([{ name: SHOP.breadcrumb, path }]),
+  webPageSchema,
+  itemListSchema,
+  faqSchema(faq.items),
+];
+---
+<Base title={SHOP.seo.title} description={SHOP.seo.description} schema={schema}>
+  {/* 1. Hero: answer first, Etsy shop CTA */}
+  <section class="home-hero fill-hero shop-hero" aria-labelledby="hero-h">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">›</span><span class="crumb-current" aria-current="page">{SHOP.breadcrumb}</span>
+      </nav>
+    </div>
+    <div class="container home-hero-inner">
+      <div class="home-hero-copy">
+        {hero.eyebrow && <p class="kicker">{hero.eyebrow}</p>}
+        <h1 id="hero-h">{hero.h1}</h1>
+        <p class="hero-answer">{hero.answer}</p>
+        <div class="btn-row">
+          <a class="btn etsy btn-lg" href={etsyLink('shop-hero')} target="_blank" rel="noopener">
+            {hero.primaryCta} <span aria-hidden="true">↗</span><span class="sr-only"> (opens {ETSY.shop} on Etsy in a new tab)</span>
+          </a>
+          <a class="btn ghost btn-lg" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+        </div>
+        {hero.trustPoints.length > 0 && (
+          <ul class="trust-list">
+            {hero.trustPoints.map((t) => <li>{t}</li>)}
+          </ul>
+        )}
+        <p class="updated">Updated <time datetime={SHOP.updated}>{updatedLabel}</time></p>
+      </div>
+      <div class="home-hero-art">
+        <img class="shop-hero-img" src={heroImg.src} alt={heroImg.alt} width="1200" height="1200" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  {/* 2. Collections: one showcase per product */}
+  <section class="home-section" id="collections" aria-labelledby="collections-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="collections-h">{collections.h2}</h2>
+        {collections.answer && <p class="answer">{collections.answer}</p>}
+      </div>
+      <div class="shop-products">
+        {showcase.map(({ copy, product, gallery }) => (
+          <article class="shop-product" id={product.slug} aria-labelledby={`${product.slug}-h`}>
+            <div class="shop-gallery" data-gallery>
+              <div class="shop-gallery-main">
+                <img data-gallery-main src={gallery[0].src} alt={gallery[0].alt} width="1200" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <ul class="shop-thumbs" aria-label={`${product.shortName} images`}>
+                {gallery.map((g, i) => (
+                  <li>
+                    <button
+                      type="button"
+                      class="shop-thumb"
+                      data-src={g.src}
+                      data-alt={g.alt}
+                      aria-pressed={i === 0 ? 'true' : 'false'}
+                      aria-label={`Show image ${i + 1} of ${gallery.length}`}
+                    >
+                      <img src={g.thumb} alt="" width="600" height="600" loading="lazy" decoding="async" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="shop-product-copy">
+              <p class="kicker">{copy.kicker}</p>
+              <h3 id={`${product.slug}-h`}>{product.name}</h3>
+              <p class="shop-summary">{product.summary}</p>
+              <h4 class="shop-label">{collections.featuresLabel}</h4>
+              <ul class="rune-list shop-features">
+                {product.features.map((f) => <li>{f}</li>)}
+              </ul>
+              <div class="facts shop-facts">
+                <h4 class="shop-label">{collections.factsLabel}</h4>
+                <dl>
+                  {product.facts.map((f) => (
+                    <Fragment><dt>{f.label}</dt><dd>{f.value}</dd></Fragment>
+                  ))}
+                  <dt>Sold as</dt><dd>{copy.soldAs}</dd>
+                </dl>
+              </div>
+              <a class="btn etsy btn-lg" href={etsyLink(`shop-${product.slug}`, product.etsyUrl)} target="_blank" rel="noopener">
+                {collections.cta} <span aria-hidden="true">↗</span><span class="sr-only"> ({product.shortName}, opens Etsy in a new tab)</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 3. Shop by class: 12 single-class Celestial listings */}
+  <section class="home-section" id="by-class" aria-labelledby="by-class-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="by-class-h">{classes.h2}</h2>
+        {classes.answer && <p class="answer">{classes.answer}</p>}
+      </div>
+      <ul class="shop-classes">
+        {CELESTIAL_CLASSES.map((c) => (
+          <li class="shop-class" id={`class-${c.classSlug}`}>
+            <img src={emblem(c.classSlug)} alt={`${c.name} constellation emblem, ${c.constellation}, from the Celestial character sheets`} width="480" height="480" loading="lazy" decoding="async" />
+            <h3>{c.name}</h3>
+            <p class="shop-constellation">{c.constellation}</p>
+            <p class="shop-blurb">{c.blurb}</p>
+            <div class="shop-class-actions">
+              <a class="btn etsy" href={etsyLink(`shop-class-${c.classSlug}`, c.etsyUrl)} target="_blank" rel="noopener">
+                {classes.cta} <span aria-hidden="true">↗</span><span class="sr-only"> ({c.name} sheet, opens Etsy in a new tab)</span>
+              </a>
+              <a class="shop-class-guide" href={`/class-character-sheets/#${c.classSlug}`}>
+                {classes.guideLabel}<span class="sr-only">: {c.name} character sheet</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* 4. Which set is right for you? */}
+  <section class="home-section" id="compare" aria-labelledby="compare-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="compare-h">{compare.h2}</h2>
+        {compare.answer && <p class="answer">{compare.answer}</p>}
+      </div>
+      <div class="table-wrap compare shop-compare">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{compare.columns.label}</th>
+              <th scope="col">{compare.columns.a}</th>
+              <th scope="col">{compare.columns.b}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compare.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                <td data-label={compare.columns.a}>{r.a}</td>
+                <td data-label={compare.columns.b}>{r.b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {/* 5. How buying works */}
+  <section class="home-section" id="how-it-works" aria-labelledby="how-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="how-h">{steps.h2}</h2>
+        {steps.answer && <p class="answer">{steps.answer}</p>}
+      </div>
+      <DieSteps steps={steps.items} />
+      <div class="btn-row shop-steps-cta">
+        <a class="btn etsy btn-lg" href={etsyLink('shop-steps')} target="_blank" rel="noopener">
+          {hero.primaryCta} <span aria-hidden="true">↗</span><span class="sr-only"> (opens {ETSY.shop} on Etsy in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* 6. FAQ */}
+  <div class="home-section home-faq">
+    <div class="container">
+      <div class="prose">
+        <Faq items={faq.items} title={faq.h2} />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Product galleries: thumbnail buttons swap the main image. Without JS the first image still shows.
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const main = gallery.querySelector<HTMLImageElement>('[data-gallery-main]');
+    const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>('.shop-thumb'));
+    if (!main) return;
+    thumbs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.src;
+        if (!src) return;
+        main.src = src;
+        main.alt = btn.dataset.alt ?? '';
+        thumbs.forEach((t) => t.setAttribute('aria-pressed', String(t === btn)));
+      });
+    });
+  });
+</script>

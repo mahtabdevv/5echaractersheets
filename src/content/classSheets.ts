@@ -13,7 +13,8 @@
 // Fact rules: the 12 core classes follow the 2024 Player's Handbook / SRD 5.2 and stay conservative.
 // The Artificer is NOT in SRD 5.2: it comes from Tasha's Cauldron of Everything (d8, Intelligence,
 // Con/Int saves, half caster, thieves' and tinker's tools); later features are described only generically.
-// Hit die and saves match src/data/classes.ts. No download counts, file sizes, paper sizes or prices.
+// Hit die and saves match src/data/classes.ts. Product facts only from src/data/products.ts; no prices.
+// All sheets are premium Etsy downloads; this guide stays free.
 // No external links (Etsy only, via PremiumBand).
 
 export interface ClassSheetEntry {
@@ -74,21 +75,21 @@ export interface ClassSheetsContent {
 }
 
 export const CLASS_SHEETS: ClassSheetsContent = {
-  updated: '2026-12-02',
+  updated: '2026-12-22',
   seo: {
     title: '5e Class Character Sheets: Artificer, Wizard, Rogue & More',
     description:
-      'Free 5e class character sheet guide for all 12 classes plus the Artificer: what each class tracks, from Wizard spell slots to Rogue Sneak Attack dice.',
+      'Class-optimized 5e character sheet PDFs for all 12 classes, plus what each class tracks, from Wizard spell slots to Rogue Sneak Attack. 2024 rules.',
   },
   breadcrumb: 'Class Character Sheets',
   hero: {
     eyebrow: 'Character sheets by class',
     h1: '5e Class Character Sheets',
     answer:
-      "A class character sheet is a 5e sheet that keeps your class's own boxes in reach: spell slots for a Wizard, Sneak Attack dice for a Rogue, Action Surge for a Fighter. 5e Character Sheets shows what all 13 classes need to track, and its free printable sheet works for every class.",
+      "A class character sheet is a 5e sheet that keeps your class's own boxes in reach: spell slots for a Wizard, Sneak Attack dice for a Rogue, Action Surge for a Fighter. 5e Character Sheets sells fillable, printable sheets for all 12 classes on Etsy, and this free guide shows what every class tracks.",
     primaryCta: { label: 'Pick your class', href: '#classes' },
-    secondaryCta: { label: 'Get the free printable sheet', href: '/' },
-    trustPoints: ['No email or account needed', '12 classes plus the Artificer', 'Class rules checked against SRD 5.2', 'Printable and fillable sheets'],
+    secondaryCta: { label: 'Shop the sheets', href: '/premium-character-sheets/' },
+    trustPoints: ['A sheet for each of the 12 classes', 'Fillable and printable PDFs', 'Class rules checked against SRD 5.2', 'Artificer notes included'],
   },
   picker: {
     h2: 'Which class are you playing?',
@@ -109,8 +110,8 @@ export const CLASS_SHEETS: ClassSheetsContent = {
     sheetsLabel: 'Sheets for this class',
     empty: {
       lead: 'No dedicated sheet yet:',
-      label: 'use the free printable sheet',
-      href: '/',
+      label: 'any 5e sheet with a spell page works',
+      href: '#spell-sheet',
       tail: '',
     },
     guideLabel: 'class guide',
@@ -128,7 +129,7 @@ export const CLASS_SHEETS: ClassSheetsContent = {
       track: 'Rage uses and Rage Damage bonus',
       h2: 'Barbarian 5e character sheet',
       answer:
-        "A Barbarian sheet skips the spell page and puts Rage first: uses left, damage bonus and an armor-free AC.",
+        "A Barbarian sheet skips the spell page and puts Rage first: uses left, damage bonus and an Unarmored Defense AC.",
       boxes: [
         { label: 'Rage uses', detail: '2 at level 1. Regain one on a short rest and all on a long rest.' },
         { label: 'Rage Damage', detail: '+2 to Strength-based damage while raging, rising at levels 9 and 16.' },
@@ -377,23 +378,23 @@ export const CLASS_SHEETS: ClassSheetsContent = {
       { from: 'Barbarian, Fighter, Monk, Rogue', to: 'No spell page, unless a subclass such as the Eldritch Knight or Arcane Trickster casts spells' },
     ],
     link: {
-      lead: 'Page 3 of our free sheet is a spell page.',
-      label: 'Get the printable 5e character sheet',
-      href: '/',
+      lead: 'Every caster sheet in our Celestial set has spellcasting and spellbook pages.',
+      label: 'Browse the 5e character sheet PDFs',
+      href: '/#sheets',
     },
   },
   premium: {
-    eyebrow: 'Premium collection',
-    h2: 'Want a sheet that fits your character?',
+    eyebrow: 'QuillnBramble on Etsy',
+    h2: 'Want a sheet built for your class?',
     body:
-      'The free sheets cover every class. If you want a design that matches your character, or a gift for a new player, our shop QuillnBramble on Etsy sells premium themed character sheets as instant digital downloads.',
+      'Each Celestial class sheet pre-marks your saving throws and hit die and adds a tracker for your class resource, plus combat, features and level 1-20 pages. Buy one class, or all 12 in one set.',
     bullets: [
+      'Fillable on computer, tablet or phone, or print and write by hand',
+      'A5, Half Letter and US Letter',
+      'Midnight edition for screens, low-ink Print edition for paper',
       'Instant digital download through Etsy',
-      'Themed designs, made to look great on the table',
-      'Built on the same rules-checked layout as our free sheets',
-      'Every purchase helps keep the free sheets free',
     ],
-    cta: 'Browse premium sheets on Etsy',
+    cta: 'Visit the QuillnBramble shop on Etsy',
     campaign: 'class-cta',
   },
   related: {
@@ -402,7 +403,7 @@ export const CLASS_SHEETS: ClassSheetsContent = {
     links: [
       {
         title: 'Printable 5e character sheet',
-        desc: 'The free three-page sheet with a spell page. Works for every class.',
+        desc: 'Class-optimized sheet PDFs to print at home, in A5, Half Letter and US Letter.',
         href: '/',
       },
       {
@@ -449,7 +450,7 @@ export const CLASS_SHEETS: ClassSheetsContent = {
       },
       {
         q: 'Is there a fillable Monk character sheet PDF?',
-        a: 'Yes. The fillable 5e character sheet from 5e Character Sheets works for a Monk. Type your Focus Points and Martial Arts die into the features box and your Unarmored Defense AC into Armor Class.',
+        a: 'Yes. 5e Character Sheets sells a fillable Celestial Monk sheet on Etsy with a Focus Points tracker. On any other fillable sheet, type your Focus Points and Martial Arts die into the features box and your Unarmored Defense AC into Armor Class.',
       },
       {
         q: 'Which class has the simplest character sheet?',

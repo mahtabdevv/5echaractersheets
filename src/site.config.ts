@@ -1,7 +1,7 @@
 // Change brand name, domain and colors here — everything else reads from this file.
 export const SITE = {
   name: '5e Character Sheets',
-  tagline: 'Free D&D 5e character sheets, guides & tools',
+  tagline: 'Premium D&D 5e character sheets, plus free guides & tools',
   url: 'https://5echaractersheets.com',
   email: 'hello@5echaractersheets.com',
   twitter: '',
@@ -10,7 +10,7 @@ export const SITE = {
 // Etsy shop: premium sheets. UTM tags show Etsy-referred traffic from this site in Etsy Stats.
 export const ETSY = {
   shop: 'QuillnBramble',
-  url: 'https://quillnbramble.etsy.com',
+  url: 'https://www.etsy.com/shop/QuillnBramble',
   utm: 'utm_source=5echaractersheets&utm_medium=referral',
 };
 export const etsyLink = (campaign: string, url: string = ETSY.url) =>
@@ -38,4 +38,5 @@ export const NAV: NavItem[] = [
   { label: 'Classes', href: '/dnd-classes/' },
   { label: 'Species', href: '/dnd-species/' },
   { label: 'Dice Roller', href: '/dice-roller/' },
+  { label: 'Shop', href: '/premium-character-sheets/' },
 ];

@@ -9,8 +9,8 @@
 // sheet dnd 5e", "dnd 5e character sheet guide", "how to fill out dnd character sheet". Used once or twice each, naturally.
 //
 // Fact rules: rules follow the 2024 Player's Handbook / SRD 5.2 and stay conservative. Hit dice match
-// src/data/classes.ts. No download counts, file sizes, paper sizes or prices. No external links
-// (Etsy only, via PremiumBand).
+// src/data/classes.ts. Product facts only from src/data/products.ts; no prices. No external links
+// (Etsy only, via PremiumBand). All sheets are premium Etsy downloads; this guide stays free.
 //
 // Worked example (level 1 Human Fighter, Soldier background, standard array), every number derived:
 //   Standard array: STR 15, CON 14, DEX 13, WIS 12, CHA 10, INT 8. Soldier (Str/Dex/Con): +2 STR, +1 CON.
@@ -105,7 +105,7 @@ export interface HowToContent {
 }
 
 export const HOWTO: HowToContent = {
-  updated: '2026-12-02',
+  updated: '2026-12-22',
   totalTime: 'PT30M',
   timeLabel: 'About 30 minutes',
   seo: {
@@ -120,14 +120,14 @@ export const HOWTO: HowToContent = {
     answer:
       'To fill out a 5e character sheet, choose your class, then your background and species, and set your six ability scores. Next work out modifiers, proficiency bonus (+2 at level 1), saves and skills, hit points, Armor Class, attacks and spells. 5e Character Sheets walks through all ten steps with a filled-out example.',
     primaryCta: { label: 'Start step 1', href: '#step-1' },
-    secondaryCta: { label: 'Download a blank sheet', href: '/' },
+    secondaryCta: { label: 'Browse the sheets', href: '/#sheets' },
     trustPoints: ['2024 rules, checked against SRD 5.2', 'Every number shown with its formula', 'Works with any 5e sheet'],
   },
   need: {
     h2: 'What do you need to fill out a character sheet?',
     answer: 'Four things: a blank sheet, a pencil, dice and the rules for your class, species and background.',
     items: [
-      { title: 'A blank 5e sheet', text: 'Printed, or the fillable PDF if you want to type.', link: { label: 'Get a free sheet', href: '/' } },
+      { title: 'A blank 5e sheet', text: 'Printed, or the fillable PDF if you want to type.', link: { label: 'Browse our sheets', href: '/#sheets' } },
       { title: 'A pencil and eraser', text: 'Hit points, gold and spell slots change every session.' },
       { title: 'Dice', text: 'A d20 plus a d4, d6, d8, d10 and d12, or a roller in your browser.', link: { label: 'Open the dice roller', href: '/dice-roller/' } },
       { title: 'Your rules', text: 'The 2024 Player\'s Handbook or the free SRD 5.2, open to your class, species and background.', link: { label: 'Browse the classes', href: '/dnd-classes/' } },
@@ -401,24 +401,24 @@ export const HOWTO: HowToContent = {
     ],
   },
   premium: {
-    eyebrow: 'Premium collection',
+    eyebrow: 'QuillnBramble on Etsy',
     h2: 'Want a sheet worth keeping for this character?',
     body:
-      'Any free sheet works for the steps above. If you want a design that suits your character, or a gift for a new player, our shop QuillnBramble on Etsy sells premium themed character sheets as instant digital downloads.',
+      'Any 5e sheet works for the steps above. Our Celestial sheets are laid out for each of the 12 classes, with your saving throws and hit die pre-marked and a tracker for your class resource, so there is less to copy by hand.',
     bullets: [
+      'Fillable and printable PDFs, 2024 rules',
+      'A5, Half Letter and US Letter',
+      'Midnight edition for screens, low-ink Print edition for paper',
       'Instant digital download through Etsy',
-      'Themed designs, made to look great on the table',
-      'Built on the same rules-checked layout as our free sheets',
-      'Every purchase helps keep the free sheets free',
     ],
-    cta: 'Browse premium sheets on Etsy',
+    cta: 'Visit the QuillnBramble shop on Etsy',
     campaign: 'howto-cta',
   },
   related: {
-    h2: 'What should you read or download next?',
-    intro: 'Grab the sheet that fits your game, or read up on the choices from steps 1 and 2.',
+    h2: 'What should you read next?',
+    intro: 'Find the sheet that fits your game, or read up on the choices from steps 1 and 2.',
     links: [
-      { title: 'Printable 5e character sheet', desc: 'Free blank PDF to print and fill out by hand.', href: '/' },
+      { title: 'Printable 5e character sheet', desc: 'Class-optimized PDFs to print and fill out by hand.', href: '/' },
       { title: 'Fillable 5e character sheet', desc: 'Type into the PDF on a computer, tablet or phone, then save it.', href: '/fillable-character-sheet/' },
       { title: '2024 character sheet', desc: 'Boxes for species, Origin feat, Weapon Mastery and Heroic Inspiration.', href: '/2024-character-sheet/' },
       { title: 'Class character sheets', desc: 'What each class needs to track, from Rage to spell slots.', href: '/class-character-sheets/' },

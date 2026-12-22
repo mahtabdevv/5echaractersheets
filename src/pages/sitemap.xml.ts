@@ -3,7 +3,7 @@ import { SITE } from '../site.config';
 import { CLASSES } from '../data/classes';
 import { SPECIES } from '../data/species';
 
-const STATIC = ['/', '/dnd-classes/', '/dnd-species/', '/dnd-feats/', '/fillable-character-sheet/', '/2024-character-sheet/', '/class-character-sheets/', '/how-to-fill-out-a-character-sheet/', '/dice-roller/', '/wild-shape-5e/', '/dnd-dice-guide/', '/about/', '/legal/'];
+const STATIC = ['/', '/dnd-classes/', '/dnd-species/', '/dnd-feats/', '/fillable-character-sheet/', '/2024-character-sheet/', '/class-character-sheets/', '/premium-character-sheets/', '/how-to-fill-out-a-character-sheet/', '/dice-roller/', '/wild-shape-5e/', '/dnd-dice-guide/', '/about/', '/legal/'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = (site ?? new URL(SITE.url)).href.replace(/\/$/, '');

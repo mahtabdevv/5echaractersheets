@@ -8,7 +8,8 @@
 // 5e fillable character sheet pdf (60), interactive 5e character sheet, fillable 5e character sheet mobile,
 // official fillable character sheet, printable fillable pdf, fill in character sheet 5e.
 //
-// Fact rules: no download counts, field counts, file sizes or paper sizes. App support is stated conservatively.
+// Fact rules: product facts only from src/data/products.ts; no prices, reviews or sales counts. App support is stated conservatively.
+// All sheets are premium Etsy downloads; guides stay free.
 
 export type AppSupport = 'yes' | 'usually' | 'varies';
 
@@ -51,36 +52,36 @@ export interface FillableContent {
 }
 
 export const FILLABLE: FillableContent = {
-  updated: '2026-12-01',
+  updated: '2026-12-22',
   seo: {
-    title: 'Fillable 5e Character Sheet PDF (Free & Editable)',
+    title: 'Fillable 5e Character Sheet PDF (Editable, 2024)',
     description:
-      'Free fillable 5e character sheet PDF. Type into the form fields on a computer, tablet or phone, save your character and print it. 2014 and 2024 rules.',
+      'Fillable 5e character sheet PDFs for all 12 classes. Type on a computer, tablet or phone, save your character and print it. Instant download on Etsy.',
   },
   breadcrumb: 'Fillable Character Sheet',
   hero: {
-    eyebrow: 'Form-fillable PDF · No sign-up',
+    eyebrow: 'Form-fillable PDF · 2024 rules',
     h1: 'Fillable 5e Character Sheet PDF',
     answer:
-      '5e Character Sheets offers a free fillable 5e character sheet PDF with no sign-up. Download it, open it in Adobe Acrobat Reader or your browser, and type into each field on a computer, tablet or phone. Save the file, update it after every session, and print a copy for the table whenever you like.',
-    primaryCta: { label: 'Download the fillable PDF', href: '#sheets' },
+      '5e Character Sheets makes fillable 5e character sheet PDFs for all 12 classes, sold as instant downloads in our QuillnBramble Etsy shop. Open the file in Adobe Acrobat Reader or your browser and type into each field on a computer, tablet or phone. Save it, update it after every session, and print a copy for the table.',
+    primaryCta: { label: 'Browse the sheets', href: '#sheets' },
     secondaryCta: { label: 'How to fill it in', href: '#how-to-fill' },
-    trustPoints: ['No email or account needed', 'Type on computer, tablet or phone', '2014 and 2024 rules', 'Rules checked against SRD 5.2'],
+    trustPoints: ['Type on computer, tablet or phone', 'Midnight and low-ink Print editions', 'A5, Half Letter and US Letter', '2024 rules, 5e compatible'],
   },
   sheetsSection: {
-    h2: 'Download a free form-fillable 5e character sheet',
+    h2: 'Form-fillable 5e character sheet PDFs',
     intro:
-      'Each sheet below is an editable PDF with typing fields in the boxes. Download it once and keep updating the same file as your character levels up. Premium sets are sold on Etsy.',
-    empty: 'Fillable sheets are coming soon.',
+      'Each set below is an editable PDF with typing fields in the boxes, sold on Etsy as an instant download. Keep updating the same file as your character levels up.',
+    empty: 'New fillable sheets are coming soon.',
   },
   howTo: {
     h2: 'How do I fill in a fillable 5e character sheet?',
     answer:
-      'Download the PDF, open it in a PDF reader that supports form fields, type into each box and save. It takes four steps.',
+      'Save the PDF to your device, open it in a PDF reader that supports form fields, type into each box and save. It takes four steps.',
     steps: [
       {
-        title: 'Download the PDF',
-        desc: 'Save the file to your computer or phone first. Typing into an email or chat preview often does not stick.',
+        title: 'Save the PDF to your device',
+        desc: 'After checkout, download your files from Etsy, unzip them if needed, and save the PDF to your computer or phone. Typing into an email or chat preview often does not stick.',
       },
       {
         title: 'Open it in a PDF reader',
@@ -189,7 +190,7 @@ export const FILLABLE: FillableContent = {
   comparison: {
     h2: 'Fillable or printable 5e character sheet: which should I use?',
     answer:
-      'Use the fillable sheet if you play online or want a tidy record that is easy to edit. Use the printable sheet if you play in person and like pencil notes. You can also do both.',
+      'Type into the fillable PDF if you play online or want a tidy record that is easy to edit. Print it if you play in person and like pencil notes. Our sheets work both ways.',
     rows: [
       { label: 'Best for', fillable: 'Online games and digital note-takers', printable: 'In-person games at a table' },
       { label: 'How you update it', fillable: 'Click a field, type, save', printable: 'Erase and rewrite in pencil' },
@@ -198,22 +199,22 @@ export const FILLABLE: FillableContent = {
     ],
     link: {
       lead: 'Prefer pencil and paper?',
-      label: 'Get the printable 5e character sheet PDF',
+      label: 'See the printable 5e character sheet PDFs',
       href: '/',
     },
   },
   premium: {
-    eyebrow: 'Premium collection',
-    h2: 'Want a themed sheet for your next campaign?',
+    eyebrow: 'QuillnBramble on Etsy',
+    h2: 'Which fillable sheet set should I get?',
     body:
-      'The free fillable sheet has everything you need to play. If you want a design that matches your campaign, or a gift for a new player, our shop QuillnBramble on Etsy sells premium themed character sheets as instant digital downloads.',
+      'Celestial Character Sheets cover all 12 classes in 72 PDFs, or you can buy a single class. The Fantasy Character Journal Bundle adds a 20-page character journal and works with GoodNotes and Notability for stylus writing.',
     bullets: [
+      'Form-fillable on computer, tablet or phone',
+      'Midnight edition for screens, low-ink Print edition for paper',
+      'A5, Half Letter and US Letter',
       'Instant digital download through Etsy',
-      'Themed designs, made to look great on the table',
-      'Built on the same rules-checked layout as our free sheets',
-      'Every purchase helps keep the free sheets free',
     ],
-    cta: 'Browse premium sheets on Etsy',
+    cta: 'Visit the QuillnBramble shop on Etsy',
     campaign: 'fillable-cta',
   },
   related: {
@@ -237,7 +238,7 @@ export const FILLABLE: FillableContent = {
       },
       {
         title: 'Printable 5e character sheet PDF',
-        desc: 'Blank sheets to print and fill in by hand for in-person games.',
+        desc: 'Sheets to print and fill in by hand for in-person games.',
         href: '/',
       },
     ],
@@ -246,12 +247,12 @@ export const FILLABLE: FillableContent = {
     h2: 'Fillable 5e character sheet FAQ',
     items: [
       {
-        q: 'Is there a free fillable 5e character sheet?',
-        a: 'Yes. 5e Character Sheets offers a free form-fillable 5e character sheet PDF with no email or account. Download it, type into the fields and save it on your own device.',
+        q: 'Is the fillable 5e character sheet free?',
+        a: 'No. Our fillable sheets are premium PDFs sold as instant downloads in the QuillnBramble shop on Etsy. The guides on this site are free, and so is Adobe Acrobat Reader, the app we recommend for filling in the PDF.',
       },
       {
         q: 'Can I fill out a 5e character sheet on my phone or iPad?',
-        a: 'Yes. Save the PDF to your device and open it in the free Adobe Acrobat Reader app for iPhone, iPad or Android. Built-in viewers may not save your entries reliably.',
+        a: 'Yes. Save the PDF to your device and open it in the free Adobe Acrobat Reader app for iPhone, iPad or Android. Built-in viewers may not save your entries reliably. The Fantasy bundle also works with GoodNotes and Notability for stylus writing.',
       },
       {
         q: "Why won't my fillable character sheet save?",
@@ -259,15 +260,15 @@ export const FILLABLE: FillableContent = {
       },
       {
         q: 'Is there an official fillable 5e character sheet?',
-        a: "Wizards of the Coast publishes the official character sheet for the Player's Handbook. 5e Character Sheets is an independent, free alternative built for the same rules, made to type into on a computer, tablet or phone.",
+        a: "Wizards of the Coast publishes the official character sheet for the Player's Handbook. 5e Character Sheets is an independent alternative built for the 2024 rules, with a layout for each class, made to type into on a computer, tablet or phone.",
       },
       {
         q: 'Is the fillable sheet for the 2014 or 2024 rules?',
-        a: 'Both are available. Use the fillable 5e sheet for the 2014 rules and the fillable 2024 character sheet if your group plays with the 2024 Player\'s Handbook.',
+        a: 'Our fillable sheets are built for the 2024 rules and are 5e compatible. If your group plays the 2014 rules, the core boxes work the same; leave 2024-only boxes, like Weapon Mastery, blank.',
       },
       {
         q: 'Can I print a fillable character sheet?',
-        a: 'Yes. Print it filled in for a table game, or print it blank and write on it in pencil. The same PDF works both ways.',
+        a: 'Yes. Print it filled in for a table game, or print it blank and write on it in pencil. The low-ink Print edition is made for paper.',
       },
     ],
   },

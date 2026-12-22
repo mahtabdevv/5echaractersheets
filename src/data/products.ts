@@ -76,4 +76,45 @@ export const CELESTIAL_CLASSES: ClassListing[] = [
   { classSlug: 'wizard', name: 'Wizard', constellation: "The Sage's Hat", blurb: "Spellbook pages, class saves and hit die pre-marked, plus combat, features and level 1-20 pages.", etsyUrl: 'https://www.etsy.com/listing/4631637019/wizard-5e-character-sheet-2024-fillable' },
 ];
 
-export const PRODUCTS: Product[] = [CELESTIAL];
+const fimg = (file: string, alt: string): ProductImage => ({
+  src: `/premium/fantasy/${file}.webp`,
+  thumb: `/premium/fantasy/${file}-600.webp`,
+  alt,
+});
+
+export const FANTASY_JOURNAL: Product = {
+  slug: 'fantasy-character-journal-bundle',
+  name: 'Fantasy Character Journal Bundle (A5)',
+  shortName: 'Fantasy Character Sheets + Journal Bundle',
+  summary: 'Gold-framed high-fantasy sheets for all 12 classes plus a 20-page character journal, made to live together in one A5 binder. Fillable, 2024 rules.',
+  etsyUrl: 'https://www.etsy.com/listing/4641099669/a5-dd-fantasy-character-journal-bundle',
+  images: [
+    fimg('fantasy-character-sheets-a5-binder', 'Fantasy class-optimized character sheet for a Paladin in an A5 ring binder, cream pages with gold scroll frames.'),
+    fimg('fantasy-all-12-classes', 'All 12 Fantasy class character sheets, Barbarian to Wizard, in cream and gold.'),
+    fimg('fantasy-fillable-printable', 'Fantasy Wizard sheet filled in on a tablet in the dark Midnight edition next to a printed ability and skills page.'),
+    fimg('fantasy-class-trackers', 'Barbarian class features and resource tracker pages in an A5 binder.'),
+    fimg('fantasy-spell-pages', 'Spell pages with spell slots, cantrips and prepared spell lines in an A5 binder.'),
+    fimg('fantasy-gear-story-pages', 'Equipment and treasure page next to a portrait and backstory page in an A5 binder.'),
+    fimg('fantasy-three-sizes', 'Fighter sheet in three sizes: US Letter, Half Letter and A5.'),
+    fimg('fantasy-two-editions', 'Warlock sheet in the dark Midnight edition on a tablet and the light Print edition on paper.'),
+  ],
+  features: [
+    '12 class-optimized character sheets with class resources, trackers and spell pages',
+    '20-page character journal: profile, backstory prompts, allies and rivals, quest and session logs, magic items, level-up record 1-20, bestiary and more',
+    'Form-fillable PDF for computer, tablet or phone; works with GoodNotes and Notability for stylus writing',
+    'Midnight edition (navy and gold) for screens and Print edition for paper',
+    'Three sizes: A5 for six-ring binders, Half Letter and US Letter',
+    'Every class is its own PDF, so reprinting one page is easy',
+  ],
+  facts: [
+    { label: 'Rules', value: '2024 (5e compatible)' },
+    { label: 'Classes', value: 'All 12' },
+    { label: 'Journal', value: '20 pages' },
+    { label: 'Files', value: '78 PDFs plus a Start Here guide' },
+    { label: 'Sizes', value: 'A5, Half Letter, US Letter' },
+    { label: 'Editions', value: 'Midnight (dark) and Print (light)' },
+    { label: 'Delivery', value: 'Instant digital download from Etsy' },
+  ],
+};
+
+export const PRODUCTS: Product[] = [CELESTIAL, FANTASY_JOURNAL];

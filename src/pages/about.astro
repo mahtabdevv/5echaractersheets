@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { SITE } from '../site.config';
 ---
-<Base title="About" description={`About ${SITE.name}: free, clear D&D guides, character sheets and tools for players and Dungeon Masters.`}>
+<Base title="About" description={`About ${SITE.name}: premium D&D 5e and 2024 character sheets sold on Etsy, plus free guides and tools for players and Dungeon Masters.`}>
   <PageHead title={`About ${SITE.name}`} crumbs={[{ label: 'About' }]} />
   <div class="container prose">
-    <p>{SITE.name} makes Dungeons & Dragons easier to learn and quicker to play. We write plain-language guides to every class and species, share free printable character sheets and build simple tools like our dice roller.</p>
+    <p>{SITE.name} makes premium, class-optimized D&D 5e and 2024 character sheets: fillable and printable PDFs in A5, Half Letter and US Letter, sold as instant downloads in our <a href="https://www.etsy.com/shop/QuillnBramble" target="_blank" rel="noopener">QuillnBramble Etsy shop</a>.</p>
+    <p>We also write free, plain-language guides to every class and species, a step-by-step guide to filling out a character sheet, and simple tools like our dice roller. Rules facts are checked against the System Reference Document 5.2 (SRD 5.2).</p>
     <p>Questions or corrections? Email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   </div>
 </Base>

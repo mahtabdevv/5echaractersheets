@@ -1,4 +1,4 @@
-import { CELESTIAL, CELESTIAL_CLASSES } from './products';
+import { CELESTIAL, CELESTIAL_CLASSES, FANTASY_JOURNAL } from './products';
 
 // Aapki character sheet PDFs yahan register hongi.
 // 1) PDF ko /public/sheets/ folder mein daalein (e.g. public/sheets/classic-5e.pdf)
@@ -24,11 +24,7 @@ export interface Sheet {
   premium?: boolean; // paid product (Etsy only), shown with a Premium badge
 }
 
-// Free sheets: replace `file: ''` with the PDF path once the free PDFs are ready.
-const FREE: Sheet[] = [
-  { slug: 'classic-5e', title: 'Free 5e Character Sheet', edition: 'Any', fillable: false, pages: 3, description: 'A clean, printable 5e character sheet. Free PDF coming soon.', categories: ['printable'], file: '' },
-  { slug: 'fillable-5e', title: 'Free Fillable 5e Character Sheet', edition: '2024', fillable: true, pages: 3, description: 'Type into the PDF and save your character. Free PDF coming soon.', categories: ['printable', 'fillable', '2024'], file: '' },
-];
+
 
 // Premium sheets sold on the QuillnBramble Etsy shop (see src/data/products.ts).
 const PREMIUM: Sheet[] = [
@@ -43,6 +39,19 @@ const PREMIUM: Sheet[] = [
     file: '',
     preview: CELESTIAL.images[0].thumb,
     etsyUrl: CELESTIAL.etsyUrl,
+    premium: true,
+  },
+  {
+    slug: FANTASY_JOURNAL.slug,
+    title: FANTASY_JOURNAL.shortName,
+    edition: '2024',
+    fillable: true,
+    pages: '12 sheets + 20 journal',
+    description: FANTASY_JOURNAL.summary,
+    categories: ['printable', 'fillable', '2024', 'spell'],
+    file: '',
+    preview: FANTASY_JOURNAL.images[0].thumb,
+    etsyUrl: FANTASY_JOURNAL.etsyUrl,
     premium: true,
   },
   ...CELESTIAL_CLASSES.map((c): Sheet => ({
@@ -61,6 +70,6 @@ const PREMIUM: Sheet[] = [
   })),
 ];
 
-export const SHEETS: Sheet[] = [...FREE, ...PREMIUM];
+export const SHEETS: Sheet[] = [...PREMIUM];
 
 export const sheetsIn = (cat: SheetCategory) => SHEETS.filter((s) => s.categories.includes(cat));

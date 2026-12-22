@@ -9,7 +9,8 @@
 // printable / editable / pdf fillable 2024 sheet, "new 5e character sheet", "one dnd character sheet".
 //
 // Fact rules: rules facts follow the 2024 Player's Handbook / SRD 5.2 and stay conservative.
-// No download counts, field counts, file sizes or paper sizes. No external links (Etsy only, via PremiumBand).
+// Product facts (sizes, editions, classes) come only from src/data/products.ts. No prices, reviews or sales counts.
+// All sheets are premium Etsy downloads; guides stay free. No external links (Etsy only, via PremiumBand).
 
 export interface Sheet2024Content {
   updated: string; // ISO date: "Updated Month Year" + dateModified
@@ -54,27 +55,27 @@ export interface Sheet2024Content {
 }
 
 export const SHEET2024: Sheet2024Content = {
-  updated: '2026-12-01',
+  updated: '2026-12-22',
   seo: {
-    title: 'D&D 5e 2024 Character Sheet PDF (Free & Fillable)',
+    title: 'D&D 5e 2024 Character Sheet PDF (Fillable & Printable)',
     description:
-      'Free D&D 5e 2024 character sheet PDF, printable or fillable, with boxes for species, Origin feat, Weapon Mastery and Heroic Inspiration. See what changed.',
+      'D&D 5e 2024 character sheet PDFs for all 12 classes, fillable and printable, plus what changed: species, Origin feat, Weapon Mastery, Heroic Inspiration.',
   },
   breadcrumb: '2024 Character Sheet',
   hero: {
     eyebrow: "2024 Player's Handbook rules",
     h1: 'D&D 2024 Character Sheet PDF',
     answer:
-      "5e Character Sheets offers a free D&D 2024 character sheet PDF built for the 2024 Player's Handbook. It adds the boxes older 5e sheets lack: species, background ability increases, your Origin feat, Weapon Mastery and Heroic Inspiration. Print it blank, or type into the fillable version on a computer, tablet or phone.",
-    primaryCta: { label: 'Download the 2024 sheet', href: '#sheets' },
+      "5e Character Sheets makes D&D 2024 character sheet PDFs for all 12 classes, sold as instant downloads in our QuillnBramble Etsy shop. They follow the 2024 rules (SRD 5.2), with trackers for each class's resources. Print them, or type into the fillable PDF on a computer, tablet or phone.",
+    primaryCta: { label: 'Browse the sheets', href: '#sheets' },
     secondaryCta: { label: 'What changed in 2024', href: '#what-changed' },
-    trustPoints: ['No email or account needed', 'Printable and fillable', "Built for the 2024 Player's Handbook", 'Rules checked against SRD 5.2'],
+    trustPoints: ['Fillable and printable', 'All 12 classes', 'A5, Half Letter and US Letter', 'Rules checked against SRD 5.2'],
   },
   sheetsSection: {
-    h2: 'Download a free 5e 2024 character sheet',
+    h2: '5e 2024 character sheet PDFs',
     intro:
-      'These 2024 5e character sheets are printable and editable PDFs. Print and fill in by hand, or type into the form fields and save. Premium sets are sold on Etsy.',
-    empty: 'The 2024 character sheet is coming soon.',
+      'These 2024 5e character sheets are printable and editable PDFs, sold on Etsy as instant downloads. Print and fill in by hand, or type into the form fields and save.',
+    empty: 'New 2024 character sheets are coming soon.',
   },
   changes: {
     h2: 'What changed on the 2024 character sheet?',
@@ -186,23 +187,23 @@ export const SHEET2024: Sheet2024Content = {
       { from: 'Ability scores', to: 'Add background increases, not race increases' },
     ],
     link: {
-      lead: 'Prefer the classic layout?',
-      label: 'Get the printable 5e character sheet',
+      lead: 'Want a sheet with the 2024 boxes built in?',
+      label: 'Browse the 5e character sheet PDFs',
       href: '/',
     },
   },
   premium: {
-    eyebrow: 'Premium collection',
-    h2: 'Want a themed sheet for your 2024 campaign?',
+    eyebrow: 'QuillnBramble on Etsy',
+    h2: 'Which 2024 character sheet set should I get?',
     body:
-      'The free 2024 sheet has everything you need to play. If you want a design that matches your campaign, or a gift for a new player, our shop QuillnBramble on Etsy sells premium themed character sheets as instant digital downloads.',
+      'Celestial Character Sheets cover all 12 classes with a level 1-20 page for each, or you can buy one class. The Fantasy Character Journal Bundle pairs 12 class sheets with a 20-page character journal for an A5 binder.',
     bullets: [
+      '2024 rules (SRD 5.2), 5e compatible',
+      'Trackers for class resources, conditions and 2024 exhaustion',
+      'A5, Half Letter and US Letter',
       'Instant digital download through Etsy',
-      'Themed designs, made to look great on the table',
-      'Built on the same rules-checked layout as our free sheets',
-      'Every purchase helps keep the free sheets free',
     ],
-    cta: 'Browse premium sheets on Etsy',
+    cta: 'Visit the QuillnBramble shop on Etsy',
     campaign: '2024-cta',
   },
   related: {
@@ -246,7 +247,7 @@ export const SHEET2024: Sheet2024Content = {
     items: [
       {
         q: 'Is there an official 2024 character sheet?',
-        a: "Yes. The 2024 Player's Handbook includes its own character sheet. 5e Character Sheets is an independent, free alternative built for the same rules, in a printable and a fillable version.",
+        a: "Yes. The 2024 Player's Handbook includes its own character sheet. 5e Character Sheets is an independent alternative built for the same rules, with a fillable and printable sheet for each class.",
       },
       {
         q: 'Is 2024 D&D still 5e?',
@@ -258,7 +259,7 @@ export const SHEET2024: Sheet2024Content = {
       },
       {
         q: 'Is there a fillable 5e 2024 character sheet?',
-        a: 'Yes. The 2024 sheet from 5e Character Sheets is a form-fillable PDF. Type into it in Adobe Acrobat Reader or a desktop browser, save it, or print it blank and fill it in by hand.',
+        a: 'Yes. Every 2024 sheet from 5e Character Sheets is a form-fillable PDF, sold on Etsy. Type into it in Adobe Acrobat Reader or a desktop browser, save it, or print it blank and fill it in by hand.',
       },
       {
         q: 'Can I use a 2014 character sheet for 2024 characters?',

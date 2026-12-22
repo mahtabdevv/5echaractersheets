@@ -38,7 +38,7 @@ const webPageSchema = {
   description={HOME.seo.description}
   schema={[webPageSchema, faqSchema(faq.items), sheetListSchema(sheets)]}
 >
-  {/* 1. Hero: answer first, free download first */}
+  {/* 1. Hero: answer first, sheets CTA first */}
   <section class="home-hero" aria-labelledby="hero-h">
     <div class="container home-hero-inner">
       <div class="home-hero-copy">
@@ -65,7 +65,7 @@ const webPageSchema = {
     </div>
   </section>
 
-  {/* 2. Free sheets */}
+  {/* 2. Sheets (premium, on Etsy) */}
   <section class="home-section" id="sheets" aria-labelledby="sheets-h">
     <div class="container">
       <div class="section-head">

@@ -1,15 +1,16 @@
 # 5e Character Sheets
 
-> 5e Character Sheets publishes free printable and form-fillable D&D 5e and 2024 character sheet PDFs, plus premium themed sheets on Etsy.
+> 5e Character Sheets makes premium, class-optimized D&D 5e and 2024 character sheets — fillable and printable PDFs in A5, Half Letter and US Letter — sold as instant downloads in the QuillnBramble Etsy shop, plus free guides to filling them out.
 
-All sheets are free PDF downloads with no sign-up. Rules facts on the site (proficiency bonus, spell save DC, class features) follow the 2024 rules and the System Reference Document 5.2 (SRD 5.2). Premium themed sheets are sold as instant digital downloads in the QuillnBramble shop on Etsy.
+The character sheets are not free: every sheet is a premium PDF sold as an instant digital download in the QuillnBramble shop on Etsy (prices on Etsy). Products: Celestial Character Sheets (all 12 classes, 72 PDFs, also sold per class) and the Fantasy Character Journal Bundle (12 class sheets plus a 20-page journal, 78 PDFs). All are 2024 rules, 5e compatible, fillable and printable, in A5, Half Letter and US Letter, with a dark Midnight and a low-ink Print edition. The guides and dice roller on this site are free. Rules facts (proficiency bonus, spell save DC, class features) follow the 2024 rules and the System Reference Document 5.2 (SRD 5.2).
 
 ## Character sheets
 
-- [Free D&D 5e character sheet PDF](https://5echaractersheets.com/): Printable, blank and form-fillable 5e character sheets for the 2014 and 2024 rules.
-- [Fillable 5e character sheet](https://5echaractersheets.com/fillable-character-sheet/): Form-fillable, editable PDF you can type into on a computer or phone, with app and troubleshooting tips.
-- [D&D 5e 2024 character sheet](https://5echaractersheets.com/2024-character-sheet/): Sheet for the 2024 Player's Handbook, with a 2014 vs 2024 comparison of what changed on the sheet.
-- [5e class character sheets](https://5echaractersheets.com/class-character-sheets/): What each class (including the Artificer) needs to track, with hit die, main ability and saving throws per class.
+- [Premium 5e character sheets](https://5echaractersheets.com/premium-character-sheets/): Shop page for the premium fillable and printable 2024 character sheets (all 12 classes, A5, Half Letter and US Letter) sold in the QuillnBramble Etsy shop.
+- [D&D 5e character sheet PDF](https://5echaractersheets.com/): Class-optimized, fillable and printable 5e character sheets for the 2024 rules, sold on Etsy.
+- [Fillable 5e character sheet](https://5echaractersheets.com/fillable-character-sheet/): Form-fillable, editable sheet PDFs you can type into on a computer, tablet or phone, with free app and troubleshooting tips.
+- [D&D 5e 2024 character sheet](https://5echaractersheets.com/2024-character-sheet/): Sheets for the 2024 rules, with a free 2014 vs 2024 comparison of what changed on the sheet.
+- [5e class character sheets](https://5echaractersheets.com/class-character-sheets/): A sheet for each of the 12 classes, plus a free guide to what each class (including the Artificer) needs to track.
 
 ## Guides
 
@@ -26,5 +27,5 @@ All sheets are free PDF downloads with no sign-up. Rules facts on the site (prof
 
 ## Optional
 
-- [About 5e Character Sheets](https://5echaractersheets.com/about/): Who makes the sheets and how rules are checked.
-- [Premium sheets on Etsy (QuillnBramble)](https://quillnbramble.etsy.com): Premium themed character sheets, sold as instant digital downloads.
+- [About 5e Character Sheets](https://5echaractersheets.com/about/): Who makes the sheets, where they are sold and how rules are checked.
+- [Premium sheets on Etsy (QuillnBramble)](https://www.etsy.com/shop/QuillnBramble): The shop that sells every 5e Character Sheets sheet as an instant digital download.
