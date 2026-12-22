@@ -5,7 +5,7 @@ interface Props { sheets: Sheet[]; empty?: string }
 const { sheets, empty = 'New sheets are coming soon.' } = Astro.props;
 ---
 {sheets.length === 0 ? <p class="muted">{empty}</p> : (
-  <div class="grid">
+  <div class="grid sheet-grid">
     {sheets.map((s) => (
       <div class={s.premium ? 'card sheet-card is-premium' : 'card sheet-card'} id={s.slug}>
         <div class="thumb">{s.preview ? <img src={s.preview} alt={`${s.title} preview`} loading="lazy" width="600" height="600" /> : <span>Preview coming soon</span>}</div>

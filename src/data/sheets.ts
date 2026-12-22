@@ -46,7 +46,7 @@ const PREMIUM: Sheet[] = [
     title: FANTASY_JOURNAL.shortName,
     edition: '2024',
     fillable: true,
-    pages: '12 sheets + 20 journal',
+    pages: '12 sheets + journal',
     description: FANTASY_JOURNAL.summary,
     categories: ['printable', 'fillable', '2024', 'spell'],
     file: '',
