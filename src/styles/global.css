@@ -211,7 +211,7 @@ td a { white-space: nowrap; }
 .sheet-card .thumb span { background: var(--paper); padding: .3rem .5rem; border-radius: 4px; box-shadow: 0 0 0 1px rgba(120,92,52,.25); }
 .sheet-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .sheet-card .btn-row { margin-top: auto !important; padding-top: 1rem; }
-.sheet-card .tags { margin-bottom: .2rem; }
+.sheet-card .tags { margin-bottom: .2rem; align-items: flex-start; }
 .sheet-card .btn-row { gap: .5rem; }
 .sheet-card .btn-row .btn { flex: 1 1 auto; padding: .6rem .8rem; font-size: .92rem; }
 #sheets .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr)); }
@@ -784,7 +784,7 @@ main:has(.home-hero) + .site-footer { margin-top: 0; }
 }
 
 /* Premium sheet cards */
-.tag.premium { background: rgba(241,100,30,.18); border-color: rgba(241,100,30,.55); color: #ffb48a; }
+.tag.tag-premium { background: rgba(241,100,30,.18); border-color: rgba(241,100,30,.55); color: #ffb48a; }
 .sheet-card.is-premium { border-color: rgba(241,100,30,.45); }
 
 /* ==========================================================================
